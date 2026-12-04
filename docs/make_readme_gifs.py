@@ -136,25 +136,25 @@ def banner():
 # Process: the explanation process, one step at a time
 # ---------------------------------------------------------------------------
 STEPS = [
-    ("situation", "Decision context", "Alex must choose an energy contract."),
-    ("event", "Deliberation", "Alex weighs greenFlex against basicFix."),
-    ("subkind", "Explanation need", "Alex wants to know: why greenFlex rather than basicFix?"),
-    ("event", "Ask for explanation", "Alex poses the why-question to the assistant."),
-    ("event", "Pragmatic explanation", "The assistant answers it, in light of what Alex values."),
-    ("situation", "Epistemic state", "The need is satisfied: Alex now understands the choice."),
+    ("situation", "DecisionContext", "The context triggers a deliberation over at least two options."),
+    ("event", "Deliberation", "It evaluates the options and manifests an ExplanationNeed."),
+    ("subkind", "ExplanationNeed", "The need concerns a why-question with topic, contrast and relevant aspects."),
+    ("event", "AskForExplanation", "The seeking intention is manifested; the ask poses the question and is received."),
+    ("intrinsic mode", "SupportIntention", "The received request gives rise to an intention with an ExplanationRequirement."),
+    ("event", "PragmaticExplanation", "It answers the question, terminates the need and support intention, and creates a state."),
 ]
 
 
 def process():
-    W, H = 1200, 330
+    W, H = 1200, 380
     w, h = W * S, H * S
     PER, HOLD = 14, 10
     n = len(STEPS)
-    card_w, gap = 168 * S, 26 * S
+    card_w, gap = 174 * S, 18 * S
     x0 = (w - (n * card_w + (n - 1) * gap)) / 2
-    top, card_h = 92 * S, 118 * S
-    st_f, nm_f = font(REGULAR, 15), font(BOLD, 19)
-    head_f, cap_f, num_f = font(ROUNDED, 30), font(REGULAR, 24), font(ROUNDED, 16)
+    top, card_h = 82 * S, 154 * S
+    st_f, nm_f = font(REGULAR, 14), font(BOLD, 17)
+    head_f, cap_f, num_f = font(ROUNDED, 30), font(REGULAR, 18), font(ROUNDED, 16)
     frames = []
     total = n * PER + HOLD
     for k in range(total):
@@ -162,7 +162,7 @@ def process():
         local = (k - step * PER) / PER if k < n * PER else 1.0
         img = gradient(w, h, BLUSH, LAVENDER, 0.4)
         d = ImageDraw.Draw(img)
-        d.text((w / 2, 42 * S), "How DExOnto sees an explanation", font=head_f, fill=PLUM,
+        d.text((w / 2, 42 * S), "How DExOnto models explanation seeking", font=head_f, fill=PLUM,
                anchor="mm")
         for i, (stereo, name, _) in enumerate(STEPS):
             x = x0 + i * (card_w + gap)
@@ -183,10 +183,11 @@ def process():
             d.ellipse([x + 10 * S, y + 10 * S, x + 36 * S, y + 36 * S],
                       fill=HOT if (active or done) else PALE_LILAC)
             d.text((x + 23 * S, y + 23.5 * S), str(i + 1), font=num_f, fill=WHITE, anchor="mm")
-            d.text((x + card_w / 2, y + 46 * S), f"«{stereo}»", font=st_f, fill=tcol, anchor="mm")
-            lines = wrap(name, nm_f, card_w - 22 * S)
+            d.text((x + card_w / 2, y + 48 * S), f"«{stereo}»", font=st_f, fill=tcol, anchor="mm")
+            lines = wrap(name, nm_f, card_w - 24 * S)
+            name_y = y + (92 + (len(lines) - 1) * -12) * S
             for j, line in enumerate(lines):
-                d.text((x + card_w / 2, y + (84 + 24 * j - 12 * (len(lines) - 1)) * S), line,
+                d.text((x + card_w / 2, name_y + j * 24 * S), line,
                        font=nm_f, fill=tcol, anchor="mm")
             # arrow to the next card, with a travelling dot
             if i < n - 1:
@@ -199,9 +200,14 @@ def process():
                     d.ellipse([dx - 6 * S, ay - 6 * S, dx + 6 * S, ay + 6 * S], fill=HOT)
         # caption for the active step
         cap = STEPS[step][2]
-        d.rounded_rectangle([w * 0.12, 240 * S, w * 0.88, 296 * S], radius=28 * S, fill=WHITE,
-                            outline=PALE, width=3 * S)
-        d.text((w / 2, 268 * S), cap, font=cap_f, fill=PLUM, anchor="mm")
+        cap_lines = wrap(cap, cap_f, w * 0.76)
+        cap_top = 262 * S
+        cap_h = (26 + 28 * len(cap_lines)) * S
+        d.rounded_rectangle([w * 0.10, cap_top, w * 0.90, cap_top + cap_h], radius=24 * S,
+                            fill=WHITE, outline=PALE, width=3 * S)
+        cap_y = cap_top + (cap_h - (len(cap_lines) - 1) * 28 * S) / 2
+        for j, line in enumerate(cap_lines):
+            d.text((w / 2, cap_y + j * 28 * S), line, font=cap_f, fill=PLUM, anchor="mm")
         frames.append(finish(img, W, H))
     save(frames, "process.gif", 90)
 

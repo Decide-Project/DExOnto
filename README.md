@@ -63,7 +63,7 @@ want explanations and *what* makes an explanation serve them. You can use it to:
 ## Core Elements
 
 <p align="center">
-  <img src="docs/assets/process.gif" alt="The explanation process in six steps, from decision context to a new epistemic state" width="100%">
+  <img src="docs/assets/process.gif" alt="How DExOnto models explanation seeking as a chain of ontological situations, events and mental moments" width="100%">
 </p>
 
 | Concept | UFO category | In a sentence |

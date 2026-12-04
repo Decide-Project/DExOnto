@@ -1,0 +1,7 @@
+# >>> tonto-vscode MCP (managed by the tonto extension)
+[mcp_servers.tonto_vscode]
+command = "/Applications/Visual Studio Code.app/Contents/Frameworks/Code Helper (Plugin).app/Contents/MacOS/Code Helper (Plugin)"
+args = ["/Users/francesca.urgese/Library/Application Support/Code/User/globalStorage/nemo-ufes.tonto-vscode/runtime/tonto-mcp.mjs", "."]
+env = { ELECTRON_RUN_AS_NODE = "1" }
+startup_timeout_sec = 30
+# <<< tonto-vscode MCP

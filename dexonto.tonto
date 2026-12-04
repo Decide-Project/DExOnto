@@ -1,0 +1,311 @@
+/// DExOnto is an ontology of explanation seeking and decision-support explanation
+/// between people and artificial agents, grounded in the Unified Foundational
+/// Ontology (UFO). It describes how a decision context triggers a person's
+/// deliberation, how an explanation need arises in that deliberation, how the
+/// person asks for an explanation, and how an artificial agent, intending to
+/// support the decision, gives a pragmatic explanation that answers the person's
+/// why-question and meets the applicable explanation requirements.
+/// @label DExOnto
+/// @namespace https://w3id.org/dexonto#
+/// @version 1.0.0
+/// @license https://creativecommons.org/licenses/by/4.0/
+/// @creator Francesca Urgese
+ontology dexonto
+
+// ---------------------------------------------------------------------------
+// Agents
+// ---------------------------------------------------------------------------
+
+/// An entity that bears mental moments and acts intentionally, such as a person
+/// or an artificial agent.
+category Agent of functional-complexes
+/// A human being, considered as an agent who deliberates about decisions and may
+/// seek explanations for them.
+kind Person specializes Agent
+/// An artificial system, such as a software assistant or a robot, that acts as an
+/// agent and can give explanations to support a person's decision.
+kind ArtificialAgent specializes Agent
+
+// ---------------------------------------------------------------------------
+// Dispositions and mental moments
+// ---------------------------------------------------------------------------
+
+/// An intrinsic mode of an agent that can be manifested in events under suitable
+/// circumstances. Mental moments and personal aspects are both dispositions of the
+/// agent in which they inhere.
+category Disposition of intrinsic-modes {
+    /// The agent in which the disposition inheres.
+    @characterization [0..*] -- [1] (const) Agent
+}
+/// A mental state of an agent, such as a belief, a desire or an intention, that
+/// can be manifested in the agent's deliberation and actions.
+category MentalMoment of intrinsic-modes specializes Disposition
+
+/// A mental moment whose propositional content the agent holds to be true.
+intrinsicMode Belief specializes MentalMoment
+
+/// A mental moment whose propositional content is a state of affairs that a person
+/// wants to obtain. Desires are attributed to persons only.
+intrinsicMode Desire specializes MentalMoment {
+    /// The person in whom the desire inheres.
+    @characterization [0..*] -- [1] (const) Person
+}
+
+/// A mental moment by which an agent is committed to bringing about a state of
+/// affairs through its own action.
+intrinsicMode Intention specializes MentalMoment
+
+/// A disposition of the decision maker, such as a goal, a value, a preference or a
+/// disposition to seek explanations, that bears on how the options in a decision
+/// context are evaluated.
+intrinsicMode PersonalAspect specializes Disposition
+
+// ---------------------------------------------------------------------------
+// Knowledge and its justification
+// ---------------------------------------------------------------------------
+
+/// A belief while it is justified, that is, while a justification binds it to at
+/// least one epistemic ground.
+role Knowledge specializes Belief
+
+/// Whatever grounds a piece of knowledge while it justifies it: a document or a
+/// piece of physical evidence (objects), an agent's own perceptual or remembered
+/// experience (an intrinsic mode of that agent), or the reliance on someone's
+/// word that a testimony leaves behind (an extrinsic mode of the hearer that
+/// depends on the testifier). Nothing is an epistemic ground in itself; it is one
+/// while a justification binds it to knowledge.
+roleMixin EpistemicGround of objects, intrinsic-modes, extrinsic-modes
+
+/// The relationship that binds a piece of knowledge to the epistemic grounds on
+/// which it is held. It lasts as long as the belief is held on those grounds.
+relator Justification {
+    /// The knowledge that the justification supports.
+    @mediation [1..*] -- [1] (const) Knowledge
+    /// An epistemic ground on which the knowledge is held.
+    @mediation [1..*] -- [1..*] (const) EpistemicGround
+}
+
+// ---------------------------------------------------------------------------
+// Situations
+// ---------------------------------------------------------------------------
+
+/// A situation constituted by the beliefs an agent holds at a given time.
+situation EpistemicState
+/// A situation in which a person faces a choice among two or more options. It
+/// comprises the person's epistemic state, the personal aspects that bear on the
+/// choice, and the options at hand.
+situation DecisionContext
+/// The situation that obtains once a request for an explanation has reached the
+/// agent to whom it was addressed.
+situation ExplanationRequestReceived
+
+/// A belief that is part of the epistemic state.
+@presence relation EpistemicState [0..*] -- includesBelief -- [1..*] (const) Belief
+/// A personal aspect of the decision maker that takes part in the decision context.
+@presence relation DecisionContext [0..*] -- includesPersonalAspect -- [0..*] (const) PersonalAspect
+/// The decision context of which the epistemic state is a proper part.
+relation EpistemicState [1..*] -- isProperPartOf --<> [0..*] DecisionContext
+
+// ---------------------------------------------------------------------------
+// Mental moments in the explanation process
+// ---------------------------------------------------------------------------
+
+/// A desire whose content is to obtain an explanation for a decision.
+subkind ExplanationNeed specializes Desire {
+    /// The deliberation in which the explanation need arose.
+    @creation (const) [0..*] -- createdIn -- [1] (const) Deliberation
+}
+/// An agent's intention whose content is to support someone's decision with an
+/// explanation.
+subkind SupportIntention specializes Intention
+
+/// An intention to pursue one of the options of a decision context, formed as the
+/// outcome of a deliberation.
+historicalRole Decision specializes Intention {
+    /// The deliberation in which the decision was taken.
+    @creation (const) [0..*] -- createdIn -- [1] (const) Deliberation
+}
+
+/// An intention to obtain an explanation, formed in a deliberation when the person
+/// resolves to ask for one.
+historicalRole ExplanationSeekingIntention specializes Intention {
+    /// The deliberation in which the intention to seek an explanation was formed.
+    @creation (const) [0..*] -- createdIn -- [1] (const) Deliberation
+}
+
+/// The received request from which the support intention arises: the intention
+/// exists only because the request was received.
+@historicalDependence relation SupportIntention (addOnly) [0..1] -- arisesFrom -- [1] (const) ExplanationRequestReceived
+
+/// The decision support explanation that, meeting the applicable explanation
+/// requirements, satisfies the need, which thereupon ceases to exist.
+@termination relation ExplanationNeed (const) [0..1] -- terminatedBy -- [0..1] (addOnly) DecisionSupportExplanation
+/// The decision support explanation that fulfils the agent's intention to support
+/// the decision, which thereupon ceases to exist.
+@termination relation SupportIntention (const) [0..1] -- terminatedBy -- [0..1] (addOnly) DecisionSupportExplanation
+
+// ---------------------------------------------------------------------------
+// Events
+// ---------------------------------------------------------------------------
+
+/// The mental process in which a person evaluates the options of a decision
+/// context against their beliefs and personal aspects and arrives at a decision.
+event Deliberation
+/// The event in which a person requests an explanation from an agent by posing a
+/// why-question.
+event AskForExplanation
+/// The event in which an artificial agent gives a person an explanation intended
+/// to support that person's decision.
+event DecisionSupportExplanation
+
+/// A deliberation that the decision context triggers.
+@triggering relation DecisionContext (const) [1] -- triggers -- [0..*] Deliberation
+/// A deliberation in which the explanation need is manifested.
+@manifestation relation ExplanationNeed (const) [0..*] -- manifestedBy -- [0..*] Deliberation
+/// The request for an explanation in which the explanation-seeking intention is
+/// manifested.
+@manifestation relation ExplanationSeekingIntention (const) [1] -- manifestedBy -- [0..*] AskForExplanation
+/// The explanation in which the support intention is manifested.
+@manifestation relation SupportIntention (const) [1] -- manifestedBy -- [0..*] DecisionSupportExplanation
+/// The situation that the request brings about: the request has been received.
+@bringingAbout relation AskForExplanation (const) [1] -- broughtAbout -- [1] ExplanationRequestReceived
+/// The epistemic state that results from the explanation, in which the person holds
+/// the beliefs the explanation conveyed.
+@bringingAbout relation DecisionSupportExplanation (const) [0..1] -- created -- [1] EpistemicState
+
+/// A deliberation in which the person took part.
+@participation relation Person (const) [1..*] -- participatedInDeliberation -- [0..*] (addOnly) Deliberation
+/// A request for an explanation that the person made.
+@participation relation Person (const) [1] -- participatedInAskForExplanation -- [0..*] (addOnly) AskForExplanation
+/// An explanation in whose giving the artificial agent took part.
+@participation relation ArtificialAgent (const) [1..*] -- participatedIn -- [0..*] (addOnly) DecisionSupportExplanation
+
+// ---------------------------------------------------------------------------
+// Goals and requirements
+// ---------------------------------------------------------------------------
+
+/// A proposition describing a state of affairs that an agent aims to bring about.
+abstractum Goal
+/// A goal that a system, or its behaviour, must satisfy.
+subkind Requirement specializes Goal
+/// A requirement on the explanations an artificial agent gives: what an explanation
+/// must achieve, or what the agent or its explanations must be like, for it to
+/// address a person's explanation need.
+subkind ExplanationRequirement specializes Requirement
+
+/// The explanation requirement that is the content of the support intention: the
+/// agent intends to give an explanation that meets it.
+relation SupportIntention (const) [0..*] -- hasPropositionalContent -- [1] ExplanationRequirement
+
+// ---------------------------------------------------------------------------
+// Personal aspects of the decision maker
+// ---------------------------------------------------------------------------
+
+/// A personal aspect by which the decision maker pursues a goal in the decision
+/// context; its propositional content is that goal.
+subkind PersonalGoal specializes PersonalAspect
+/// What the decision maker values, such as sustainability or financial security.
+subkind PersonalValue specializes PersonalAspect
+/// A preference of the decision maker for one option over others.
+subkind PersonalPreference specializes PersonalAspect
+/// A stable disposition of a person to seek explanations, triggered by decision
+/// contexts and manifested in deliberation.
+subkind ExplanationSeekingDisposition specializes PersonalAspect
+
+/// The goal that is the content of the personal goal.
+relation PersonalGoal (const) [0..*] -- hasPropositionalContent -- [1] (const) Goal
+
+// ---------------------------------------------------------------------------
+// Options, which form the contrast
+// ---------------------------------------------------------------------------
+
+/// An alternative the decision maker considers in a decision context, such as a
+/// medical treatment, a mortgage or an energy contract.
+roleMixin Option of objects, processes
+
+/// An option among which the decision maker chooses in the decision context.
+@presence relation DecisionContext [0..*] -- includesOption -- [2..*] (const) Option
+
+/// The preferred option.
+relation PersonalPreference [0..*] -- prefers -- [1] (const) Option
+/// An option the preferred one is preferred over.
+relation PersonalPreference [0..*] -- over -- [1..*] (const) Option
+
+// ---------------------------------------------------------------------------
+// Evaluation of the options in the deliberation
+// ---------------------------------------------------------------------------
+
+/// An option the decision maker evaluated in the deliberation.
+relation Deliberation (const) [0..*] -- evaluated -- [2..*] (const) Option
+
+/// A deliberation in which the personal aspect is manifested, as the options are
+/// evaluated against the decision maker's goals, values, preferences and
+/// dispositions.
+@manifestation relation PersonalAspect (const) [0..*] -- manifestedBy -- [0..*] Deliberation
+/// A deliberation in which the belief is manifested: what the decision maker
+/// believes about the options, in their epistemic state, informs the evaluation.
+@manifestation relation Belief (const) [0..*] -- manifestedBy -- [0..*] Deliberation
+/// A deliberation in which the person's disposition to seek explanations is
+/// manifested.
+@manifestation relation ExplanationSeekingDisposition (const) [0..*] -- manifestedBy -- [0..*] Deliberation
+
+// ---------------------------------------------------------------------------
+// Pragmatic explanation
+// ---------------------------------------------------------------------------
+
+/// A why-question asked in a decision context: why the topic rather than the
+/// other options in its contrast class. The decision maker's goals, values and
+/// preferences determine which reasons count in an answer, and the decision
+/// context determines both what the question is and what makes an answer good.
+abstractum ExplanationQuestion
+
+/// The option the question asks about: P in "why P rather than Q?".
+relation ExplanationQuestion [0..*] -- hasTopic -- [1] (const) Option
+/// An alternative against which the topic is contrasted: a member of Q in "why P
+/// rather than Q?".
+relation ExplanationQuestion [0..*] -- hasContrastClass -- [1..*] (const) Option
+/// A personal aspect of the decision maker that determines which reasons count as
+/// relevant in an answer to the question.
+relation ExplanationQuestion [0..*] -- relevantAspect -- [1..*] (const) PersonalAspect
+/// The decision context in which the question arises.
+relation ExplanationQuestion (const) [0..*] -- askedIn -- [1] (const) DecisionContext
+
+/// The question whose answer, as explanatory information, would satisfy the need.
+relation ExplanationNeed (const) [0..*] -- concerns -- [1] (const) ExplanationQuestion
+/// The question the person posed when asking for an explanation.
+relation AskForExplanation (const) [0..*] -- posed -- [1] (const) ExplanationQuestion
+
+/// A decision support explanation that answered the decision maker's
+/// why-question in its decision context.
+subkind PragmaticExplanation specializes DecisionSupportExplanation
+
+/// The why-question that the explanation answered.
+relation PragmaticExplanation (const) [0..*] -- answered -- [1] (const) ExplanationQuestion
+/// The deliberation of which the explanation is a structural part: given while
+/// the deliberation is under way, it supported the decision maker's evaluation
+/// of the options.
+@structural relation PragmaticExplanation (const) [0..*] -- supported --<> [1] (const) Deliberation
+
+// ---------------------------------------------------------------------------
+// Explanation requirements
+// ---------------------------------------------------------------------------
+
+/// The explanation need of the person that the requirement is meant to address
+/// during their deliberation.
+relation ExplanationRequirement [0..*] -- addresses -- [1] (const) ExplanationNeed
+/// The why-question whose answer the requirement specifies. Through the
+/// question's relevance relation, the requirement follows the decision maker's
+/// goals, values and preferences, and not only what their epistemic state
+/// lacks; the pragmatic explanation that meets it answers the same question.
+relation ExplanationRequirement (const) [0..*] -- specifiesAnswerTo -- [1] (const) ExplanationQuestion
+
+/// Specifies a desired explanatory outcome, such as the person understanding
+/// why one option suits their goals better than another.
+subkind ExplanatoryOutcomeRequirement specializes ExplanationRequirement
+/// Specifies an explanatory capability the agent must have.
+subkind ExplanatoryCapabilityRequirement specializes ExplanationRequirement
+/// Specifies how the agent must behave when it explains.
+subkind ExplanatoryBehaviourRequirement specializes ExplanationRequirement
+/// Specifies a quality the explanation must have, such as being understandable
+/// to the person.
+subkind ExplanatoryQualityRequirement specializes ExplanationRequirement

@@ -1,0 +1,143 @@
+# DExOnto alignment module: PROV-O and the BDI Ontology.
+#
+# The core ontology (dexonto.ttl) is generated from dexonto.tonto and commits
+# only to gUFO. This module, maintained by hand, imports the core together with
+# two established ontologies and states how their terms correspond:
+#
+#   - PROV-O (W3C Recommendation): agents, activities, generation and
+#     association;
+#   - the BDI Ontology (FOSSR): beliefs, desires, intentions, justifications,
+#     goals, actions and world states.
+#
+# Two kinds of correspondence are used. A logical axiom (rdfs:subClassOf or
+# rdfs:subPropertyOf) is asserted only where every commitment of the imported
+# term holds of every instance of the DExOnto term. A weaker or partial
+# correspondence is stated as a SKOS mapping annotation, which carries no
+# logical entailment.
+#
+# Keeping the alignments in a separate module leaves the core free of external
+# commitments, so that it can be regenerated from the source model and reused
+# without PROV-O or the BDI Ontology.
+
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix bdi:     <https://w3id.org/fossr/ontology/bdi/> .
+@prefix dexonto: <https://w3id.org/dexonto#> .
+
+<https://w3id.org/dexonto/alignments> a owl:Ontology ;
+    rdfs:label "DExOnto alignments with PROV-O and the BDI Ontology"@en ;
+    dcterms:title "DExOnto alignments with PROV-O and the BDI Ontology"@en ;
+    dcterms:description "Aligns DExOnto, a UFO-grounded ontology of explanation seeking and decision-support explanation, with the W3C PROV Ontology and the Belief-Desire-Intention (BDI) Ontology."@en ;
+    owl:versionInfo "1.0.0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator "Francesca Urgese" ;
+    owl:imports
+        <https://w3id.org/dexonto> ,
+        <http://www.w3.org/ns/prov-o> ,
+        <https://w3id.org/fossr/ontology/bdi/> .
+
+skos:closeMatch     a owl:AnnotationProperty .
+skos:relatedMatch   a owl:AnnotationProperty .
+dcterms:title       a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:license     a owl:AnnotationProperty .
+dcterms:creator     a owl:AnnotationProperty .
+
+#################################################################
+# Agents
+#################################################################
+
+dexonto:Agent  rdfs:subClassOf prov:Agent , bdi:Agent .
+dexonto:Person rdfs:subClassOf prov:Person .
+
+# prov:SoftwareAgent is running software, whereas an artificial agent may also
+# be embodied (a robot); the correspondence is therefore close, not subsumption.
+dexonto:ArtificialAgent skos:closeMatch prov:SoftwareAgent .
+
+#################################################################
+# Mental moments
+#################################################################
+
+dexonto:MentalMoment rdfs:subClassOf bdi:MentalState .
+dexonto:Belief       rdfs:subClassOf bdi:Belief .
+dexonto:Desire       rdfs:subClassOf bdi:Desire .
+dexonto:Intention    rdfs:subClassOf bdi:Intention .
+
+#################################################################
+# Knowledge, justification and goals
+#################################################################
+
+# A justification binds a piece of knowledge, which is a belief, to its
+# epistemic grounds, and thereby justifies that belief.
+dexonto:Justification rdfs:subClassOf bdi:Justification .
+dexonto:Justification.mediatesKnowledge rdfs:subPropertyOf bdi:justifies .
+
+# bdi:Justification also covers the reason or evidence itself, which DExOnto
+# models as the epistemic ground rather than as the justification relator.
+dexonto:EpistemicGround skos:relatedMatch bdi:Justification .
+
+dexonto:Goal rdfs:subClassOf bdi:Goal .
+
+# A personal goal is a mode of the decision maker whose propositional content is
+# a goal; the BDI goal corresponds to that content rather than to the mode.
+dexonto:PersonalGoal skos:relatedMatch bdi:Goal .
+
+#################################################################
+# Situations
+#################################################################
+
+# A decision context and a received request are temporally situated conditions
+# of the world, as bdi:WorldState requires.
+dexonto:DecisionContext            rdfs:subClassOf bdi:WorldState .
+dexonto:ExplanationRequestReceived rdfs:subClassOf bdi:WorldState .
+
+# An epistemic state is constituted by an agent's beliefs, an internal
+# condition, whereas bdi:WorldState is a condition of the environment. The
+# correspondence is therefore related, not subsumption.
+dexonto:EpistemicState skos:relatedMatch bdi:WorldState .
+
+#################################################################
+# Events
+#################################################################
+
+# All three events are activities in which agents take part; asking for and
+# giving an explanation are, moreover, actions that bring about a world state.
+dexonto:Deliberation               rdfs:subClassOf prov:Activity .
+dexonto:AskForExplanation          rdfs:subClassOf prov:Activity , bdi:Action .
+dexonto:DecisionSupportExplanation rdfs:subClassOf prov:Activity , bdi:Action .
+
+# A deliberation is a mental process in the BDI sense, but the BDI Ontology
+# requires exactly one agent per mental process, whereas a deliberation in
+# DExOnto may have several participants.
+dexonto:Deliberation skos:closeMatch bdi:MentalProcess .
+
+#################################################################
+# Relations
+#################################################################
+
+# A situation brought about by an event is generated by that activity, and is
+# the world state that the action brings about.
+dexonto:AskForExplanation.broughtAbout
+    rdfs:subPropertyOf prov:generated , bdi:bringsAbout .
+dexonto:DecisionSupportExplanation.created
+    rdfs:subPropertyOf prov:generated , bdi:bringsAbout .
+
+# A mental moment created in a deliberation is generated by that deliberation.
+dexonto:ExplanationNeed.createdIn             rdfs:subPropertyOf prov:wasGeneratedBy .
+dexonto:Decision.createdIn                    rdfs:subPropertyOf prov:wasGeneratedBy .
+dexonto:ExplanationSeekingIntention.createdIn rdfs:subPropertyOf prov:wasGeneratedBy .
+
+# The decision context is the trigger that starts the deliberation.
+dexonto:DecisionContext.triggers
+    rdfs:subPropertyOf [ owl:inverseOf prov:wasStartedBy ] .
+
+# Each participating agent is associated with the activity.
+dexonto:Person.participatedInDeliberation
+    rdfs:subPropertyOf [ owl:inverseOf prov:wasAssociatedWith ] .
+dexonto:Person.participatedInAskForExplanation
+    rdfs:subPropertyOf [ owl:inverseOf prov:wasAssociatedWith ] .
+dexonto:ArtificialAgent.participatedIn
+    rdfs:subPropertyOf [ owl:inverseOf prov:wasAssociatedWith ] .

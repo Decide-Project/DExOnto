@@ -1,0 +1,11 @@
+# For each why-question: its topic, the alternative it is contrasted with, and
+# the personal aspects that determine which reasons count in an answer.
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dexonto: <https://w3id.org/dexonto#>
+
+SELECT ?question ?topic ?alternative ?aspect WHERE {
+  ?q rdfs:label ?question ;
+     dexonto:ExplanationQuestion.hasTopic/rdfs:label ?topic ;
+     dexonto:ExplanationQuestion.hasContrastClass/rdfs:label ?alternative ;
+     dexonto:ExplanationQuestion.relevantAspect/rdfs:label ?aspect .
+}

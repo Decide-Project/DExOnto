@@ -1,0 +1,12 @@
+# Which explanation needs were satisfied, by which explanation, and under which
+# explanation requirement?
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dexonto: <https://w3id.org/dexonto#>
+
+SELECT ?need ?requirement ?explanation WHERE {
+  ?n dexonto:ExplanationNeed.terminatedBy ?e .
+  ?r dexonto:ExplanationRequirement.addresses ?n .
+  ?n rdfs:label ?need .
+  ?r rdfs:label ?requirement .
+  ?e rdfs:label ?explanation .
+}

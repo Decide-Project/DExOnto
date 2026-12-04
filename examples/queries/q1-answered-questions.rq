@@ -1,0 +1,12 @@
+# Which why-questions were answered, by which explanation, and for whom?
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dexonto: <https://w3id.org/dexonto#>
+
+SELECT ?question ?explanation ?person WHERE {
+  ?e dexonto:PragmaticExplanation.answered ?q ;
+     dexonto:PragmaticExplanation.supported ?d .
+  ?p dexonto:Person.participatedInDeliberation ?d .
+  ?q rdfs:label ?question .
+  ?e rdfs:label ?explanation .
+  ?p rdfs:label ?person .
+}

@@ -1,0 +1,853 @@
+# Written by `tonto gufo` from the tonto ontology dexonto.
+# Change the model and export it again, rather than this file.
+
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix dexonto: <https://w3id.org/dexonto#> .
+
+<https://w3id.org/dexonto> a owl:Ontology ;
+    rdfs:label "DExOnto" ;
+    rdfs:comment """DExOnto is an ontology of explanation seeking and decision-support explanation
+between people and artificial agents, grounded in the Unified Foundational
+Ontology (UFO). It describes how a decision context triggers a person's
+deliberation, how an explanation need arises in that deliberation, how the
+person asks for an explanation, and how an artificial agent, intending to
+support the decision, gives a pragmatic explanation that answers the person's
+why-question and meets the applicable explanation requirements.""" ;
+    owl:imports <http://purl.org/nemo/gufo#> ;
+    dcterms:description """DExOnto is an ontology of explanation seeking and decision-support explanation
+between people and artificial agents, grounded in the Unified Foundational
+Ontology (UFO). It describes how a decision context triggers a person's
+deliberation, how an explanation need arises in that deliberation, how the
+person asks for an explanation, and how an artificial agent, intending to
+support the decision, gives a pragmatic explanation that answers the person's
+why-question and meets the applicable explanation requirements.""" ;
+    dcterms:title "DExOnto" ;
+    owl:versionInfo "1.0.0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator "Francesca Urgese" ;
+    vann:preferredNamespacePrefix "dexonto" ;
+    vann:preferredNamespaceUri "https://w3id.org/dexonto#" .
+
+dexonto:Agent a owl:Class, gufo:Category ;
+    rdfs:label "Agent" ;
+    rdfs:comment """An entity that bears mental moments and acts intentionally, such as a person
+or an artificial agent.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf gufo:FunctionalComplex .
+
+dexonto:Person a owl:Class, gufo:Kind ;
+    rdfs:label "Person" ;
+    rdfs:comment """A human being, considered as an agent who deliberates about decisions and may
+seek explanations for them.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:Agent .
+
+dexonto:ArtificialAgent a owl:Class, gufo:Kind ;
+    rdfs:label "ArtificialAgent" ;
+    rdfs:comment """An artificial system, such as a software assistant or a robot, that acts as an
+agent and can give explanations to support a person's decision.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:Agent .
+
+dexonto:Disposition a owl:Class, gufo:Category ;
+    rdfs:label "Disposition" ;
+    rdfs:comment """An intrinsic mode of an agent that can be manifested in events under suitable
+circumstances. Mental moments and personal aspects are both dispositions of the
+agent in which they inhere.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        gufo:IntrinsicMode,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:Disposition.inheresInAgent ;
+          owl:onClass dexonto:Agent ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+dexonto:MentalMoment a owl:Class, gufo:Category ;
+    rdfs:label "MentalMoment" ;
+    rdfs:comment """A mental state of an agent, such as a belief, a desire or an intention, that
+can be manifested in the agent's deliberation and actions.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:Disposition .
+
+dexonto:Belief a owl:Class, gufo:Kind ;
+    rdfs:label "Belief" ;
+    rdfs:comment "A mental moment whose propositional content the agent holds to be true." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:MentalMoment .
+
+dexonto:Desire a owl:Class, gufo:Kind ;
+    rdfs:label "Desire" ;
+    rdfs:comment """A mental moment whose propositional content is a state of affairs that a person
+wants to obtain. Desires are attributed to persons only.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        dexonto:MentalMoment,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:Desire.inheresInPerson ;
+          owl:onClass dexonto:Person ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+dexonto:Intention a owl:Class, gufo:Kind ;
+    rdfs:label "Intention" ;
+    rdfs:comment """A mental moment by which an agent is committed to bringing about a state of
+affairs through its own action.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:MentalMoment .
+
+dexonto:PersonalAspect a owl:Class, gufo:Kind ;
+    rdfs:label "PersonalAspect" ;
+    rdfs:comment """A disposition of the decision maker, such as a goal, a value, a preference or a
+disposition to seek explanations, that bears on how the options in a decision
+context are evaluated.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:Disposition .
+
+dexonto:Knowledge a owl:Class, gufo:Role ;
+    rdfs:label "Knowledge" ;
+    rdfs:comment """A belief while it is justified, that is, while a justification binds it to at
+least one epistemic ground.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        dexonto:Belief,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:Justification.mediatesKnowledge ] ;
+          owl:someValuesFrom dexonto:Justification ] .
+
+dexonto:EpistemicGround a owl:Class, gufo:RoleMixin ;
+    rdfs:label "EpistemicGround" ;
+    rdfs:comment """Whatever grounds a piece of knowledge while it justifies it: a document or a
+piece of physical evidence (objects), an agent's own perceptual or remembered
+experience (an intrinsic mode of that agent), or the reliance on someone's
+word that a testimony leaves behind (an extrinsic mode of the hearer that
+depends on the testifier). Nothing is an epistemic ground in itself; it is one
+while a justification binds it to knowledge.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        [ a owl:Class ;
+          owl:unionOf (
+              gufo:Collection
+              gufo:ExtrinsicMode
+              gufo:FunctionalComplex
+              gufo:IntrinsicMode
+              gufo:Quantity
+          ) ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:Justification.mediatesEpistemicGround ] ;
+          owl:someValuesFrom dexonto:Justification ] .
+
+dexonto:Justification a owl:Class, gufo:Kind ;
+    rdfs:label "Justification" ;
+    rdfs:comment """The relationship that binds a piece of knowledge to the epistemic grounds on
+which it is held. It lasts as long as the belief is held on those grounds.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        gufo:Relator,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:Justification.mediatesKnowledge ;
+          owl:onClass dexonto:Knowledge ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:Justification.mediatesEpistemicGround ;
+          owl:someValuesFrom dexonto:EpistemicGround ] .
+
+dexonto:EpistemicState a owl:Class, gufo:SituationType ;
+    rdfs:label "EpistemicState" ;
+    rdfs:comment "A situation constituted by the beliefs an agent holds at a given time." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        gufo:Situation,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:EpistemicState.includesBelief ;
+          owl:someValuesFrom dexonto:Belief ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:DecisionSupportExplanation.created ] ;
+          owl:onClass dexonto:DecisionSupportExplanation ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+dexonto:DecisionContext a owl:Class, gufo:SituationType ;
+    rdfs:label "DecisionContext" ;
+    rdfs:comment """A situation in which a person faces a choice among two or more options. It
+comprises the person's epistemic state, the personal aspects that bear on the
+choice, and the options at hand.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        gufo:Situation,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:EpistemicState.isProperPartOf ] ;
+          owl:someValuesFrom dexonto:EpistemicState ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:DecisionContext.includesOption ;
+          owl:onClass dexonto:Option ;
+          owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ] .
+
+dexonto:ExplanationRequestReceived a owl:Class, gufo:SituationType ;
+    rdfs:label "ExplanationRequestReceived" ;
+    rdfs:comment """The situation that obtains once a request for an explanation has reached the
+agent to whom it was addressed.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        gufo:Situation,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:SupportIntention.arisesFrom ] ;
+          owl:onClass dexonto:SupportIntention ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:AskForExplanation.broughtAbout ] ;
+          owl:onClass dexonto:AskForExplanation ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+dexonto:ExplanationNeed a owl:Class, gufo:SubKind ;
+    rdfs:label "ExplanationNeed" ;
+    rdfs:comment "A desire whose content is to obtain an explanation for a decision." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        dexonto:Desire,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ExplanationNeed.createdIn ;
+          owl:onClass dexonto:Deliberation ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ExplanationNeed.terminatedBy ;
+          owl:onClass dexonto:DecisionSupportExplanation ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ExplanationNeed.concerns ;
+          owl:onClass dexonto:ExplanationQuestion ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+dexonto:SupportIntention a owl:Class, gufo:SubKind ;
+    rdfs:label "SupportIntention" ;
+    rdfs:comment """An agent's intention whose content is to support someone's decision with an
+explanation.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        dexonto:Intention,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:SupportIntention.arisesFrom ;
+          owl:onClass dexonto:ExplanationRequestReceived ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:SupportIntention.terminatedBy ;
+          owl:onClass dexonto:DecisionSupportExplanation ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:SupportIntention.hasPropositionalContent ;
+          owl:someValuesFrom dexonto:ExplanationRequirement ] .
+
+dexonto:Decision a owl:Class, gufo:Role ;
+    rdfs:label "Decision" ;
+    rdfs:comment """An intention to pursue one of the options of a decision context, formed as the
+outcome of a deliberation.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        dexonto:Intention,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:Decision.createdIn ;
+          owl:onClass dexonto:Deliberation ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+dexonto:ExplanationSeekingIntention a owl:Class, gufo:Role ;
+    rdfs:label "ExplanationSeekingIntention" ;
+    rdfs:comment """An intention to obtain an explanation, formed in a deliberation when the person
+resolves to ask for one.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        dexonto:Intention,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ExplanationSeekingIntention.createdIn ;
+          owl:onClass dexonto:Deliberation ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+dexonto:Deliberation a owl:Class, gufo:EventType ;
+    rdfs:label "Deliberation" ;
+    rdfs:comment """The mental process in which a person evaluates the options of a decision
+context against their beliefs and personal aspects and arrives at a decision.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        gufo:Event,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:DecisionContext.triggers ] ;
+          owl:onClass dexonto:DecisionContext ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:Person.participatedInDeliberation ] ;
+          owl:someValuesFrom dexonto:Person ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:Deliberation.evaluated ;
+          owl:onClass dexonto:Option ;
+          owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ] .
+
+dexonto:AskForExplanation a owl:Class, gufo:EventType ;
+    rdfs:label "AskForExplanation" ;
+    rdfs:comment """The event in which a person requests an explanation from an agent by posing a
+why-question.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        gufo:Event,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:ExplanationSeekingIntention.manifestedBy ] ;
+          owl:onClass dexonto:ExplanationSeekingIntention ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:AskForExplanation.broughtAbout ;
+          owl:someValuesFrom dexonto:ExplanationRequestReceived ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:Person.participatedInAskForExplanation ] ;
+          owl:onClass dexonto:Person ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:AskForExplanation.posed ;
+          owl:onClass dexonto:ExplanationQuestion ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+dexonto:DecisionSupportExplanation a owl:Class, gufo:EventType ;
+    rdfs:label "DecisionSupportExplanation" ;
+    rdfs:comment """The event in which an artificial agent gives a person an explanation intended
+to support that person's decision.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        gufo:Event,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:ExplanationNeed.terminatedBy ] ;
+          owl:onClass dexonto:ExplanationNeed ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:SupportIntention.terminatedBy ] ;
+          owl:onClass dexonto:SupportIntention ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:SupportIntention.manifestedBy ] ;
+          owl:onClass dexonto:SupportIntention ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:DecisionSupportExplanation.created ;
+          owl:someValuesFrom dexonto:EpistemicState ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:ArtificialAgent.participatedIn ] ;
+          owl:someValuesFrom dexonto:ArtificialAgent ] .
+
+dexonto:Goal a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Goal" ;
+    rdfs:comment "A proposition describing a state of affairs that an agent aims to bring about." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf gufo:AbstractIndividual .
+
+dexonto:Requirement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "Requirement" ;
+    rdfs:comment "A goal that a system, or its behaviour, must satisfy." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:Goal .
+
+dexonto:ExplanationRequirement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "ExplanationRequirement" ;
+    rdfs:comment """A requirement on the explanations an artificial agent gives: what an explanation
+must achieve, or what the agent or its explanations must be like, for it to
+address a person's explanation need.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        dexonto:Requirement,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ExplanationRequirement.addresses ;
+          owl:onClass dexonto:ExplanationNeed ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ExplanationRequirement.specifiesAnswerTo ;
+          owl:onClass dexonto:ExplanationQuestion ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+dexonto:PersonalGoal a owl:Class, gufo:SubKind ;
+    rdfs:label "PersonalGoal" ;
+    rdfs:comment """A personal aspect by which the decision maker pursues a goal in the decision
+context; its propositional content is that goal.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        dexonto:PersonalAspect,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:PersonalGoal.hasPropositionalContent ;
+          owl:onClass dexonto:Goal ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+dexonto:PersonalValue a owl:Class, gufo:SubKind ;
+    rdfs:label "PersonalValue" ;
+    rdfs:comment "What the decision maker values, such as sustainability or financial security." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:PersonalAspect .
+
+dexonto:PersonalPreference a owl:Class, gufo:SubKind ;
+    rdfs:label "PersonalPreference" ;
+    rdfs:comment "A preference of the decision maker for one option over others." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        dexonto:PersonalAspect,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:PersonalPreference.prefers ;
+          owl:onClass dexonto:Option ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:PersonalPreference.over ;
+          owl:someValuesFrom dexonto:Option ] .
+
+dexonto:ExplanationSeekingDisposition a owl:Class, gufo:SubKind ;
+    rdfs:label "ExplanationSeekingDisposition" ;
+    rdfs:comment """A stable disposition of a person to seek explanations, triggered by decision
+contexts and manifested in deliberation.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:PersonalAspect .
+
+dexonto:Option a owl:Class, gufo:ConcreteIndividualType ;
+    rdfs:label "Option" ;
+    rdfs:comment """An alternative the decision maker considers in a decision context, such as a
+medical treatment, a mortgage or an energy contract.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf [ a owl:Class ;
+                      owl:unionOf (
+                          gufo:Collection
+                          gufo:Event
+                          gufo:FunctionalComplex
+                          gufo:Quantity
+                      ) ] .
+
+dexonto:ExplanationQuestion a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "ExplanationQuestion" ;
+    rdfs:comment """A why-question asked in a decision context: why the topic rather than the
+other options in its contrast class. The decision maker's goals, values and
+preferences determine which reasons count in an answer, and the decision
+context determines both what the question is and what makes an answer good.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        gufo:AbstractIndividual,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ExplanationQuestion.hasTopic ;
+          owl:onClass dexonto:Option ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ExplanationQuestion.hasContrastClass ;
+          owl:someValuesFrom dexonto:Option ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ExplanationQuestion.relevantAspect ;
+          owl:someValuesFrom dexonto:PersonalAspect ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ExplanationQuestion.askedIn ;
+          owl:onClass dexonto:DecisionContext ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+dexonto:PragmaticExplanation a owl:Class, gufo:EventType ;
+    rdfs:label "PragmaticExplanation" ;
+    rdfs:comment """A decision support explanation that answered the decision maker's
+why-question in its decision context.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        dexonto:DecisionSupportExplanation,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:PragmaticExplanation.answered ;
+          owl:onClass dexonto:ExplanationQuestion ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:PragmaticExplanation.supported ;
+          owl:onClass dexonto:Deliberation ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+dexonto:ExplanatoryOutcomeRequirement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "ExplanatoryOutcomeRequirement" ;
+    rdfs:comment """Specifies a desired explanatory outcome, such as the person understanding
+why one option suits their goals better than another.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:ExplanationRequirement .
+
+dexonto:ExplanatoryCapabilityRequirement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "ExplanatoryCapabilityRequirement" ;
+    rdfs:comment "Specifies an explanatory capability the agent must have." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:ExplanationRequirement .
+
+dexonto:ExplanatoryBehaviourRequirement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "ExplanatoryBehaviourRequirement" ;
+    rdfs:comment "Specifies how the agent must behave when it explains." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:ExplanationRequirement .
+
+dexonto:ExplanatoryQualityRequirement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "ExplanatoryQualityRequirement" ;
+    rdfs:comment """Specifies a quality the explanation must have, such as being understandable
+to the person.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:ExplanationRequirement .
+
+dexonto:Disposition.inheresInAgent a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "Disposition.inheresInAgent" ;
+    rdfs:comment "The agent in which the disposition inheres." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:Disposition ;
+    rdfs:range dexonto:Agent ;
+    rdfs:subPropertyOf gufo:inheresIn .
+
+dexonto:Desire.inheresInPerson a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "Desire.inheresInPerson" ;
+    rdfs:comment "The person in whom the desire inheres." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:Desire ;
+    rdfs:range dexonto:Person ;
+    rdfs:subPropertyOf gufo:inheresIn .
+
+dexonto:Justification.mediatesKnowledge a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "Justification.mediatesKnowledge" ;
+    rdfs:comment "The knowledge that the justification supports." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:Justification ;
+    rdfs:range dexonto:Knowledge ;
+    rdfs:subPropertyOf gufo:mediates .
+
+dexonto:Justification.mediatesEpistemicGround a owl:ObjectProperty ;
+    rdfs:label "Justification.mediatesEpistemicGround" ;
+    rdfs:comment "An epistemic ground on which the knowledge is held." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:Justification ;
+    rdfs:range dexonto:EpistemicGround ;
+    rdfs:subPropertyOf gufo:mediates .
+
+dexonto:EpistemicState.includesBelief a owl:ObjectProperty ;
+    rdfs:label "includesBelief" ;
+    rdfs:comment "A belief that is part of the epistemic state." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:EpistemicState ;
+    rdfs:range dexonto:Belief ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:standsIn ] .
+
+dexonto:DecisionContext.includesPersonalAspect a owl:ObjectProperty ;
+    rdfs:label "includesPersonalAspect" ;
+    rdfs:comment "A personal aspect of the decision maker that takes part in the decision context." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:DecisionContext ;
+    rdfs:range dexonto:PersonalAspect ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:standsIn ] .
+
+dexonto:EpistemicState.isProperPartOf a owl:ObjectProperty ;
+    rdfs:label "isProperPartOf" ;
+    rdfs:comment "The decision context of which the epistemic state is a proper part." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:EpistemicState ;
+    rdfs:range dexonto:DecisionContext ;
+    rdfs:subPropertyOf gufo:isSituationProperPartOf .
+
+dexonto:ExplanationNeed.createdIn a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "createdIn" ;
+    rdfs:comment "The deliberation in which the explanation need arose." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ExplanationNeed ;
+    rdfs:range dexonto:Deliberation ;
+    rdfs:subPropertyOf gufo:wasCreatedIn .
+
+dexonto:Decision.createdIn a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "createdIn" ;
+    rdfs:comment "The deliberation in which the decision was taken." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:Decision ;
+    rdfs:range dexonto:Deliberation ;
+    rdfs:subPropertyOf gufo:wasCreatedIn .
+
+dexonto:ExplanationSeekingIntention.createdIn a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "createdIn" ;
+    rdfs:comment "The deliberation in which the intention to seek an explanation was formed." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ExplanationSeekingIntention ;
+    rdfs:range dexonto:Deliberation ;
+    rdfs:subPropertyOf gufo:wasCreatedIn .
+
+dexonto:SupportIntention.arisesFrom a
+        owl:ObjectProperty,
+        owl:FunctionalProperty,
+        owl:InverseFunctionalProperty ;
+    rdfs:label "arisesFrom" ;
+    rdfs:comment """The received request from which the support intention arises: the intention
+exists only because the request was received.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:SupportIntention ;
+    rdfs:range dexonto:ExplanationRequestReceived ;
+    rdfs:subPropertyOf gufo:historicallyDependsOn .
+
+dexonto:ExplanationNeed.terminatedBy a
+        owl:ObjectProperty,
+        owl:FunctionalProperty,
+        owl:InverseFunctionalProperty ;
+    rdfs:label "terminatedBy" ;
+    rdfs:comment """The decision support explanation that, meeting the applicable explanation
+requirements, satisfies the need, which thereupon ceases to exist.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ExplanationNeed ;
+    rdfs:range dexonto:DecisionSupportExplanation ;
+    rdfs:subPropertyOf gufo:wasTerminatedIn .
+
+dexonto:SupportIntention.terminatedBy a
+        owl:ObjectProperty,
+        owl:FunctionalProperty,
+        owl:InverseFunctionalProperty ;
+    rdfs:label "terminatedBy" ;
+    rdfs:comment """The decision support explanation that fulfils the agent's intention to support
+the decision, which thereupon ceases to exist.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:SupportIntention ;
+    rdfs:range dexonto:DecisionSupportExplanation ;
+    rdfs:subPropertyOf gufo:wasTerminatedIn .
+
+dexonto:DecisionContext.triggers a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "triggers" ;
+    rdfs:comment "A deliberation that the decision context triggers." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:DecisionContext ;
+    rdfs:range dexonto:Deliberation ;
+    rdfs:subPropertyOf gufo:contributedToTrigger .
+
+dexonto:ExplanationNeed.manifestedBy a owl:ObjectProperty ;
+    rdfs:label "manifestedBy" ;
+    rdfs:comment "A deliberation in which the explanation need is manifested." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ExplanationNeed ;
+    rdfs:range dexonto:Deliberation ;
+    rdfs:subPropertyOf gufo:manifestedIn .
+
+dexonto:ExplanationSeekingIntention.manifestedBy a
+        owl:ObjectProperty,
+        owl:InverseFunctionalProperty ;
+    rdfs:label "manifestedBy" ;
+    rdfs:comment """The request for an explanation in which the explanation-seeking intention is
+manifested.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ExplanationSeekingIntention ;
+    rdfs:range dexonto:AskForExplanation ;
+    rdfs:subPropertyOf gufo:manifestedIn .
+
+dexonto:SupportIntention.manifestedBy a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "manifestedBy" ;
+    rdfs:comment "The explanation in which the support intention is manifested." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:SupportIntention ;
+    rdfs:range dexonto:DecisionSupportExplanation ;
+    rdfs:subPropertyOf gufo:manifestedIn .
+
+dexonto:AskForExplanation.broughtAbout a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "broughtAbout" ;
+    rdfs:comment "The situation that the request brings about: the request has been received." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:AskForExplanation ;
+    rdfs:range dexonto:ExplanationRequestReceived ;
+    rdfs:subPropertyOf gufo:broughtAbout .
+
+dexonto:DecisionSupportExplanation.created a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "created" ;
+    rdfs:comment """The epistemic state that results from the explanation, in which the person holds
+the beliefs the explanation conveyed.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:DecisionSupportExplanation ;
+    rdfs:range dexonto:EpistemicState ;
+    rdfs:subPropertyOf gufo:broughtAbout .
+
+dexonto:Person.participatedInDeliberation a owl:ObjectProperty ;
+    rdfs:label "participatedInDeliberation" ;
+    rdfs:comment "A deliberation in which the person took part." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:Person ;
+    rdfs:range dexonto:Deliberation ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+dexonto:Person.participatedInAskForExplanation a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "participatedInAskForExplanation" ;
+    rdfs:comment "A request for an explanation that the person made." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:Person ;
+    rdfs:range dexonto:AskForExplanation ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+dexonto:ArtificialAgent.participatedIn a owl:ObjectProperty ;
+    rdfs:label "participatedIn" ;
+    rdfs:comment "An explanation in whose giving the artificial agent took part." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ArtificialAgent ;
+    rdfs:range dexonto:DecisionSupportExplanation ;
+    rdfs:subPropertyOf gufo:participatedIn .
+
+dexonto:SupportIntention.hasPropositionalContent a owl:ObjectProperty ;
+    rdfs:label "hasPropositionalContent" ;
+    rdfs:comment """The explanation requirement that is the content of the support intention: the
+agent intends to give an explanation that meets it.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:SupportIntention ;
+    rdfs:range dexonto:ExplanationRequirement .
+
+dexonto:PersonalGoal.hasPropositionalContent a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "hasPropositionalContent" ;
+    rdfs:comment "The goal that is the content of the personal goal." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:PersonalGoal ;
+    rdfs:range dexonto:Goal .
+
+dexonto:DecisionContext.includesOption a owl:ObjectProperty ;
+    rdfs:label "includesOption" ;
+    rdfs:comment "An option among which the decision maker chooses in the decision context." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:DecisionContext ;
+    rdfs:range dexonto:Option ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:standsIn ] .
+
+dexonto:PersonalPreference.prefers a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "prefers" ;
+    rdfs:comment "The preferred option." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:PersonalPreference ;
+    rdfs:range dexonto:Option .
+
+dexonto:PersonalPreference.over a owl:ObjectProperty ;
+    rdfs:label "over" ;
+    rdfs:comment "An option the preferred one is preferred over." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:PersonalPreference ;
+    rdfs:range dexonto:Option .
+
+dexonto:Deliberation.evaluated a owl:ObjectProperty ;
+    rdfs:label "evaluated" ;
+    rdfs:comment "An option the decision maker evaluated in the deliberation." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:Deliberation ;
+    rdfs:range dexonto:Option .
+
+dexonto:PersonalAspect.manifestedBy a owl:ObjectProperty ;
+    rdfs:label "manifestedBy" ;
+    rdfs:comment """A deliberation in which the personal aspect is manifested, as the options are
+evaluated against the decision maker's goals, values, preferences and
+dispositions.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:PersonalAspect ;
+    rdfs:range dexonto:Deliberation ;
+    rdfs:subPropertyOf gufo:manifestedIn .
+
+dexonto:Belief.manifestedBy a owl:ObjectProperty ;
+    rdfs:label "manifestedBy" ;
+    rdfs:comment """A deliberation in which the belief is manifested: what the decision maker
+believes about the options, in their epistemic state, informs the evaluation.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:Belief ;
+    rdfs:range dexonto:Deliberation ;
+    rdfs:subPropertyOf gufo:manifestedIn .
+
+dexonto:ExplanationSeekingDisposition.manifestedBy a owl:ObjectProperty ;
+    rdfs:label "manifestedBy" ;
+    rdfs:comment """A deliberation in which the person's disposition to seek explanations is
+manifested.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ExplanationSeekingDisposition ;
+    rdfs:range dexonto:Deliberation ;
+    rdfs:subPropertyOf gufo:manifestedIn .
+
+dexonto:ExplanationQuestion.hasTopic a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "hasTopic" ;
+    rdfs:comment "The option the question asks about: P in \"why P rather than Q?\"." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ExplanationQuestion ;
+    rdfs:range dexonto:Option .
+
+dexonto:ExplanationQuestion.hasContrastClass a owl:ObjectProperty ;
+    rdfs:label "hasContrastClass" ;
+    rdfs:comment """An alternative against which the topic is contrasted: a member of Q in \"why P
+rather than Q?\".""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ExplanationQuestion ;
+    rdfs:range dexonto:Option .
+
+dexonto:ExplanationQuestion.relevantAspect a owl:ObjectProperty ;
+    rdfs:label "relevantAspect" ;
+    rdfs:comment """A personal aspect of the decision maker that determines which reasons count as
+relevant in an answer to the question.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ExplanationQuestion ;
+    rdfs:range dexonto:PersonalAspect .
+
+dexonto:ExplanationQuestion.askedIn a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "askedIn" ;
+    rdfs:comment "The decision context in which the question arises." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ExplanationQuestion ;
+    rdfs:range dexonto:DecisionContext .
+
+dexonto:ExplanationNeed.concerns a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "concerns" ;
+    rdfs:comment "The question whose answer, as explanatory information, would satisfy the need." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ExplanationNeed ;
+    rdfs:range dexonto:ExplanationQuestion .
+
+dexonto:AskForExplanation.posed a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "posed" ;
+    rdfs:comment "The question the person posed when asking for an explanation." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:AskForExplanation ;
+    rdfs:range dexonto:ExplanationQuestion .
+
+dexonto:PragmaticExplanation.answered a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "answered" ;
+    rdfs:comment "The why-question that the explanation answered." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:PragmaticExplanation ;
+    rdfs:range dexonto:ExplanationQuestion .
+
+dexonto:PragmaticExplanation.supported a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "supported" ;
+    rdfs:comment """The deliberation of which the explanation is a structural part: given while
+the deliberation is under way, it supported the decision maker's evaluation
+of the options.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:PragmaticExplanation ;
+    rdfs:range dexonto:Deliberation ;
+    rdfs:subPropertyOf gufo:isEventProperPartOf .
+
+dexonto:ExplanationRequirement.addresses a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "addresses" ;
+    rdfs:comment """The explanation need of the person that the requirement is meant to address
+during their deliberation.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ExplanationRequirement ;
+    rdfs:range dexonto:ExplanationNeed .
+
+dexonto:ExplanationRequirement.specifiesAnswerTo a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "specifiesAnswerTo" ;
+    rdfs:comment """The why-question whose answer the requirement specifies. Through the
+question's relevance relation, the requirement follows the decision maker's
+goals, values and preferences, and not only what their epistemic state
+lacks; the pragmatic explanation that meets it answers the same question.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ExplanationRequirement ;
+    rdfs:range dexonto:ExplanationQuestion .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        dexonto:ArtificialAgent
+        dexonto:AskForExplanation
+        dexonto:Belief
+        dexonto:DecisionContext
+        dexonto:DecisionSupportExplanation
+        dexonto:Deliberation
+        dexonto:Desire
+        dexonto:EpistemicState
+        dexonto:ExplanationQuestion
+        dexonto:ExplanationRequestReceived
+        dexonto:Goal
+        dexonto:Intention
+        dexonto:Justification
+        dexonto:Person
+        dexonto:PersonalAspect
+    ) .
+
+dcterms:creator a owl:AnnotationProperty .
+
+dcterms:description a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+
+vann:preferredNamespaceUri a owl:AnnotationProperty .

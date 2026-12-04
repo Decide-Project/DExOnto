@@ -1,0 +1,93 @@
+# Worked example: choosing an energy contract.
+#
+# Alex must choose between two energy contracts, greenFlex and basicFix. Alex
+# values the environment and has a budget, and while deliberating comes to need
+# an explanation: why greenFlex rather than basicFix? An artificial assistant,
+# intending to support the decision under explanation requirement r1, gives a
+# pragmatic explanation that answers the question; Alex's need is satisfied and
+# a new epistemic state results.
+#
+# This is the scenario drawn in figures/fig8-application. Load it together with
+# dexonto.ttl (and gUFO) to query it.
+
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dexonto: <https://w3id.org/dexonto#> .
+@prefix ex:      <https://example.org/energy-contract#> .
+
+# --- Agents --------------------------------------------------------------------
+
+ex:alex a dexonto:Person ;
+    rdfs:label "Alex" .
+
+ex:assistant a dexonto:ArtificialAgent ;
+    rdfs:label "energy assistant" .
+
+# --- The decision context ------------------------------------------------------
+
+ex:greenFlex a dexonto:Option ;
+    rdfs:label "greenFlex contract" .
+
+ex:basicFix a dexonto:Option ;
+    rdfs:label "basicFix contract" .
+
+ex:environment a dexonto:PersonalValue ;
+    rdfs:label "Alex values the environment" ;
+    dexonto:Disposition.inheresInAgent ex:alex .
+
+ex:budget a dexonto:PersonalGoal ;
+    rdfs:label "Alex keeps to a monthly budget" ;
+    dexonto:Disposition.inheresInAgent ex:alex .
+
+ex:c1 a dexonto:DecisionContext ;
+    rdfs:label "Alex choosing an energy contract" ;
+    dexonto:DecisionContext.includesOption ex:greenFlex , ex:basicFix ;
+    dexonto:DecisionContext.includesPersonalAspect ex:environment , ex:budget ;
+    dexonto:DecisionContext.triggers ex:d1 .
+
+ex:d1 a dexonto:Deliberation ;
+    rdfs:label "Alex's deliberation" ;
+    dexonto:Deliberation.evaluated ex:greenFlex , ex:basicFix .
+
+ex:alex dexonto:Person.participatedInDeliberation ex:d1 .
+
+# --- The explanation need and the question -----------------------------------------
+
+ex:q1 a dexonto:ExplanationQuestion ;
+    rdfs:label "Why greenFlex rather than basicFix?" ;
+    dexonto:ExplanationQuestion.hasTopic ex:greenFlex ;
+    dexonto:ExplanationQuestion.hasContrastClass ex:basicFix ;
+    dexonto:ExplanationQuestion.relevantAspect ex:environment , ex:budget ;
+    dexonto:ExplanationQuestion.askedIn ex:c1 .
+
+ex:n1 a dexonto:ExplanationNeed ;
+    rdfs:label "Alex's need for an explanation" ;
+    dexonto:Desire.inheresInPerson ex:alex ;
+    dexonto:ExplanationNeed.createdIn ex:d1 ;
+    dexonto:ExplanationNeed.concerns ex:q1 ;
+    dexonto:ExplanationNeed.terminatedBy ex:e1 .
+
+# --- The assistant's side -------------------------------------------------------
+
+ex:r1 a dexonto:ExplanatoryOutcomeRequirement ;
+    rdfs:label "Alex understands what the extra cost of greenFlex achieves" ;
+    dexonto:ExplanationRequirement.addresses ex:n1 ;
+    dexonto:ExplanationRequirement.specifiesAnswerTo ex:q1 .
+
+ex:si1 a dexonto:SupportIntention ;
+    rdfs:label "the assistant's intention to support Alex's decision" ;
+    dexonto:Disposition.inheresInAgent ex:assistant ;
+    dexonto:SupportIntention.hasPropositionalContent ex:r1 ;
+    dexonto:SupportIntention.manifestedBy ex:e1 .
+
+# --- The explanation -----------------------------------------------------------------
+
+ex:e1 a dexonto:PragmaticExplanation ;
+    rdfs:label "the assistant's explanation of greenFlex over basicFix" ;
+    dexonto:PragmaticExplanation.answered ex:q1 ;
+    dexonto:PragmaticExplanation.supported ex:d1 ;
+    dexonto:DecisionSupportExplanation.created ex:s2 .
+
+ex:assistant dexonto:ArtificialAgent.participatedIn ex:e1 .
+
+ex:s2 a dexonto:EpistemicState ;
+    rdfs:label "Alex's epistemic state after the explanation" .

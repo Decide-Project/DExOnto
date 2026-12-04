@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Resolves the DExOnto ontology IRIs to the local files, for Protégé and the
+     OWL API, until the w3id.org redirects are in place. -->
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="https://w3id.org/dexonto" uri="dexonto.ttl"/>
+    <uri name="https://w3id.org/dexonto/alignments" uri="dexonto-alignments.ttl"/>
+    <uri name="https://w3id.org/dexonto/eo-alignments" uri="dexonto-eo-alignments.ttl"/>
+</catalog>

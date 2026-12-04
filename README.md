@@ -13,7 +13,7 @@
   <b>
     <a href="#-what-is-dexonto">About</a> ·
     <a href="#-what-it-is-for">Purpose</a> ·
-    <a href="#-core-ideas">Core ideas</a> ·
+    <a href="#-core-elements">Core Elements</a> ·
     <a href="#-a-worked-example">Example</a> ·
     <a href="#-getting-started">Getting started</a> ·
     <a href="#-whats-in-this-repository">Contents</a> ·

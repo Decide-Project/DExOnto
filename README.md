@@ -9,18 +9,6 @@
   <img src="https://img.shields.io/badge/license-CC_BY_4.0-ffbeaa?style=for-the-badge" alt="CC BY 4.0">
 </p>
 
-<p align="center">
-  <b>
-    <a href="what-is-dexonto">About</a> ·
-    <a href="what-it-is-for">Purpose</a> ·
-    <a href="core-elements">Core Elements</a> ·
-    <a href="#-a-worked-example">Example</a> ·
-    <a href="getting-started">Getting started</a> ·
-    <a href="whats-in-this-repository">Contents</a> ·
-    <a href="#-citing-dexonto">Cite</a>
-  </b>
-</p>
-
 ---
 
 ## What is DExOnto?

@@ -71,7 +71,7 @@ want explanations and *what* makes an explanation serve them. You can use it to:
 
 ---
 
-## Core Elements
+## Core elements
 
 <p align="center">
   <img src="docs/assets/process.gif" alt="The explanation process in six steps, from decision context to a new epistemic state" width="100%">

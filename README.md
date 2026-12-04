@@ -11,19 +11,19 @@
 
 <p align="center">
   <b>
-    <a href="#-what-is-dexonto">About</a> ·
-    <a href="#-what-it-is-for">Purpose</a> ·
-    <a href="#-core-ideas">Core ideas</a> ·
+    <a href="what-is-dexonto">About</a> ·
+    <a href="what-it-is-for">Purpose</a> ·
+    <a href="core-elements">Core Elements</a> ·
     <a href="#-a-worked-example">Example</a> ·
-    <a href="#-getting-started">Getting started</a> ·
-    <a href="#-whats-in-this-repository">Contents</a> ·
+    <a href="getting-started">Getting started</a> ·
+    <a href="whats-in-this-repository">Contents</a> ·
     <a href="#-citing-dexonto">Cite</a>
   </b>
 </p>
 
 ---
 
-## 🌸 What is DExOnto?
+## What is DExOnto?
 
 **DExOnto** is an ontology of **explanation seeking** and **decision-support
 explanation** between people and artificial agents. It is grounded in the
@@ -47,32 +47,32 @@ person's epistemic state changes.
 | 🏷️ **Namespace** | `https://w3id.org/dexonto#` (prefix `dexonto:`) |
 | 📦 **Version** | 1.0.0 |
 | 📜 **License** | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| ✍️ **Creator** | Francesca Urgese |
+| ✍️ **Creator** | Francesca Urgese, Renata Guizzardi, Giancarlo Guizzardi |
 
 ---
 
-## 🎯 What it is for
+## What it is for
 
 DExOnto gives a shared, well-founded vocabulary for talking about *why* people
 want explanations and *what* makes an explanation serve them. You can use it to:
 
-- 💗 **Design explainable decision-support systems.** Derive explanation
+-  **Design explainable decision-support systems.** Derive explanation
   requirements from the user's decision context, explanation need and
   personal aspects, rather than from the model's internals alone.
-- 🧠 **Represent the user behind the question.** Record whose need an
+- **Represent the user behind the question.** Record whose need an
   explanation addresses, which why-question it answers, and which goals, values
   and preferences make a reason relevant.
-- ✅ **Check explanations against requirements.** Query which needs were
+- **Check explanations against requirements.** Query which needs were
   satisfied, by which explanation, and under which requirement.
-- 🗂️ **Annotate and analyse explanation dialogues.** Describe studies or logs in
+- **Annotate and analyse explanation dialogues.** Describe studies or logs in
   which people ask for and receive explanations, in a form that can be queried
   and compared.
-- 🔗 **Connect to existing ontologies.** Optional alignment modules relate
+- **Connect to existing ontologies.** Optional alignment modules relate
   DExOnto to PROV-O, the BDI Ontology, the Explanation Ontology (EO) and SIO.
 
 ---
 
-## ✨ Core ideas
+## Core Elements
 
 <p align="center">
   <img src="docs/assets/process.gif" alt="The explanation process in six steps, from decision context to a new epistemic state" width="100%">
@@ -81,15 +81,15 @@ want explanations and *what* makes an explanation serve them. You can use it to:
 | Concept | UFO category | In a sentence |
 |---|---|---|
 | 🧍 `Person` · 🤖 `ArtificialAgent` | kind | The agents: one deliberates and asks, the other explains. |
-| 🌷 `DecisionContext` | situation | A choice among two or more `Option`s, with the person's epistemic state and personal aspects. |
+|  `DecisionContext` | situation | A choice among two or more `Option`s, with the person's epistemic state and personal aspects. |
 | 💭 `Deliberation` | event | The person evaluates the options against their beliefs and personal aspects. |
-| 💌 `ExplanationNeed` | intrinsic mode (desire) | A desire, arising in the deliberation, to obtain an explanation for the decision. |
+|  `ExplanationNeed` | intrinsic mode (desire) | A desire, arising in the deliberation, to obtain an explanation for the decision. |
 | ❓ `ExplanationQuestion` | abstract individual | *Why P rather than Q?*: a topic, a contrast class and the relevant personal aspects. |
 | 🙋 `AskForExplanation` | event | The person poses the why-question to an agent. |
-| 🎀 `SupportIntention` | intrinsic mode (intention) | The agent's intention to support the decision; its content is an explanation requirement. |
+|  `SupportIntention` | intrinsic mode (intention) | The agent's intention to support the decision; its content is an explanation requirement. |
 | 💡 `PragmaticExplanation` | event | The explanation that answers the why-question within the deliberation. |
 | 📋 `ExplanationRequirement` | abstract individual | What an explanation must achieve, or what the agent and its explanations must be like (outcome, capability, behaviour, quality). |
-| 🧩 `PersonalAspect` | intrinsic mode | The person's goals, values, preferences and disposition to seek explanations. |
+| `PersonalAspect` | intrinsic mode | The person's goals, values, preferences and disposition to seek explanations. |
 | 📚 `Knowledge` · `Justification` · `EpistemicGround` | role · relator · role mixin | A justified belief, the relationship that justifies it, and what it is held on. |
 
 Every class and relation carries a definition (`rdfs:comment`) in the OWL file.
@@ -150,9 +150,9 @@ The [instance diagram](figures/fig8-application.pdf) draws the full scenario.
 
 ---
 
-## 🚀 Getting started
+## Getting started
 
-### 🦋 Open it in Protégé
+### Open it in Protégé
 
 1. Download or clone this repository.
 2. In Protégé, open **`dexonto.ttl`** for the core ontology, or
@@ -162,7 +162,7 @@ The [instance diagram](figures/fig8-application.pdf) draws the full scenario.
    imports between the local files. gUFO, PROV-O, BDI and EO are retrieved from
    their own IRIs, so the first load needs a network connection.
 
-### 🐍 Query it from Python
+### Query it from Python
 
 ```python
 from rdflib import Graph
@@ -188,7 +188,7 @@ Three ready-made queries are in [`examples/queries/`](examples/queries/):
 | [`q2-relevant-aspects.rq`](examples/queries/q2-relevant-aspects.rq) | What is each question's topic and contrast, and which personal aspects make reasons relevant? |
 | [`q3-satisfied-needs.rq`](examples/queries/q3-satisfied-needs.rq) | Which explanation needs were satisfied, by which explanation, under which requirement? |
 
-### 🌱 Use it in your own ontology or data
+### Use it in your own ontology or data
 
 - **Describe data** with DExOnto terms, as in the example: type your
   individuals with its classes and link them with its properties.
@@ -205,7 +205,7 @@ Three ready-made queries are in [`examples/queries/`](examples/queries/):
   `dexonto:ExplanationNeed.concerns` links an explanation need to the question
   it concerns.
 
-### 🎨 Edit the model
+### Edit the model
 
 The source of truth is **`dexonto.tonto`**. Open the folder in VS Code with the
 Tonto extension, edit the model, check it (no errors or warnings), and run the
@@ -231,7 +231,7 @@ aligned ontologies.
 
 ---
 
-## 🗂️ What's in this repository
+## What's in this repository
 
 ```
 dexonto.tonto                 the source model (OntoUML, in Tonto)
@@ -287,9 +287,6 @@ If you use DExOnto, please cite it as:
 ---
 
 ## 📜 License
-
-DExOnto is released under the
-[Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
 You may share and adapt it for any purpose, provided you give appropriate credit.
 
 <p align="center">💗</p>

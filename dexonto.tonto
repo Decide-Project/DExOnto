@@ -4,12 +4,16 @@
 /// deliberation, how an explanation need arises in that deliberation, how the
 /// person asks for an explanation, and how an artificial agent, intending to
 /// support the decision, gives a pragmatic explanation that answers the person's
-/// why-question and meets the applicable explanation requirements.
+/// why-question and meets the applicable explanation requirements. Each
+/// requirement is traceable to the need it addresses and to the personal aspects
+/// and beliefs from which it is derived.
 /// @label DExOnto
 /// @namespace https://w3id.org/dexonto#
 /// @version 1.0.0
 /// @license https://creativecommons.org/licenses/by/4.0/
 /// @creator Francesca Urgese
+/// @creator Renata Guizzardi
+/// @creator Giancarlo Guizzardi
 ontology dexonto
 
 // ---------------------------------------------------------------------------
@@ -55,9 +59,9 @@ intrinsicMode Desire specializes MentalMoment {
 /// affairs through its own action.
 intrinsicMode Intention specializes MentalMoment
 
-/// A disposition of the decision maker, such as a goal, a value, a preference or a
-/// disposition to seek explanations, that bears on how the options in a decision
-/// context are evaluated.
+/// A disposition of the decision maker, such as a goal, a value, a preference, an
+/// affective tendency or a disposition to seek explanations, that bears on how
+/// the options in a decision context are evaluated.
 intrinsicMode PersonalAspect specializes Disposition
 
 // ---------------------------------------------------------------------------
@@ -110,7 +114,8 @@ relation EpistemicState [1..*] -- isProperPartOf --<> [0..*] DecisionContext
 // Mental moments in the explanation process
 // ---------------------------------------------------------------------------
 
-/// A desire whose content is to obtain an explanation for a decision.
+/// A desire of a person to overcome, through explanatory information, an
+/// epistemic limitation that hinders their deliberation.
 subkind ExplanationNeed specializes Desire {
     /// The deliberation in which the explanation need arose.
     @creation (const) [0..*] -- createdIn -- [1] (const) Deliberation
@@ -193,9 +198,9 @@ subkind Requirement specializes Goal
 /// address a person's explanation need.
 subkind ExplanationRequirement specializes Requirement
 
-/// The explanation requirement that is the content of the support intention: the
-/// agent intends to give an explanation that meets it.
-relation SupportIntention (const) [0..*] -- hasPropositionalContent -- [1] ExplanationRequirement
+/// The explanation requirements that are the content of the support intention: the
+/// agent intends to give an explanation that meets them.
+relation SupportIntention (const) [0..*] -- hasPropositionalContent -- [1..*] ExplanationRequirement
 
 // ---------------------------------------------------------------------------
 // Personal aspects of the decision maker
@@ -211,6 +216,9 @@ subkind PersonalPreference specializes PersonalAspect
 /// A stable disposition of a person to seek explanations, triggered by decision
 /// contexts and manifested in deliberation.
 subkind ExplanationSeekingDisposition specializes PersonalAspect
+/// A stable tendency of the decision maker to respond emotionally to decisions,
+/// such as anxiety about choosing wrong.
+subkind AffectiveTendency specializes PersonalAspect
 
 /// The goal that is the content of the personal goal.
 relation PersonalGoal (const) [0..*] -- hasPropositionalContent -- [1] (const) Goal
@@ -298,6 +306,14 @@ relation ExplanationRequirement [0..*] -- addresses -- [1] (const) ExplanationNe
 /// goals, values and preferences, and not only what their epistemic state
 /// lacks; the pragmatic explanation that meets it answers the same question.
 relation ExplanationRequirement (const) [0..*] -- specifiesAnswerTo -- [1] (const) ExplanationQuestion
+/// A personal aspect from which the requirement is derived. It must be one of the
+/// relevant aspects of the question whose answer the requirement specifies.
+relation ExplanationRequirement [0..*] -- derivedFromAspect -- [0..*] (const) PersonalAspect
+/// A belief from which the requirement is derived. It must be included in the
+/// epistemic state of the decision context in which that question is asked.
+/// Every requirement is derived from at least one personal aspect or belief, so
+/// that it can be traced back to its origin.
+relation ExplanationRequirement [0..*] -- derivedFromBelief -- [0..*] (const) Belief
 
 /// Specifies a desired explanatory outcome, such as the person understanding
 /// why one option suits their goals better than another.

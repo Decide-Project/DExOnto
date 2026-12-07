@@ -26,7 +26,7 @@
     dcterms:description "Maps DExOnto, a UFO-grounded ontology of explanation seeking and decision-support explanation, to the Explanation Ontology (EO) of Chari et al. and to the Semanticscience Integrated Ontology (SIO)."@en ;
     owl:versionInfo "1.0.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:creator "Francesca Urgese" ;
+    dcterms:creator "Francesca Urgese", "Renata Guizzardi", "Giancarlo Guizzardi" ;
     owl:imports
         <https://w3id.org/dexonto> ,
         <https://purl.org/heals/eo> .

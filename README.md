@@ -74,10 +74,10 @@ want explanations and *what* makes an explanation serve them. You can use it to:
 |  `ExplanationNeed` | intrinsic mode (desire) | A desire, arising in the deliberation, to obtain an explanation for the decision. |
 | ❓ `ExplanationQuestion` | abstract individual | *Why P rather than Q?*: a topic, a contrast class and the relevant personal aspects. |
 | 🙋 `AskForExplanation` | event | The person poses the why-question to an agent. |
-|  `SupportIntention` | intrinsic mode (intention) | The agent's intention to support the decision; its content is an explanation requirement. |
+|  `SupportIntention` | intrinsic mode (intention) | The agent's intention to support the decision; its content is one or more explanation requirements. |
 | 💡 `PragmaticExplanation` | event | The explanation that answers the why-question within the deliberation. |
 | 📋 `ExplanationRequirement` | abstract individual | What an explanation must achieve, or what the agent and its explanations must be like (outcome, capability, behaviour, quality). |
-| `PersonalAspect` | intrinsic mode | The person's goals, values, preferences and disposition to seek explanations. |
+| `PersonalAspect` | intrinsic mode | The person's goals, values, preferences, affective tendencies and disposition to seek explanations. |
 | 📚 `Knowledge` · `Justification` · `EpistemicGround` | role · relator · role mixin | A justified belief, the relationship that justifies it, and what it is held on. |
 
 Every class and relation carries a definition (`rdfs:comment`) in the OWL file.
@@ -264,7 +264,7 @@ If you use DExOnto, please cite it as:
 
 ```bibtex
 @misc{dexonto2026,
-  author  = {Urgese, Francesca, Guizzardi, Renata, Guizzardi Giancarlo},
+  author  = {Urgese, Francesca and Guizzardi, Renata and Guizzardi, Giancarlo},
   title   = {{DExOnto}: An Ontology of Explanation Seeking and Decision-Support Explanation},
   year    = {2026},
   version = {1.0.0},
@@ -275,6 +275,6 @@ If you use DExOnto, please cite it as:
 ---
 
 ## 📜 License
-You may share and adapt it for any purpose, provided you give appropriate credit.
+DExOnto and this repository are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may share and adapt the material for any purpose, provided you give appropriate credit.
 
 <p align="center">💗</p>

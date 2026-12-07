@@ -40,7 +40,7 @@ def fig_agents_and_mental_moments():
         d.node(n, st, 0, 420 + 62 * i, "aspect")
         right_of(d, n, 545)
     for i, n in enumerate(["PersonalGoal", "PersonalValue", "PersonalPreference",
-                           "ExplanationSeekingDisposition"]):
+                           "ExplanationSeekingDisposition", "AffectiveTendency"]):
         d.node(n, "subkind", 0, 250 + 62 * i, "aspect")
         right_of(d, n, 760)
 
@@ -51,7 +51,7 @@ def fig_agents_and_mental_moments():
     d.gen("Knowledge", "Belief")
     d.gen_trunk("Intention", ["SupportIntention", "Decision", "ExplanationSeekingIntention"], 545)
     d.gen_trunk("PersonalAspect", ["PersonalGoal", "PersonalValue", "PersonalPreference",
-                                   "ExplanationSeekingDisposition"], 760)
+                                   "ExplanationSeekingDisposition", "AffectiveTendency"], 760)
 
     d.assoc(("Disposition", "l"), ("Agent", "r"), stereo="characterization", msrc="0..*", mdst="1")
     desire = d.nodes["Desire"]
@@ -166,6 +166,7 @@ def fig_personal_aspects_and_options():
     d.node("PersonalValue", "subkind", 210, 300, "aspect")
     d.node("ExplanationSeekingDisposition", "subkind", 425, 300, "aspect")
     d.node("PersonalPreference", "subkind", 660, 300, "aspect")
+    d.node("AffectiveTendency", "subkind", 795, 300, "aspect")
     d.node("Goal", "abstract", 60, 430, "abstract")
 
     d.assoc(("DecisionContext", "l"), ("PersonalAspect", "t"), name="includesPersonalAspect",
@@ -174,7 +175,7 @@ def fig_personal_aspects_and_options():
             msrc="0..*", mdst="2..*", via=[(880, 40)], seg=1, side="left",
             mdst_side="left")
     d.gen_bus("PersonalAspect", ["PersonalGoal", "PersonalValue", "ExplanationSeekingDisposition",
-                                 "PersonalPreference"], 236)
+                                 "PersonalPreference", "AffectiveTendency"], 236)
     d.assoc(("PersonalPreference", "r", 292), ("Option", "b", 850), name="prefers", msrc="0..*",
             mdst="1", via=[(850, 292)], seg=0, mdst_side="left")
     d.assoc(("PersonalPreference", "r", 312), ("Option", "b", 910), name="over", msrc="0..*",
@@ -235,6 +236,7 @@ def fig_explanation_requirements():
     d.node("SupportIntention", "subkind", 66, Y1, "aspect")
     d.node("ExplanationRequirement", "subkind", 373, Y1, "abstract")
     d.node("PersonalAspect", "intrinsicMode", 840, Y1, "aspect")
+    d.node("Belief", "intrinsicMode", 840, Y2, "aspect")
     kids = ["ExplanatoryOutcomeRequirement", "ExplanatoryCapabilityRequirement",
             "ExplanatoryBehaviourRequirement", "ExplanatoryQualityRequirement"]
     x = 0
@@ -245,7 +247,7 @@ def fig_explanation_requirements():
     d.gen("ExplanationRequirement", "Requirement")
     d.gen_bus("ExplanationRequirement", kids, Y2 - 45)
     d.assoc(("SupportIntention", "r"), ("ExplanationRequirement", "l"),
-            name="hasPropositionalContent", msrc="0..*", mdst="1", msrc_side="below",
+            name="hasPropositionalContent", msrc="0..*", mdst="1..*", msrc_side="below",
             mdst_side="below")
     d.assoc(("ExplanationRequirement", "r", Y1 - 10), ("ExplanationNeed", "b", 520), name="addresses",
             msrc="0..*", mdst="1", via=[(520, Y1 - 10)], seg=1, pos=0.7)
@@ -256,6 +258,12 @@ def fig_explanation_requirements():
             mdst="1", msrc_side="below", mdst_side="below")
     d.assoc(("ExplanationQuestion", "b", 840), ("PersonalAspect", "t"), name="relevantAspect",
             msrc="0..*", mdst="1..*")
+    d.assoc(("ExplanationRequirement", "r", Y1 + 26), ("PersonalAspect", "l", Y1 + 26),
+            name="derivedFromAspect", msrc="0..*", mdst="0..*", via=[(720, Y1 + 26),
+            (720, Y1)], seg=1)
+    d.assoc(("ExplanationRequirement", "r", Y1 + 38), ("Belief", "l", Y2),
+            name="derivedFromBelief", msrc="0..*", mdst="0..*", via=[(700, Y1 + 38),
+            (700, Y2)], seg=1)
     return d
 
 
@@ -290,7 +298,7 @@ STEREO = {"Agent":("category","object"),"Person":("kind","object"),"ArtificialAg
  "Disposition":("category","aspect"),"MentalMoment":("category","aspect"),"PersonalAspect":("intrinsicMode","aspect"),
  "Belief":("intrinsicMode","aspect"),"Desire":("intrinsicMode","aspect"),"Intention":("intrinsicMode","aspect"),
  "PersonalGoal":("subkind","aspect"),"PersonalValue":("subkind","aspect"),"PersonalPreference":("subkind","aspect"),
- "ExplanationSeekingDisposition":("subkind","aspect"),
+ "ExplanationSeekingDisposition":("subkind","aspect"),"AffectiveTendency":("subkind","aspect"),
  "Knowledge":("role","aspect"),"Justification":("relator","relator"),"EpistemicGround":("roleMixin","mixed"),
  "ExplanationNeed":("subkind","aspect"),"Decision":("historicalRole","aspect"),
  "ExplanationSeekingIntention":("historicalRole","aspect"),"SupportIntention":("subkind","aspect"),
@@ -322,6 +330,7 @@ REL_POS = {
     "PersonalAspect": (2, 2),
     "ArtificialAgent": (4, 2),
     "ExplanationSeekingDisposition": (5, 2),
+    "AffectiveTendency": (6, 2),
     "PersonalPreference": (0, 3),
     "Option": (1, 3),
     "DecisionContext": (2, 3),
@@ -352,7 +361,7 @@ def full_model_taxonomy(d, X0=0, Y0=0):
     for i, n in enumerate(["SupportIntention", "Decision", "ExplanationSeekingIntention"]):
         N(n, 0, 420 + 62 * i); right_of(n, 545)
     for i, n in enumerate(["PersonalGoal", "PersonalValue", "PersonalPreference",
-                           "ExplanationSeekingDisposition"]):
+                           "ExplanationSeekingDisposition", "AffectiveTendency"]):
         N(n, 0, 250 + 62 * i); right_of(n, 760)
     N("DecisionSupportExplanation", 1100, 40); N("PragmaticExplanation", 1100, 170)
     N("Goal", 1390, 40); N("Requirement", 1390, 170); N("ExplanationRequirement", 1390, 300)
@@ -367,7 +376,7 @@ def full_model_taxonomy(d, X0=0, Y0=0):
     d.gen(T("ExplanationNeed"), T("Desire")); d.gen(T("Knowledge"), T("Belief"))
     d.gen_trunk(T("Intention"), [T("SupportIntention"), T("Decision"), T("ExplanationSeekingIntention")], X0 + 545)
     d.gen_trunk(T("PersonalAspect"), [T("PersonalGoal"), T("PersonalValue"), T("PersonalPreference"),
-                                      T("ExplanationSeekingDisposition")], X0 + 760)
+                                      T("ExplanationSeekingDisposition"), T("AffectiveTendency")], X0 + 760)
     d.gen(T("PragmaticExplanation"), T("DecisionSupportExplanation"))
     d.gen(T("Requirement"), T("Goal")); d.gen(T("ExplanationRequirement"), T("Requirement"))
     d.gen_trunk(T("ExplanationRequirement"), [T(k) for k in kids], X0 + 1320)
@@ -402,7 +411,7 @@ def full_model_assocs(r):
     A("ExplanationNeed", "DecisionSupportExplanation", name="terminatedBy", stereo="termination", msrc="0..1", mdst="0..1")
     A("DecisionSupportExplanation", "EpistemicState", name="created", stereo="bringingAbout", msrc="0..1", mdst="1")
     A("ArtificialAgent", "DecisionSupportExplanation", name="participatedIn", stereo="participation", msrc="1..*", mdst="0..*")
-    A("SupportIntention", "ExplanationRequirement", name="hasPropositionalContent", msrc="0..*", mdst="1")
+    A("SupportIntention", "ExplanationRequirement", name="hasPropositionalContent", msrc="0..*", mdst="1..*")
     A("PersonalGoal", "Goal", name="hasPropositionalContent", msrc="0..*", mdst="1")
     A("PersonalPreference", "Option", name="prefers", msrc="0..*", mdst="1")
     A("PersonalPreference", "Option", name="over", msrc="0..*", mdst="1..*")
@@ -416,6 +425,8 @@ def full_model_assocs(r):
     A("PragmaticExplanation", "Deliberation", name="supported", stereo="structural", msrc="0..*", mdst="1", diamond="dst")
     A("ExplanationRequirement", "ExplanationNeed", name="addresses", msrc="0..*", mdst="1")
     A("ExplanationRequirement", "ExplanationQuestion", name="specifiesAnswerTo", msrc="0..*", mdst="1")
+    A("ExplanationRequirement", "PersonalAspect", name="derivedFromAspect", msrc="0..*", mdst="0..*")
+    A("ExplanationRequirement", "Belief", name="derivedFromBelief", msrc="0..*", mdst="0..*")
 
 
 def fig_full_model(pos=None, legend=True):

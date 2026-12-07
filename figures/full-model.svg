@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2553.0 1708.0" width="2553.0pt" height="1708.0pt">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2553.0 1720.0" width="2553.0pt" height="1720.0pt">
 <title>DExOnto: the whole conceptual model</title>
 <style>text{font-family:Arial,Helvetica,"Liberation Sans",sans-serif;fill:#111111}</style>
-<rect x="0" y="0" width="2553.0" height="1708.0" fill="#ffffff"/>
+<rect x="0" y="0" width="2553.0" height="1720.0" fill="#ffffff"/>
 <polyline points="164.00,125.00 164.00,159.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="104.00,159.00 244.00,159.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="104.00,159.00 104.00,196.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
@@ -27,11 +27,12 @@
 <polyline points="589.00,531.00 615.00,531.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="589.00,593.00 615.00,593.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polygon points="589.00,372.00 582.50,385.00 595.50,385.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<polyline points="804.00,255.00 804.00,485.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="804.00,255.00 804.00,547.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="804.00,299.00 830.00,299.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="804.00,361.00 830.00,361.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="804.00,423.00 830.00,423.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="804.00,485.00 830.00,485.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="804.00,547.00 830.00,547.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polygon points="804.00,242.00 797.50,255.00 810.50,255.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
 <polyline points="1144.00,196.00 1144.00,125.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polygon points="1144.00,112.00 1137.50,125.00 1150.50,125.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
@@ -72,7 +73,7 @@
 <polygon points="817.00,1319.00 812.00,1327.50 817.00,1336.00 822.00,1327.50" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
 <polyline points="1141.00,959.00 1141.00,1244.00 1177.00,1244.00 1177.00,1273.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="1177.00,959.00 1177.00,1238.00 1207.00,1238.00 1207.00,1273.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="1159.00,1633.00 1159.00,1514.00 1093.00,1514.00 1093.00,1352.00 1129.00,1352.00 1129.00,1319.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1141.00,1633.00 1141.00,1514.00 1093.00,1514.00 1093.00,1352.00 1129.00,1352.00 1129.00,1319.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="421.00,959.00 421.00,1244.00 451.00,1244.00 451.00,1273.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="451.00,959.00 451.00,1238.00 487.00,1238.00 487.00,1273.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="894.00,1118.00 1033.00,1118.00 1033.00,1286.00 1059.00,1286.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
@@ -83,12 +84,14 @@
 <polyline points="487.00,959.00 487.00,1232.00 799.00,1232.00 799.00,1273.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="817.00,959.00 817.00,1064.00 1129.00,1064.00 1129.00,1250.00 1141.00,1250.00 1141.00,1273.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polygon points="1141.00,1273.00 1146.00,1264.50 1141.00,1256.00 1136.00,1264.50" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="1129.00,779.00 1129.00,896.00 925.00,896.00 925.00,1052.00 823.00,1052.00 823.00,1070.00 817.00,1070.00 817.00,1093.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="1737.89,1118.00 1579.00,1118.00 1579.00,1256.00 1291.00,1256.00 1291.00,1286.00 1259.00,1286.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="1849.00,913.00 1849.00,794.00 1279.00,794.00 1279.00,758.00 1249.54,758.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="1068.46,758.00 535.00,758.00 535.00,878.00 487.00,878.00 487.00,913.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="1519.00,1453.00 1519.00,1334.00 1777.00,1334.00 1777.00,1154.00 2197.00,1154.00 2197.00,959.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="1489.00,959.00 1489.00,1076.00 1273.00,1076.00 1273.00,1610.00 829.00,1610.00 829.00,1633.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="1430.82,1478.00 1285.00,1478.00 1285.00,1694.00 553.00,1694.00 553.00,986.00 517.00,986.00 517.00,959.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1189.00,779.00 1189.00,896.00 2317.00,896.00 2317.00,1694.00 1225.00,1694.00 1225.00,1610.00 1177.00,1610.00 1177.00,1633.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1519.00,1453.00 1519.00,1334.00 2281.00,1334.00 2281.00,986.00 2197.00,986.00 2197.00,959.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1489.00,959.00 1489.00,1076.00 1273.00,1076.00 1273.00,1598.00 829.00,1598.00 829.00,1633.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1430.82,1478.00 1285.00,1478.00 1285.00,1706.00 553.00,1706.00 553.00,986.00 517.00,986.00 517.00,959.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <rect x="124.04" y="66.00" width="79.92" height="46.00" fill="#F9D3D6" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="164.00" y="85.00" font-size="10.5" text-anchor="middle">«category»</text>
 <text x="164.00" y="102.00" font-size="13" text-anchor="middle" font-weight="bold">Agent</text>
@@ -143,6 +146,9 @@
 <rect x="830.00" y="462.00" width="222.22" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="941.11" y="481.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="941.11" y="498.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanationSeekingDisposition</text>
+<rect x="830.00" y="524.00" width="143.49" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="901.74" y="543.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="901.74" y="560.00" font-size="13" text-anchor="middle" font-weight="bold">AffectiveTendency</text>
 <rect x="1041.21" y="66.00" width="205.58" height="46.00" fill="#FAEFB5" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="1144.00" y="85.00" font-size="10.5" text-anchor="middle">«event»</text>
 <text x="1144.00" y="102.00" font-size="13" text-anchor="middle" font-weight="bold">DecisionSupportExplanation</text>
@@ -215,6 +221,9 @@
 <rect x="1737.89" y="1093.00" width="222.22" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="1849.00" y="1112.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="1849.00" y="1129.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanationSeekingDisposition</text>
+<rect x="2122.26" y="1093.00" width="143.49" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="2194.00" y="1112.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="2194.00" y="1129.00" font-size="13" text-anchor="middle" font-weight="bold">AffectiveTendency</text>
 <rect x="49.00" y="1273.00" width="150.00" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="124.00" y="1292.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="124.00" y="1309.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalPreference</text>
@@ -381,11 +390,11 @@
 <text x="1184.00" y="1095.25" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«manifestation»</text>
 <text x="1184.00" y="1108.75" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">manifestedBy</text>
 <polygon points="1259.60,1108.99 1256.24,1102.27 1262.96,1102.27" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="1164.00" y="1625.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="1146.00" y="1625.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
 <text x="1134.00" y="1337.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="1166.00" y="1570.25" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«manifestation»</text>
-<text x="1166.00" y="1583.75" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">manifestedBy</text>
-<polygon points="1241.60,1575.59 1238.24,1582.31 1244.96,1582.31" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1148.00" y="1534.55" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«manifestation»</text>
+<text x="1148.00" y="1548.05" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">manifestedBy</text>
+<polygon points="1223.60,1539.89 1220.24,1546.61 1226.96,1546.61" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="426.00" y="977.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
 <text x="456.00" y="1265.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
 <text x="444.00" y="1262.50" font-size="11" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">hasTopic</text>
@@ -425,19 +434,27 @@
 <text x="824.00" y="1018.75" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«structural»</text>
 <text x="824.00" y="1032.25" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">supported</text>
 <polygon points="881.89,1032.49 878.53,1025.77 885.25,1025.77" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1134.00" y="797.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="822.00" y="1085.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="932.00" y="978.00" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">derivedFromAspect</text>
+<polygon points="1036.31,978.24 1032.95,971.52 1039.67,971.52" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="1730.89" y="1131.50" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
 <text x="1266.00" y="1281.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
 <text x="1586.00" y="1183.75" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«manifestation»</text>
 <text x="1586.00" y="1197.25" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">manifestedBy</text>
 <polygon points="1661.60,1197.49 1658.24,1190.77 1664.96,1190.77" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="1854.00" y="905.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="1256.54" y="771.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="1256.54" y="771.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1..*</text>
 <text x="1286.00" y="780.00" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">hasPropositionalContent</text>
 <polygon points="1414.68,771.84 1411.32,778.56 1418.04,778.56" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="1061.46" y="771.50" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
 <text x="492.00" y="905.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
 <text x="542.00" y="822.00" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">specifiesAnswerTo</text>
 <polygon points="643.16,822.24 639.80,815.52 646.52,815.52" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1194.00" y="797.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="1182.00" y="1625.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="2324.00" y="995.76" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">derivedFromBelief</text>
+<polygon points="2422.15,996.00 2418.79,989.28 2425.51,989.28" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="1524.00" y="1445.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
 <text x="2202.00" y="977.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
 <text x="1526.00" y="1390.25" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«bringingAbout»</text>
@@ -445,11 +462,11 @@
 <polygon points="1601.00,1395.59 1597.64,1402.31 1604.36,1402.31" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="1494.00" y="977.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..1</text>
 <text x="834.00" y="1625.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
-<text x="1280.00" y="1339.75" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«bringingAbout»</text>
-<text x="1280.00" y="1353.25" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">created</text>
-<polygon points="1325.68,1353.49 1322.32,1346.77 1329.04,1346.77" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1280.00" y="1333.75" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«bringingAbout»</text>
+<text x="1280.00" y="1347.25" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">created</text>
+<polygon points="1325.68,1347.49 1322.32,1340.77 1329.04,1340.77" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="1423.82" y="1491.50" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
 <text x="522.00" y="977.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
-<text x="560.00" y="1344.00" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">posed</text>
-<polygon points="598.92,1335.84 595.56,1342.56 602.28,1342.56" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="560.00" y="1350.00" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">posed</text>
+<polygon points="598.92,1341.84 595.56,1348.56 602.28,1348.56" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
 </svg>

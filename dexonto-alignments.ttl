@@ -33,7 +33,7 @@
     dcterms:description "Aligns DExOnto, a UFO-grounded ontology of explanation seeking and decision-support explanation, with the W3C PROV Ontology and the Belief-Desire-Intention (BDI) Ontology."@en ;
     owl:versionInfo "1.0.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:creator "Francesca Urgese" ;
+    dcterms:creator "Francesca Urgese", "Renata Guizzardi", "Giancarlo Guizzardi" ;
     owl:imports
         <https://w3id.org/dexonto> ,
         <http://www.w3.org/ns/prov-o> ,

@@ -82,6 +82,10 @@ dexonto:PersonalAspect  skos:relatedMatch eo:UserCharacteristic .     # goals, v
 # knowledge is a justified belief of an agent.
 dexonto:Knowledge skos:relatedMatch eo:knowledge .
 
+# No genuinely corresponding EO or SIO term was found for ExplanationTrigger,
+# its three trigger subtypes, or ExplanationNeed.arisesFrom; they are left
+# unmapped rather than forcing a correspondence.
+
 # A goal is a proposition about an intended outcome, as SIO's objective is. EO's
 # explanation goal is the purpose an explanation is designed to achieve, which
 # DExOnto's explanation requirements specify.

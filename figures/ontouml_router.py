@@ -17,6 +17,8 @@ BEND = 30        # cost of a bend
 CROSS = 150       # cost of crossing another line
 ALONG = 400      # cost of running along another line
 NEAR = 4         # cost of running next to another line
+HUG = 5          # cost per step of running along a box side, where its labels go
+HUG_BAND = 24     # width of that strip beyond MARGIN, in points
 LBL_PAD = 2
 
 
@@ -33,6 +35,18 @@ class Router:
             for i in range(self._gx(n.x0 - MARGIN), self._gx(n.x1 + MARGIN) + 1):
                 for j in range(self._gy(n.y0 - MARGIN), self._gy(n.y1 + MARGIN) + 1):
                     self.blocked.add((i, j))
+        # strips just outside each box: running along them squeezes the labels of the lines
+        # that leave that side, so it costs a little ('v' strips left/right, 'h' above/below)
+        self.hug = {}
+        for n in diagram.nodes.values():
+            for i in range(self._gx(n.x0 - MARGIN - HUG_BAND), self._gx(n.x1 + MARGIN + HUG_BAND) + 1):
+                for j in range(self._gy(n.y0 - MARGIN - HUG_BAND), self._gy(n.y1 + MARGIN + HUG_BAND) + 1):
+                    inx = self._gx(n.x0 - MARGIN) <= i <= self._gx(n.x1 + MARGIN)
+                    iny = self._gy(n.y0 - MARGIN) <= j <= self._gy(n.y1 + MARGIN)
+                    if iny and not inx:
+                        self.hug.setdefault((i, j), set()).add("v")
+                    elif inx and not iny:
+                        self.hug.setdefault((i, j), set()).add("h")
         self.occ = {}          # cell -> set of axes ('h' or 'v') used by lines
         self.edges = []        # pending association specs
         self.label_boxes = []  # placed label rectangles
@@ -133,10 +147,78 @@ class Router:
         order = sorted(range(len(self.edges)), key=lambda k: self._length(self.edges[k]))
         for k in order:
             self._route_one(self.edges[k])
-        for k in order:
-            self._decide_mults(self.edges[k])
+        # Texts are placed once every line is known, by trying where the
+        # renderer would really draw them and keeping the clearest place.
+        self._place_texts(order)
         for k in order:
             self._draw(self.edges[k])
+
+    # ---- exact text placement --------------------------------------------------------
+    def _place_texts(self, order):
+        from figure_lint import text_boxes, shrink, overlap, seg_hits
+        d = self.d
+        boxes = [(n.x0, n.y0, n.x1, n.y1) for n in d.nodes.values() if n.name]
+        segs = [s for op in d.ops if op[0] == "line" for s in zip(op[1][:-1], op[1][1:])]
+        for e in self.edges:
+            segs += list(zip(e["pts"][:-1], e["pts"][1:]))
+        placed = text_boxes(d.labels)      # texts already in the diagram
+
+        def trial(draw):
+            n0 = len(d.labels)
+            draw()
+            new = d.labels[n0:]
+            del d.labels[n0:]
+            return text_boxes(new)
+
+        def cost(tbs):
+            c = 0
+            for tb in tbs:
+                s = shrink(tb)
+                c += 1000 * sum(overlap(s, b) for b in boxes)
+                c += 100 * sum(seg_hits(p, q, s) for p, q in segs)
+                c += 100 * sum(overlap(s, shrink(pb)) for pb in placed)
+            return c
+
+        # multiplicities first: they are tied to the line ends
+        for k in order:
+            e = self.edges[k]
+            pts, kw = e["pts"], e["kw"]
+            for key, end, nxt, dia in (("msrc", pts[0], pts[1], "src"), ("mdst", pts[-1], pts[-2], "dst")):
+                text = kw.get(key)
+                if not text:
+                    continue
+                skip = 18 if kw.get("diamond") == dia else 0
+                if key + "_side" in kw:
+                    sides = [kw[key + "_side"]]
+                else:
+                    sides = [None, "left"] if abs(nxt[0] - end[0]) < 0.5 else [None, "below"]
+                best = min(sides, key=lambda sd: cost(trial(lambda: d._mult(end, nxt, text, sd, skip))))
+                kw[key + "_side"] = best
+                placed += trial(lambda: d._mult(end, nxt, text, best, skip))
+        # then names and stereotypes
+        for k in order:
+            e = self.edges[k]
+            pts, kw = e["pts"], e["kw"]
+            name, stereo = kw.get("name", ""), kw.get("stereo", "")
+            if not name and not stereo:
+                continue
+            cands = []
+            for i, (a, b) in enumerate(zip(pts[:-1], pts[1:])):
+                if "seg" in kw and kw["seg"] != i:
+                    continue
+                horiz = abs(b[0] - a[0]) >= abs(b[1] - a[1])
+                L = math.hypot(b[0] - a[0], b[1] - a[1])
+                for pos in ([kw["pos"]] if "pos" in kw else (0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.12, 0.88)):
+                    for side in ([kw["side"]] if "side" in kw else ((None, "below") if horiz else (None, "left"))):
+                        tbs = trial(lambda: d._assoc_label(pts, name, stereo, i, pos, side, 0, 0,
+                                                           kw.get("arrow", True)))
+                        need = max(tb[2] - tb[0] for tb in tbs) + 30 if horiz else \
+                            max(tb[3] for tb in tbs) - min(tb[1] for tb in tbs) + 26
+                        score = cost(tbs) + (60 if need > L else 0) + abs(pos - 0.5) * 10 - L * 0.01
+                        cands.append((score, i, pos, side, tbs))
+            score, i, pos, side, tbs = min(cands, key=lambda c: c[0])
+            kw["seg"], kw["pos"], kw["side"] = i, pos, side
+            placed += tbs
 
     def _length(self, e):
         A, B = self.d.nodes[e["src"]], self.d.nodes[e["dst"]]
@@ -203,6 +285,8 @@ class Router:
                         u = self.occ.get((nc[0] + off[0], nc[1] + off[1]))
                         if u and axis in u:
                             cost += NEAR
+                if axis in self.hug.get(nc, ()):
+                    cost += HUG
                 if nc == goal and nd != (-d_goal[0], -d_goal[1]):
                     cost += BEND
                 ng = g + cost
@@ -224,11 +308,6 @@ class Router:
     def _draw(self, e):
         kw = dict(e["kw"])
         pts = e["pts"]
-        seg, pos, side = self._place_label(pts, kw.get("name", ""), kw.get("stereo", ""))
-        kw.setdefault("seg", seg)
-        kw.setdefault("pos", pos)
-        if side and "side" not in kw:
-            kw["side"] = side
         src = (e["src"], e["s_side"], e["s_at"])
         dst = (e["dst"], e["t_side"], e["t_at"])
         self.d.assoc(src, dst, via=pts[1:-1], **kw)

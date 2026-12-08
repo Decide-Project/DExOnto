@@ -298,7 +298,7 @@ class Diagram:
 
     # ---- painting --------------------------------------------------------------
     def _all_ops(self):
-        ops = list(self.ops)
+        ops = _with_hops(self.ops)
         for n in self.nodes.values():
             ops.append(("box", n))
         ops += self.labels
@@ -324,9 +324,40 @@ class Diagram:
         W, H = bx1 - bx0, by1 - by0
         ops = self._all_ops()
         _save_svg(stem + ".svg", ops, bx0, by0, W, H, self.title)
-        _save_pdf(stem + ".pdf", ops, bx0, by0, W, H, self.title)
         _save_png(stem + ".png", ops, bx0, by0, W, H, png_width_px)
         return W, H
+
+
+HOP_R = 6   # radius of the bridge a horizontal line makes over a vertical one
+
+
+def _with_hops(ops):
+    """Where a horizontal line crosses a vertical line of another polyline, the
+    horizontal one jumps over it with a small semicircular bridge."""
+    lines = [i for i, op in enumerate(ops) if op[0] == "line"]
+    verticals = []
+    for i in lines:
+        for a, b in zip(ops[i][1][:-1], ops[i][1][1:]):
+            if abs(a[0] - b[0]) < 0.01 and abs(a[1] - b[1]) > 0.01:
+                verticals.append((i, a[0], min(a[1], b[1]), max(a[1], b[1])))
+    out = list(ops)
+    for i in lines:
+        pts = ops[i][1]
+        new = [pts[0]]
+        for a, b in zip(pts[:-1], pts[1:]):
+            if abs(a[1] - b[1]) < 0.01 and abs(a[0] - b[0]) > 0.01:
+                y, d = a[1], (1 if b[0] > a[0] else -1)
+                xs = sorted({x for j, x, y0, y1 in verticals
+                             if j != i and y0 + HOP_R < y < y1 - HOP_R
+                             and min(a[0], b[0]) + 2 * HOP_R < x < max(a[0], b[0]) - 2 * HOP_R},
+                            key=lambda x: d * x)
+                for x in xs:
+                    for k in range(9):
+                        t = math.pi * k / 8
+                        new.append((x - d * HOP_R * math.cos(t), y - HOP_R * math.sin(t)))
+            new.append(b)
+        out[i] = ("line", new, ops[i][2])
+    return out
 
 
 def _unit(a, b):

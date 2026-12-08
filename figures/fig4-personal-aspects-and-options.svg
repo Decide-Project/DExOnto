@@ -1,67 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 954.7 464.0" width="954.7pt" height="464.0pt">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360.8 341.0" width="1360.8pt" height="341.0pt">
 <title>Personal aspects and options in the decision context</title>
 <style>text{font-family:Arial,Helvetica,"Liberation Sans",sans-serif;fill:#111111}</style>
-<rect x="0" y="0" width="954.7" height="464.0" fill="#ffffff"/>
-<polyline points="374.89,37.00 179.89,37.00 179.89,134.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="604.89,37.00 889.89,37.00 889.89,134.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="179.89,193.00 179.89,233.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="69.89,233.00 804.89,233.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="69.89,233.00 69.89,274.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="219.89,233.00 219.89,274.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="434.89,233.00 434.89,274.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="669.89,233.00 669.89,274.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="804.89,233.00 804.89,274.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polygon points="179.89,180.00 173.39,193.00 186.39,193.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<polyline points="744.90,289.00 859.89,289.00 859.89,180.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="744.90,309.00 919.89,309.00 919.89,180.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="69.89,320.00 69.89,404.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<rect x="374.89" y="14.00" width="230.00" height="46.00" fill="#F6D9BC" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="489.89" y="33.00" font-size="10.5" text-anchor="middle">«situation»</text>
-<text x="489.89" y="50.00" font-size="13" text-anchor="middle" font-weight="bold">DecisionContext</text>
-<rect x="116.82" y="134.00" width="126.15" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="179.89" y="153.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
-<text x="179.89" y="170.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalAspect</text>
-<rect x="849.09" y="134.00" width="81.60" height="46.00" fill="#F9D3D6" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="889.89" y="153.00" font-size="10.5" text-anchor="middle">«roleMixin»</text>
-<text x="889.89" y="170.00" font-size="13" text-anchor="middle" font-weight="bold">Option</text>
-<rect x="14.00" y="274.00" width="111.78" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="69.89" y="293.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="69.89" y="310.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalGoal</text>
-<rect x="161.15" y="274.00" width="117.49" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="219.89" y="293.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="219.89" y="310.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalValue</text>
-<rect x="323.78" y="274.00" width="222.22" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="434.89" y="293.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="434.89" y="310.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanationSeekingDisposition</text>
-<rect x="594.89" y="274.00" width="150.00" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="669.89" y="293.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="669.89" y="310.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalPreference</text>
-<rect x="733.15" y="274.00" width="143.49" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="804.89" y="293.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="804.89" y="310.00" font-size="13" text-anchor="middle" font-weight="bold">AffectiveTendency</text>
-<rect x="31.38" y="404.00" width="77.03" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="69.89" y="423.00" font-size="10.5" text-anchor="middle">«abstract»</text>
-<text x="69.89" y="440.00" font-size="13" text-anchor="middle" font-weight="bold">Goal</text>
-<text x="367.89" y="32.00" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="184.89" y="126.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="186.89" y="82.25" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«presence»</text>
-<text x="186.89" y="95.75" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">includesPersonalAspect</text>
-<polygon points="313.10,95.99 309.74,89.27 316.46,89.27" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="611.89" y="32.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="884.89" y="126.00" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">2..*</text>
-<text x="882.89" y="82.25" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«presence»</text>
-<text x="882.89" y="95.75" font-size="11" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">includesOption</text>
-<polygon points="801.24,95.99 797.88,89.27 804.60,89.27" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="751.90" y="284.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="854.89" y="198.50" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
-<text x="802.39" y="283.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">prefers</text>
-<polygon points="832.73,279.04 826.01,275.68 826.01,282.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="751.90" y="322.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="924.89" y="198.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1..*</text>
-<text x="832.39" y="324.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">over</text>
-<polygon points="856.29,320.04 849.57,316.68 849.57,323.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="74.89" y="338.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="74.89" y="396.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
-<text x="76.89" y="366.00" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">hasPropositionalContent</text>
-<polygon points="205.57,366.24 202.21,359.52 208.93,359.52" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<rect x="0" y="0" width="1360.8" height="341.0" fill="#ffffff"/>
+<polyline points="783.80,37.00 491.57,37.00 491.57,134.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1013.80,37.00 1306.03,37.00 1306.03,134.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="491.57,193.00 491.57,233.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="346.93,233.00 1081.03,233.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="346.93,233.00 346.93,274.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="491.57,233.00 491.57,274.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="691.42,233.00 691.42,274.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="904.28,233.00 904.28,274.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1081.03,233.00 1081.03,274.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="491.57,180.00 485.07,193.00 498.07,193.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="1156.03,287.00 1286.03,287.00 1286.03,180.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1156.03,309.00 1326.03,309.00 1326.03,180.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="291.03,297.00 91.03,297.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<rect x="14.00" y="274.00" width="77.03" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="52.52" y="293.00" font-size="10.5" text-anchor="middle">«abstract»</text>
+<text x="52.52" y="310.00" font-size="13" text-anchor="middle" font-weight="bold">Goal</text>
+<rect x="291.03" y="274.00" width="111.78" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="346.93" y="293.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="346.93" y="310.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalGoal</text>
+<rect x="432.82" y="274.00" width="117.49" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="491.57" y="293.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="491.57" y="310.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalValue</text>
+<rect x="580.31" y="274.00" width="222.22" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="691.42" y="293.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="691.42" y="310.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanationSeekingDisposition</text>
+<rect x="832.53" y="274.00" width="143.49" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="904.28" y="293.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="904.28" y="310.00" font-size="13" text-anchor="middle" font-weight="bold">AffectiveTendency</text>
+<rect x="1006.02" y="274.00" width="150.00" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1081.03" y="293.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="1081.03" y="310.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalPreference</text>
+<rect x="428.49" y="134.00" width="126.15" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="491.57" y="153.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
+<text x="491.57" y="170.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalAspect</text>
+<rect x="1265.23" y="134.00" width="81.60" height="46.00" fill="#F9D3D6" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1306.03" y="153.00" font-size="10.5" text-anchor="middle">«roleMixin»</text>
+<text x="1306.03" y="170.00" font-size="13" text-anchor="middle" font-weight="bold">Option</text>
+<rect x="783.80" y="14.00" width="230.00" height="46.00" fill="#F6D9BC" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="898.80" y="33.00" font-size="10.5" text-anchor="middle">«situation»</text>
+<text x="898.80" y="50.00" font-size="13" text-anchor="middle" font-weight="bold">DecisionContext</text>
+<text x="776.80" y="32.00" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="496.57" y="126.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="498.57" y="82.25" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«presence»</text>
+<text x="498.57" y="95.75" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">includesPersonalAspect</text>
+<polygon points="624.77,95.99 621.41,89.27 628.13,89.27" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1020.80" y="32.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="1301.03" y="126.00" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">2..*</text>
+<text x="1299.03" y="82.25" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«presence»</text>
+<text x="1299.03" y="95.75" font-size="11" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">includesOption</text>
+<polygon points="1217.37,95.99 1214.01,89.27 1220.73,89.27" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1163.03" y="282.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="1281.03" y="198.50" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="1221.03" y="281.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">prefers</text>
+<polygon points="1251.36,277.04 1244.64,273.68 1244.64,280.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1163.03" y="322.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="1331.03" y="198.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1..*</text>
+<text x="1241.03" y="324.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">over</text>
+<polygon points="1264.93,320.04 1258.21,316.68 1258.21,323.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="284.03" y="292.00" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="98.03" y="292.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="191.03" y="291.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">hasPropositionalContent</text>
+<polygon points="117.99,287.04 124.71,283.68 124.71,290.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
 </svg>

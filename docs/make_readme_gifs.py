@@ -6,6 +6,7 @@ Writes banner.gif, process.gif and chat.gif into docs/assets/. Frames are drawn
 at twice their size and scaled down, for smooth text and shapes.
 """
 import math
+import re
 import os
 
 from PIL import Image, ImageDraw, ImageFont
@@ -136,13 +137,25 @@ def banner():
 # Process: the explanation process, one step at a time
 # ---------------------------------------------------------------------------
 STEPS = [
-    ("situation", "DecisionContext", "The context triggers a deliberation over at least two options."),
-    ("event", "Deliberation", "It evaluates the options and manifests an ExplanationNeed."),
+    ("situation", "DecisionContext", "The context already contains one or more explanation triggers."),
+    ("situation", "ExplanationTrigger", "A conflict, knowledge gap or surprise becomes effective in deliberation."),
+    ("event", "Deliberation", "It evaluates the options and creates an ExplanationNeed from its triggers."),
     ("subkind", "ExplanationNeed", "The need concerns a why-question with topic, contrast and relevant aspects."),
     ("event", "AskForExplanation", "The seeking intention is manifested; the ask poses the question and is received."),
-    ("intrinsic mode", "SupportIntention", "The received request gives rise to an intention with an ExplanationRequirement."),
-    ("event", "PragmaticExplanation", "It answers the question, terminates the need and support intention, and creates a state."),
+    ("subkind", "SupportIntention", "The received request gives rise to an intention with an ExplanationRequirement."),
+    ("subkind", "PragmaticExplanation", "It answers the question, terminates the need and support intention, and creates a state."),
 ]
+
+
+def wrap_camel(name, f, width):
+    """Break a CamelCase class name between its words when it is too wide."""
+    lines = [""]
+    for part in re.findall(r"[A-Z][a-z]*|[^A-Z]+", name):
+        if lines[-1] and f.getlength(lines[-1] + part) > width:
+            lines.append(part)
+        else:
+            lines[-1] += part
+    return lines
 
 
 def process():
@@ -150,7 +163,7 @@ def process():
     w, h = W * S, H * S
     PER, HOLD = 14, 10
     n = len(STEPS)
-    card_w, gap = 174 * S, 18 * S
+    card_w, gap = 154 * S, 14 * S
     x0 = (w - (n * card_w + (n - 1) * gap)) / 2
     top, card_h = 82 * S, 154 * S
     st_f, nm_f = font(REGULAR, 14), font(BOLD, 17)
@@ -184,7 +197,7 @@ def process():
                       fill=HOT if (active or done) else PALE_LILAC)
             d.text((x + 23 * S, y + 23.5 * S), str(i + 1), font=num_f, fill=WHITE, anchor="mm")
             d.text((x + card_w / 2, y + 48 * S), f"«{stereo}»", font=st_f, fill=tcol, anchor="mm")
-            lines = wrap(name, nm_f, card_w - 24 * S)
+            lines = wrap_camel(name, nm_f, card_w - 24 * S)
             name_y = y + (92 + (len(lines) - 1) * -12) * S
             for j, line in enumerate(lines):
                 d.text((x + card_w / 2, name_y + j * 24 * S), line,
@@ -216,14 +229,16 @@ def process():
 # Chat: the energy-contract scenario as a conversation
 # ---------------------------------------------------------------------------
 QUESTION = "Why greenFlex rather than basicFix?"
-ANSWER = ("greenFlex costs a little more, but all of its energy is renewable, which "
-          "matters to you, and the extra cost still fits within your monthly budget.")
-TAGS = ["answers the why-question q1", "meets requirement r1",
+ANSWER = ("greenFlex costs a little more because all of its energy is renewable: its "
+          "green certificate guarantees that every kWh you use is matched by certified "
+          "renewable generation. That matters to you, and the extra cost still fits "
+          "within your monthly budget.")
+TAGS = ["answers the why-question q1", "meets requirements r1–r4",
         "relevant: environment · budget", "explanation need satisfied"]
 
 
 def chat():
-    W, H = 900, 470
+    W, H = 900, 540
     w, h = W * S, H * S
     msg_f, who_f, tag_f = font(REGULAR, 21), font(BOLD, 15), font(BOLD, 15)
     head_f = font(ROUNDED, 22)

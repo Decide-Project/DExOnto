@@ -22,7 +22,9 @@ with [gUFO](https://purl.org/nemo/gufo).
 Most accounts of explainable AI treat an explanation as an *artefact* that a
 system outputs. DExOnto treats explaining as an **event in a person's decision
 making**. A decision context triggers a deliberation; in it, the person may come
-to *need* an explanation, which they pursue by asking a why-question. An
+to *need* an explanation, arising from a trigger in that context, such as a
+conflict between their goals and values, a surprise or a gap in what they know.
+They pursue it by asking a why-question. An
 artificial agent, intending to support the decision, answers that question with
 a **pragmatic explanation**: one shaped by the person's goals, values and
 preferences, and by the options they are choosing between. When the explanation
@@ -44,9 +46,9 @@ person's epistemic state changes.
 DExOnto gives a shared, well-founded vocabulary for talking about *why* people
 want explanations and *what* makes an explanation serve them. You can use it to:
 
--  **Design explainable decision-support systems.** Derive explanation
-  requirements from the user's decision context, explanation need and
-  personal aspects, rather than from the model's internals alone.
+- **Design explainable decision-support systems.** Derive explanation
+  requirements from the user's explanation need, personal aspects and beliefs
+  in their decision context, rather than from the model's internals alone.
 - **Represent the user behind the question.** Record whose need an
   explanation addresses, which why-question it answers, and which goals, values
   and preferences make a reason relevant.
@@ -69,14 +71,20 @@ want explanations and *what* makes an explanation serve them. You can use it to:
 | Concept | UFO category | In a sentence |
 |---|---|---|
 | 🧍 `Person` · 🤖 `ArtificialAgent` | kind | The agents: one deliberates and asks, the other explains. |
-|  `DecisionContext` | situation | A choice among two or more `Option`s, with the person's epistemic state and personal aspects. |
-| 💭 `Deliberation` | event | The person evaluates the options against their beliefs and personal aspects. |
-|  `ExplanationNeed` | intrinsic mode (desire) | A desire, arising in the deliberation, to obtain an explanation for the decision. |
+|  `DecisionContext` | situation | A choice among two or more `Option`s, with the person's epistemic state, personal aspects and explanation triggers. |
+|  `Option` | role mixin | An alternative the person chooses among, such as a treatment, a mortgage or an energy contract. |
+|  `EpistemicState` | situation | The beliefs an agent holds at a given time; part of the decision context, and created anew by an explanation. |
+|  `ExplanationTrigger` | situation | A situation in the decision context from which an explanation need arises, once it becomes effective in deliberation. |
+|  `AspectConflict` | subkind of `ExplanationTrigger` | Forward trigger: two or more personal aspects favour different options. |
+|  `KnowledgeGap` | subkind of `ExplanationTrigger` | Backward trigger: the person believes that they lack knowledge needed to evaluate an option. |
+|  `Surprise` | subkind of `ExplanationTrigger` | Backward trigger: an expectation is contradicted by another belief. |
+| 💭 `Deliberation` | event | The person evaluates the options against their beliefs and personal aspects, and may arrive at a `Decision`. |
+|  `ExplanationNeed` | intrinsic mode (desire) | A desire to overcome, through an explanation, an epistemic limitation that hinders the deliberation; created in it, from one or more triggers. |
 | ❓ `ExplanationQuestion` | abstract individual | *Why P rather than Q?*: a topic, a contrast class and the relevant personal aspects. |
-| 🙋 `AskForExplanation` | event | The person poses the why-question to an agent. |
-|  `SupportIntention` | intrinsic mode (intention) | The agent's intention to support the decision; its content is one or more explanation requirements. |
+| 🙋 `AskForExplanation` | event | The person, manifesting an intention to seek an explanation, poses the why-question to an agent. |
+|  `SupportIntention` | intrinsic mode (intention) | The agent's intention to support the decision, arising once the request is received; its content is one or more explanation requirements. |
 | 💡 `PragmaticExplanation` | event | The explanation that answers the why-question within the deliberation. |
-| 📋 `ExplanationRequirement` | abstract individual | What an explanation must achieve, or what the agent and its explanations must be like (outcome, capability, behaviour, quality). |
+| 📋 `ExplanationRequirement` | abstract individual | What an explanation must achieve, or what the agent and its explanations must be like (outcome, capability, behaviour, quality); derived from personal aspects and beliefs. |
 | `PersonalAspect` | intrinsic mode | The person's goals, values, preferences, affective tendencies and disposition to seek explanations. |
 | 📚 `Knowledge` · `Justification` · `EpistemicGround` | role · relator · role mixin | A justified belief, the relationship that justifies it, and what it is held on. |
 
@@ -94,7 +102,7 @@ Every class and relation carries a definition (`rdfs:comment`) in the OWL file.
 
 <img src="figures/fig6-explanation-requirements.png" alt="Explanation requirements" width="100%">
 
-The [whole conceptual model](figures/full-model.pdf) and all the other figures
+The [whole conceptual model](figures/full-model.svg) and all the other figures
 are in [`figures/`](figures/).
 </details>
 
@@ -107,11 +115,21 @@ Alex values the environment and keeps to a monthly budget. While deliberating,
 Alex wants to know *why greenFlex rather than basicFix?*, and asks an energy
 assistant.
 
+Alex's need arises from explanation triggers of the decision context. DExOnto
+distinguishes three kinds, and Alex's need arises from one of each:
+
+- **AspectConflict** (forward): personal aspects favour different options. Valuing the environment favours greenFlex, while the budget favours basicFix.
+- **Surprise** (backward): an expectation is contradicted by another belief. Alex expected green contracts to cost about the same, and knows that greenFlex costs more.
+- **KnowledgeGap** (backward): the person believes that they lack knowledge needed to evaluate an option. Alex does not know what greenFlex's green certificate guarantees.
+
+End-to-end, a trigger gives rise to a need (`ExplanationNeed.arisesFrom`), the need concerns a question (`ExplanationNeed.concerns`), an explanation requirement addresses the need and specifies an answer (`addresses` and `specifiesAnswerTo`), and the requirement can be traced to relevant aspects or beliefs (`derivedFromAspect` and `derivedFromBelief`), typically those involved in the trigger. The requirements are the content of the agent's support intention (`SupportIntention.hasPropositionalContent`), which is manifested by the pragmatic explanation (`SupportIntention.manifestedBy`): the explanation thus follows the requirements, answers the same question (`PragmaticExplanation.answered`) and terminates the need (`ExplanationNeed.terminatedBy`).
+
 <p align="center">
   <img src="docs/assets/chat.gif" alt="Alex asks the energy assistant why greenFlex rather than basicFix, and the assistant answers" width="80%">
 </p>
 
 The whole scenario is in [`examples/energy-contract.ttl`](examples/energy-contract.ttl).
+It instantiates every class and every relation of DExOnto at least once.
 Here is its core:
 
 ```turtle
@@ -125,16 +143,19 @@ ex:q1 a dexonto:ExplanationQuestion ;
     dexonto:ExplanationQuestion.askedIn          ex:c1 .
 
 ex:n1 a dexonto:ExplanationNeed ;
+    dexonto:ExplanationNeed.arisesFrom   ex:ac1 , ex:sp1 , ex:kg1 ;
     dexonto:ExplanationNeed.createdIn    ex:d1 ;
     dexonto:ExplanationNeed.concerns     ex:q1 ;
     dexonto:ExplanationNeed.terminatedBy ex:e1 .
 
 ex:e1 a dexonto:PragmaticExplanation ;
     dexonto:PragmaticExplanation.answered  ex:q1 ;
-    dexonto:PragmaticExplanation.supported ex:d1 .
+    dexonto:PragmaticExplanation.supported ex:d2 .
 ```
 
-The [instance diagram](figures/fig8-application.pdf) draws the full scenario.
+The [instance diagram](figures/fig8-application.svg) draws its core: the decision
+context and its triggers, the need, the question and the request, the
+assistant's side, the explanation and the decision.
 
 ---
 
@@ -207,7 +228,7 @@ gUFO export to regenerate `dexonto.ttl`. The namespace comes from the
 | Module | Imports | What it adds |
 |---|---|---|
 | [`dexonto.ttl`](dexonto.ttl) | gUFO | The ontology itself. |
-| [`dexonto-alignments.ttl`](dexonto-alignments.ttl) | DExOnto, PROV-O, BDI | Correspondences with PROV-O (agents, activities, generation) and the BDI Ontology (beliefs, desires, intentions, justification, goals, actions). |
+| [`dexonto-alignments.ttl`](dexonto-alignments.ttl) | DExOnto, PROV-O, BDI | Correspondences with PROV-O (agents, activities, generation, association) and the BDI Ontology (beliefs, desires, intentions, justification, goals, actions, world states). |
 | [`dexonto-eo-alignments.ttl`](dexonto-eo-alignments.ttl) | DExOnto, EO (and SIO) | Correspondences with the Explanation Ontology of Chari et al. and with SIO. |
 
 A logical axiom (`rdfs:subClassOf`, `rdfs:subPropertyOf`) is asserted only
@@ -230,8 +251,7 @@ catalog-v001.xml              maps the ontology IRIs to the local files
 examples/
   energy-contract.ttl         the worked example, as instance data
   queries/                    example SPARQL queries
-figures/                      the paper's figures (PDF, SVG, PNG) and their scripts
-views/                        diagram views for the Tonto extension for VS Code
+figures/                      the paper's figures (SVG, PNG) and their scripts
 docs/                         the README's animations and the script that draws them
 ```
 
@@ -239,8 +259,9 @@ docs/                         the README's animations and the script that draws 
 <summary>🛠️ <b>Regenerating the figures and animations</b></summary>
 <br>
 
-The figures and animations are drawn by Python scripts, from hand-written
-layouts. They need Python 3 with Pillow and ReportLab:
+The figures and animations are drawn by Python scripts. A figure script does
+not write a figure in which boxes, lines or texts collide; it lists the
+collisions instead. The scripts need Python 3 with Pillow and ReportLab:
 
 ```sh
 pip install pillow reportlab

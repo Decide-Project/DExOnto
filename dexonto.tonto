@@ -6,7 +6,9 @@
 /// support the decision, gives a pragmatic explanation that answers the person's
 /// why-question and meets the applicable explanation requirements. Each
 /// requirement is traceable to the need it addresses and to the personal aspects
-/// and beliefs from which it is derived.
+/// and beliefs from which it is derived. Explanation needs arise from explanation
+/// triggers of the decision context: conflicts between personal aspects (forward),
+/// and gaps or surprises in what the person knows (backward).
 /// @label DExOnto
 /// @namespace https://w3id.org/dexonto#
 /// @version 1.0.0
@@ -97,7 +99,7 @@ relator Justification {
 situation EpistemicState
 /// A situation in which a person faces a choice among two or more options. It
 /// comprises the person's epistemic state, the personal aspects that bear on the
-/// choice, and the options at hand.
+/// choice, the options at hand, and the explanation triggers that hold in it.
 situation DecisionContext
 /// The situation that obtains once a request for an explanation has reached the
 /// agent to whom it was addressed.
@@ -111,13 +113,64 @@ situation ExplanationRequestReceived
 relation EpistemicState [1..*] -- isProperPartOf --<> [0..*] DecisionContext
 
 // ---------------------------------------------------------------------------
+// Explanation triggers
+// ---------------------------------------------------------------------------
+
+/// A situation, part of a decision context, from which an explanation need
+/// arises. It already holds in the decision context and becomes effective in
+/// the deliberation that the context triggers, in which the need is created.
+/// Following Liquin and Lombrozo, triggers are backward (gaps or surprises in
+/// what the person knows) or forward (in decisions typically a conflict between
+/// personal aspects). The kinds below are those the model distinguishes; other
+/// triggers are possible.
+situation ExplanationTrigger
+
+/// Forward trigger: two or more personal aspects of the person favour
+/// different options, e.g. valuing renewable energy and wanting to save money
+/// when the greener contract is the more expensive one.
+subkind AspectConflict specializes ExplanationTrigger
+
+/// Backward trigger: the person believes that they lack knowledge needed to
+/// evaluate an option, e.g. not knowing what a green certificate is. The gap is
+/// represented by that belief about one's own knowledge, which makes the gap
+/// noticeable and prompts the person to seek an explanation.
+subkind KnowledgeGap specializes ExplanationTrigger
+
+/// Backward trigger: an expectation of the person is contradicted by another of
+/// their beliefs, e.g. expecting all 100% green contracts to cost the same and
+/// finding that they do not.
+subkind Surprise specializes ExplanationTrigger
+
+/// The kinds of explanation trigger distinguished by the model.
+disjoint genset ExplanationTriggerKinds where AspectConflict, KnowledgeGap, Surprise specializes ExplanationTrigger
+
+/// A decision context of which the trigger is a proper part. A trigger may
+/// persist across decision contexts, e.g. a conflict that remains after an
+/// answer.
+relation ExplanationTrigger [0..*] -- isProperPartOf --<> [1..*] DecisionContext
+/// The personal aspects in conflict. They must be included in the decision
+/// contexts of which the conflict is part.
+@presence relation AspectConflict [0..*] -- involvesAspect -- [2..*] (const) PersonalAspect
+/// The options with respect to which the aspects conflict. They must be among
+/// the options of those decision contexts.
+@presence relation AspectConflict [0..*] -- involvesOption -- [2..*] (const) Option
+/// The person's belief that they lack the knowledge in question. It must be
+/// included in the epistemic state of those decision contexts.
+@presence relation KnowledgeGap [0..*] -- involvesBelief -- [1..*] (const) Belief
+/// The expectation and the belief that contradicts it. They must be included in
+/// the epistemic state of those decision contexts.
+@presence relation Surprise [0..*] -- involvesBelief -- [2..*] (const) Belief
+
+// ---------------------------------------------------------------------------
 // Mental moments in the explanation process
 // ---------------------------------------------------------------------------
 
 /// A desire of a person to overcome, through explanatory information, an
-/// epistemic limitation that hinders their deliberation.
+/// epistemic limitation that hinders their deliberation. It is created in a
+/// deliberation and arises from one or more explanation triggers of the decision
+/// context that triggered that deliberation.
 subkind ExplanationNeed specializes Desire {
-    /// The deliberation in which the explanation need arose.
+    /// The deliberation in which the explanation need was created.
     @creation (const) [0..*] -- createdIn -- [1] (const) Deliberation
 }
 /// An agent's intention whose content is to support someone's decision with an
@@ -142,6 +195,13 @@ historicalRole ExplanationSeekingIntention specializes Intention {
 /// exists only because the request was received.
 @historicalDependence relation SupportIntention (addOnly) [0..1] -- arisesFrom -- [1] (const) ExplanationRequestReceived
 
+/// The triggers from which the explanation need arose. They must be part of the
+/// decision context that triggered the deliberation in which the need was
+/// created. A need may arise from several triggers at once, e.g. a conflict and
+/// a gap. The aspects and beliefs involved in its triggers are typically among
+/// those from which the requirements addressing the need are derived.
+@historicalDependence relation ExplanationNeed (addOnly) [0..*] -- arisesFrom -- [1..*] (const) ExplanationTrigger
+
 /// The decision support explanation that, meeting the applicable explanation
 /// requirements, satisfies the need, which thereupon ceases to exist.
 @termination relation ExplanationNeed (const) [0..1] -- terminatedBy -- [0..1] (addOnly) DecisionSupportExplanation
@@ -165,7 +225,8 @@ event DecisionSupportExplanation
 
 /// A deliberation that the decision context triggers.
 @triggering relation DecisionContext (const) [1] -- triggers -- [0..*] Deliberation
-/// A deliberation in which the explanation need is manifested.
+/// A later deliberation in which the explanation need is manifested, while it
+/// persists, e.g. when the person still cannot settle the choice.
 @manifestation relation ExplanationNeed (const) [0..*] -- manifestedBy -- [0..*] Deliberation
 /// The request for an explanation in which the explanation-seeking intention is
 /// manifested.
@@ -284,10 +345,14 @@ relation ExplanationNeed (const) [0..*] -- concerns -- [1] (const) ExplanationQu
 relation AskForExplanation (const) [0..*] -- posed -- [1] (const) ExplanationQuestion
 
 /// A decision support explanation that answered the decision maker's
-/// why-question in its decision context.
+/// why-question in its decision context. It manifests the agent's support
+/// intention, whose content is the explanation requirements that specify the
+/// answer to that same question: the explanation follows those requirements.
 subkind PragmaticExplanation specializes DecisionSupportExplanation
 
-/// The why-question that the explanation answered.
+/// The why-question that the explanation answered. It is the question whose
+/// answer is specified by the requirements in the content of the support
+/// intention that the explanation manifests.
 relation PragmaticExplanation (const) [0..*] -- answered -- [1] (const) ExplanationQuestion
 /// The deliberation of which the explanation is a structural part: given while
 /// the deliberation is under way, it supported the decision maker's evaluation

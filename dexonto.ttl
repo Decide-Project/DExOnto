@@ -19,7 +19,9 @@ person asks for an explanation, and how an artificial agent, intending to
 support the decision, gives a pragmatic explanation that answers the person's
 why-question and meets the applicable explanation requirements. Each
 requirement is traceable to the need it addresses and to the personal aspects
-and beliefs from which it is derived.""" ;
+and beliefs from which it is derived. Explanation needs arise from explanation
+triggers of the decision context: conflicts between personal aspects (forward),
+and gaps or surprises in what the person knows (backward).""" ;
     owl:imports <http://purl.org/nemo/gufo#> ;
     dcterms:description """DExOnto is an ontology of explanation seeking and decision-support explanation
 between people and artificial agents, grounded in the Unified Foundational
@@ -29,7 +31,9 @@ person asks for an explanation, and how an artificial agent, intending to
 support the decision, gives a pragmatic explanation that answers the person's
 why-question and meets the applicable explanation requirements. Each
 requirement is traceable to the need it addresses and to the personal aspects
-and beliefs from which it is derived.""" ;
+and beliefs from which it is derived. Explanation needs arise from explanation
+triggers of the decision context: conflicts between personal aspects (forward),
+and gaps or surprises in what the person knows (backward).""" ;
     dcterms:title "DExOnto" ;
     owl:versionInfo "1.0.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -177,7 +181,7 @@ dexonto:DecisionContext a owl:Class, gufo:SituationType ;
     rdfs:label "DecisionContext" ;
     rdfs:comment """A situation in which a person faces a choice among two or more options. It
 comprises the person's epistemic state, the personal aspects that bear on the
-choice, and the options at hand.""" ;
+choice, the options at hand, and the explanation triggers that hold in it.""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
     rdfs:subClassOf
         gufo:Situation,
@@ -205,10 +209,71 @@ agent to whom it was addressed.""" ;
           owl:onClass dexonto:AskForExplanation ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
 
+dexonto:ExplanationTrigger a owl:Class, gufo:SituationType ;
+    rdfs:label "ExplanationTrigger" ;
+    rdfs:comment """A situation, part of a decision context, from which an explanation need
+arises. It already holds in the decision context and becomes effective in
+the deliberation that the context triggers, in which the need is created.
+Following Liquin and Lombrozo, triggers are backward (gaps or surprises in
+what the person knows) or forward (in decisions typically a conflict between
+personal aspects). The kinds below are those the model distinguishes; other
+triggers are possible.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        gufo:Situation,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ExplanationTrigger.isProperPartOf ;
+          owl:someValuesFrom dexonto:DecisionContext ] .
+
+dexonto:AspectConflict a owl:Class, gufo:SituationType ;
+    rdfs:label "AspectConflict" ;
+    rdfs:comment """Forward trigger: two or more personal aspects of the person favour
+different options, e.g. valuing renewable energy and wanting to save money
+when the greener contract is the more expensive one.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        dexonto:ExplanationTrigger,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:AspectConflict.involvesAspect ;
+          owl:onClass dexonto:PersonalAspect ;
+          owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:AspectConflict.involvesOption ;
+          owl:onClass dexonto:Option ;
+          owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ] .
+
+dexonto:KnowledgeGap a owl:Class, gufo:SituationType ;
+    rdfs:label "KnowledgeGap" ;
+    rdfs:comment """Backward trigger: the person believes that they lack knowledge needed to
+evaluate an option, e.g. not knowing what a green certificate is. The gap is
+represented by that belief about one's own knowledge, which makes the gap
+noticeable and prompts the person to seek an explanation.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        dexonto:ExplanationTrigger,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:KnowledgeGap.involvesBelief ;
+          owl:someValuesFrom dexonto:Belief ] .
+
+dexonto:Surprise a owl:Class, gufo:SituationType ;
+    rdfs:label "Surprise" ;
+    rdfs:comment """Backward trigger: an expectation of the person is contradicted by another of
+their beliefs, e.g. expecting all 100% green contracts to cost the same and
+finding that they do not.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        dexonto:ExplanationTrigger,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:Surprise.involvesBelief ;
+          owl:onClass dexonto:Belief ;
+          owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ] .
+
 dexonto:ExplanationNeed a owl:Class, gufo:SubKind ;
     rdfs:label "ExplanationNeed" ;
     rdfs:comment """A desire of a person to overcome, through explanatory information, an
-epistemic limitation that hinders their deliberation.""" ;
+epistemic limitation that hinders their deliberation. It is created in a
+deliberation and arises from one or more explanation triggers of the decision
+context that triggered that deliberation.""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
     rdfs:subClassOf
         dexonto:Desire,
@@ -216,6 +281,9 @@ epistemic limitation that hinders their deliberation.""" ;
           owl:onProperty dexonto:ExplanationNeed.createdIn ;
           owl:onClass dexonto:Deliberation ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ExplanationNeed.arisesFrom ;
+          owl:someValuesFrom dexonto:ExplanationTrigger ],
         [ a owl:Restriction ;
           owl:onProperty dexonto:ExplanationNeed.terminatedBy ;
           owl:onClass dexonto:DecisionSupportExplanation ;
@@ -451,7 +519,9 @@ context determines both what the question is and what makes an answer good.""" ;
 dexonto:PragmaticExplanation a owl:Class, gufo:EventType ;
     rdfs:label "PragmaticExplanation" ;
     rdfs:comment """A decision support explanation that answered the decision maker's
-why-question in its decision context.""" ;
+why-question in its decision context. It manifests the agent's support
+intention, whose content is the explanation requirements that specify the
+answer to that same question: the explanation follows those requirements.""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
     rdfs:subClassOf
         dexonto:DecisionSupportExplanation,
@@ -489,6 +559,9 @@ dexonto:ExplanatoryQualityRequirement a owl:Class, gufo:AbstractIndividualType ;
 to the person.""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
     rdfs:subClassOf dexonto:ExplanationRequirement .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( dexonto:AspectConflict dexonto:KnowledgeGap dexonto:Surprise ) .
 
 dexonto:Disposition.inheresInAgent a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "Disposition.inheresInAgent" ;
@@ -546,9 +619,55 @@ dexonto:EpistemicState.isProperPartOf a owl:ObjectProperty ;
     rdfs:range dexonto:DecisionContext ;
     rdfs:subPropertyOf gufo:isSituationProperPartOf .
 
+dexonto:ExplanationTrigger.isProperPartOf a owl:ObjectProperty ;
+    rdfs:label "isProperPartOf" ;
+    rdfs:comment """A decision context of which the trigger is a proper part. A trigger may
+persist across decision contexts, e.g. a conflict that remains after an
+answer.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ExplanationTrigger ;
+    rdfs:range dexonto:DecisionContext ;
+    rdfs:subPropertyOf gufo:isSituationProperPartOf .
+
+dexonto:AspectConflict.involvesAspect a owl:ObjectProperty ;
+    rdfs:label "involvesAspect" ;
+    rdfs:comment """The personal aspects in conflict. They must be included in the decision
+contexts of which the conflict is part.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:AspectConflict ;
+    rdfs:range dexonto:PersonalAspect ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:standsIn ] .
+
+dexonto:AspectConflict.involvesOption a owl:ObjectProperty ;
+    rdfs:label "involvesOption" ;
+    rdfs:comment """The options with respect to which the aspects conflict. They must be among
+the options of those decision contexts.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:AspectConflict ;
+    rdfs:range dexonto:Option ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:standsIn ] .
+
+dexonto:KnowledgeGap.involvesBelief a owl:ObjectProperty ;
+    rdfs:label "involvesBelief" ;
+    rdfs:comment """The person's belief that they lack the knowledge in question. It must be
+included in the epistemic state of those decision contexts.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:KnowledgeGap ;
+    rdfs:range dexonto:Belief ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:standsIn ] .
+
+dexonto:Surprise.involvesBelief a owl:ObjectProperty ;
+    rdfs:label "involvesBelief" ;
+    rdfs:comment """The expectation and the belief that contradicts it. They must be included in
+the epistemic state of those decision contexts.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:Surprise ;
+    rdfs:range dexonto:Belief ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:standsIn ] .
+
 dexonto:ExplanationNeed.createdIn a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "createdIn" ;
-    rdfs:comment "The deliberation in which the explanation need arose." ;
+    rdfs:comment "The deliberation in which the explanation need was created." ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
     rdfs:domain dexonto:ExplanationNeed ;
     rdfs:range dexonto:Deliberation ;
@@ -580,6 +699,18 @@ exists only because the request was received.""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
     rdfs:domain dexonto:SupportIntention ;
     rdfs:range dexonto:ExplanationRequestReceived ;
+    rdfs:subPropertyOf gufo:historicallyDependsOn .
+
+dexonto:ExplanationNeed.arisesFrom a owl:ObjectProperty ;
+    rdfs:label "arisesFrom" ;
+    rdfs:comment """The triggers from which the explanation need arose. They must be part of the
+decision context that triggered the deliberation in which the need was
+created. A need may arise from several triggers at once, e.g. a conflict and
+a gap. The aspects and beliefs involved in its triggers are typically among
+those from which the requirements addressing the need are derived.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ExplanationNeed ;
+    rdfs:range dexonto:ExplanationTrigger ;
     rdfs:subPropertyOf gufo:historicallyDependsOn .
 
 dexonto:ExplanationNeed.terminatedBy a
@@ -616,7 +747,8 @@ dexonto:DecisionContext.triggers a owl:ObjectProperty, owl:InverseFunctionalProp
 
 dexonto:ExplanationNeed.manifestedBy a owl:ObjectProperty ;
     rdfs:label "manifestedBy" ;
-    rdfs:comment "A deliberation in which the explanation need is manifested." ;
+    rdfs:comment """A later deliberation in which the explanation need is manifested, while it
+persists, e.g. when the person still cannot settle the choice.""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
     rdfs:domain dexonto:ExplanationNeed ;
     rdfs:range dexonto:Deliberation ;
@@ -800,7 +932,9 @@ dexonto:AskForExplanation.posed a owl:ObjectProperty, owl:FunctionalProperty ;
 
 dexonto:PragmaticExplanation.answered a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "answered" ;
-    rdfs:comment "The why-question that the explanation answered." ;
+    rdfs:comment """The why-question that the explanation answered. It is the question whose
+answer is specified by the requirements in the content of the support
+intention that the explanation manifests.""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
     rdfs:domain dexonto:PragmaticExplanation ;
     rdfs:range dexonto:ExplanationQuestion .
@@ -863,6 +997,7 @@ that it can be traced back to its origin.""" ;
         dexonto:EpistemicState
         dexonto:ExplanationQuestion
         dexonto:ExplanationRequestReceived
+        dexonto:ExplanationTrigger
         dexonto:Goal
         dexonto:Intention
         dexonto:Justification

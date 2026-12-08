@@ -1,19 +1,25 @@
-"""Figure 8: an instance diagram of the application scenario.
+"""Figure 8: an instance diagram of the worked example (examples/energy-contract.ttl).
 
 Run with a Python that has Pillow and ReportLab installed:
     python make_fig8.py [output-directory]
-Writes fig8-application.svg, .pdf and .png in the style of the class diagrams,
-laid out landscape, with no crossing lines.
+Writes fig8-application.svg and .png in the style of the class diagrams.
 
-Layout note: q1, n1 and e1 are linked in a triangle (concerns, answered,
-terminatedBy), and R1-R4 links to both q1 and n1. For no line to cross, the
-assistant's side must lie inside that triangle, so "e1 answered q1" runs
-around the outside: from q1 to the right edge, down, along the bottom and up
-into e1's left side.
+The figure draws the core thread of the example: the decision context with its
+aspects, options, epistemic state and explanation triggers; the deliberations,
+the need, the decision and the question; the request; the assistant's side;
+and the explanation. Every link it draws is in the example, and r1-r4 share one
+box. To keep it legible it leaves out what the triggers involve, Alex's other
+personal aspects, beliefs and knowledge and their justifications, Alex's
+intention to ask, Alex's part in the deliberations, and the links from Alex's
+own mental moments to Alex.
+
+Two crossings remain, drawn as bridges: "e1 supported d2" passes the links by
+which n1 is created in d1 and arises from the triggers.
 """
 import os
 import sys
 import ontouml_render as R
+from figure_lint import problems
 
 # Type sizes: 10pt bold names, 9pt stereotypes and labels.
 R.NAME_SIZE = 10
@@ -34,46 +40,37 @@ R._box_texts = _box_texts
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
 
-ROW = [18, 80, 140, 200, 270, 330]
-
-# id, "name : Type", stereotype of the type, nature (fill colour), x, row
 INDIVIDUALS = [
-    # top row: Alex's personal aspects and the options
-    ("EN", "environment : PersonalValue", "subkind", "aspect", 110, 0),
-    ("BU", "budget : PersonalGoal", "subkind", "aspect", 300, 0),
-    ("GF", "greenFlex : Option", "roleMixin", "object", 480, 0),
-    ("BF", "basicFix : Option", "roleMixin", "object", 620, 0),
-    # Alex's side
-    ("c1", "c1 : DecisionContext", "situation", "situation", 250, 1),
-    ("s1", "s1 : EpistemicState", "situation", "situation", 70, 2),
-    ("d1", "d1 : Deliberation", "event", "event", 250, 2),
-    ("k1", "k1 : Knowledge", "role", "aspect", 70, 3),
-    ("alex", "alex : Person", "kind", "object", 250, 3),
-    ("j1", "j1 : Justification", "relator", "relator", 70, 4),
-    ("web", "website : EpistemicGround", "roleMixin", "mixed", 90, 5),
-    # the question, the need and the explanation
-    ("q1", "q1 : ExplanationQuestion", "abstract", "abstract", 520, 1),
-    ("n1", "n1 : ExplanationNeed", "subkind", "aspect", 420, 2),
-    ("e1", "e1 : PragmaticExplanation", "subkind", "event", 430, 3),
-    ("s2", "s2 : EpistemicState", "situation", "situation", 430, 4),
-    ("tes", "testimony : EpistemicGround", "roleMixin", "mixed", 440, 5),
-    ("k2", "k2 : Knowledge", "role", "aspect", 660, 4),
-    ("j2", "j2 : Justification", "relator", "relator", 660, 5),
-    # the assistant's side
-    ("RR", "R1–R4 : ExplanationRequirement", "subkind", "abstract", 660, 2),
-    ("si1", "si1 : SupportIntention", "subkind", "aspect", 660, 3),
-    ("as", "assistant : ArtificialAgent", "kind", "object", 860, 3),
-    ("ka", "ka : Knowledge", "role", "aspect", 870, 4),
-    ("ja", "ja : Justification", "relator", "relator", 1025, 4),
-    ("stat", "statistics : EpistemicGround", "roleMixin", "mixed", 1035, 3),
-    ("mix", "energyMix : EpistemicGround", "roleMixin", "mixed", 985, 5),
+    # id, label, type, stereotype, nature, x, y
+    ("EN", "environment", "PersonalValue", "subkind", "aspect", 110, 8),
+    ("BU", "budget", "PersonalGoal", "subkind", "aspect", 300, 8),
+    ("GF", "greenFlex", "Option", "roleMixin", "object", 480, 8),
+    ("BF", "basicFix", "Option", "roleMixin", "object", 620, 8),
+    ("c1", "c1", "DecisionContext", "situation", "situation", 250, 95),
+    ("q1", "q1", "ExplanationQuestion", "abstract", "abstract", 650, 95),
+    ("s1", "s1", "EpistemicState", "situation", "situation", 70, 165),
+    ("ac1", "ac1", "AspectConflict", "subkind", "situation", 70, 225),
+    ("kg1", "kg1", "KnowledgeGap", "subkind", "situation", 70, 285),
+    ("sp1", "sp1", "Surprise", "subkind", "situation", 70, 345),
+    ("d1", "d1", "Deliberation", "event", "event", 255, 175),
+    ("d2", "d2", "Deliberation", "event", "event", 400, 175),
+    ("dec1", "dec1", "Decision", "historicalRole", "aspect", 560, 175),
+    ("n1", "n1", "ExplanationNeed", "subkind", "aspect", 440, 285),
+    ("r", "r1–r4", "ExplanationRequirement", "subkind", "abstract", 790, 285),
+    ("e1", "e1", "PragmaticExplanation", "subkind", "event", 470, 385),
+    ("si1", "si1", "SupportIntention", "subkind", "aspect", 790, 385),
+    ("as", "assistant", "ArtificialAgent", "kind", "object", 990, 385),
+    ("s2", "s2", "EpistemicState", "situation", "situation", 420, 495),
+    ("alex", "alex", "Person", "kind", "object", 880, 8),
+    ("a1", "a1", "AskForExplanation", "event", "event", 880, 105),
+    ("rr1", "rr1", "ExplanationRequestReceived", "situation", "situation", 990, 200),
 ]
 
 
 def fig_application():
     d = R.Diagram("Application scenario: an instance diagram")
-    for nid, name, stereo, nature, x, row in INDIVIDUALS:
-        d.node(nid, stereo, x, ROW[row], nature, name=name)
+    for nid, lb, ty, st, nat, x, y in INDIVIDUALS:
+        d.node(nid, st, x, y, nat, name=f"{lb} : {ty}")
     N = d.nodes
 
     def L(n, y=None): return (N[n].x0, N[n].cy if y is None else y)
@@ -81,79 +78,71 @@ def fig_application():
     def T(n, x=None): return (N[n].cx if x is None else x, N[n].y0)
     def B(n, x=None): return (N[n].cx if x is None else x, N[n].y1)
 
-    def link(pts, name, seg=None, side=None, pos=0.5, dx=0, dy=0, diamond=False):
+    def link(pts, name, seg=None, side=None, pos=0.5, diamond=False):
         """A link along explicit points, drawn from the subject to the object."""
         d._line(pts)
         if diamond:
             d._diamond(pts[-1], pts[-2])
-        d._assoc_label(pts, name, "", seg, pos, side, dx, dy, True)
+        d._assoc_label(pts, name, "", seg, pos, side, 0, 0, True)
 
     def line(pts):
         d._line(pts)
 
-    def note(x, y, lines, anchor="start"):
-        """A quoted propositional content, on one or more lines."""
-        for i, s in enumerate(lines):
-            s = ("“" if i == 0 else "") + s + ("”" if i == len(lines) - 1 else "")
-            d.caption_text(x, y + i * (R.LABEL_SIZE + 2), s, size=R.LABEL_SIZE, anchor=anchor)
-
-    # ---- c1 and the top row -------------------------------------------------------
-    ty = -14
-    line([L("c1", 72), (-4, 72), (-4, ty), (N["BF"].cx, ty), T("BF")])
+    # ---- the decision context, its aspects and options, and the question ----------
+    ty = -24
+    line([L("c1", 87), (-4, 87), (-4, ty), (N["BF"].cx, ty), T("BF")])
     for n in ("EN", "BU", "GF"):
         line([(N[n].cx, ty), T(n)])
     link([(N["EN"].cx, ty), (N["BU"].cx, ty)], "includesPersonalAspect")
     link([(N["GF"].cx, ty), (N["BF"].cx, ty)], "includesOption")
+    link([T("q1", 600), (600, 62), (N["EN"].cx, 62), B("EN")], "relevantAspect", seg=1,
+         pos=0.4, side="below")
+    line([(N["BU"].cx, 62), B("BU")])
+    link([T("q1", 620), (620, 40), (N["GF"].cx, 40), B("GF")], "hasTopic", seg=1, side="below")
+    link([T("q1", 645), B("BF", 645)], "hasContrastClass")
+    link([L("q1"), Rt("c1")], "askedIn", side="below")
 
-    # q1 relevantAspect environment, budget; hasTopic greenFlex; hasContrastClass basicFix
-    fy = 52
-    link([T("q1", 470), (470, fy)], "relevantAspect", side="left")
-    line([(470, fy), (N["EN"].cx, fy), B("EN")])
-    line([(N["BU"].cx, fy), B("BU")])
-    link([T("q1", 510), B("GF", 510)], "hasTopic")
-    link([T("q1", 580), B("BF", 580)], "hasContrastClass")
-    link([L("q1"), Rt("c1")], "askedIn")
+    # ---- parts of c1: the epistemic state and the explanation triggers --------------
+    tx = 160
+    link([(tx, N["sp1"].cy), (tx, 107), L("c1", 107)], "isProperPartOf", seg=0, side="left",
+         pos=0.12, diamond=True)
+    for n in ("s1", "ac1", "kg1", "sp1"):
+        line([Rt(n), (tx, N[n].cy)])
 
-    # ---- Alex's side ------------------------------------------------------------
-    link([B("c1"), T("d1")], "triggers")
-    link([T("s1", 110), (110, 88), L("c1", 88)], "isProperPartOf", seg=1, diamond=True)
-    link([T("alex"), B("d1", N["alex"].cx)], "participatedInDeliberation", side="left")
-    link([B("s1"), T("k1")], "includesBelief", side="left")
-    link([T("j1"), B("k1")], "mediates")
-    link([B("j1", N["j1"].cx), T("web", N["j1"].cx)], "mediates")
-    k = N["k1"]
-    note(k.x1 + 6, k.cy - 2, ["green contracts", "cost more"])
-    link([L("n1", 132), Rt("d1", 132)], "createdIn")
-    link([L("e1", 190), (330, 190), (330, 150), Rt("d1", 150)], "supported", seg=1,
-         diamond=True)
+    # ---- the deliberations, the need and the decision -------------------------------
+    link([B("c1", 235), T("d1", 235)], "triggers")
+    link([B("c1", 295), (295, 137), (N["d2"].cx, 137), T("d2")], "triggers", seg=1)
+    link([L("n1", 277), (260, 277), B("d1", 260)], "createdIn", seg=1, side="left")
+    link([T("n1", 420), B("d2", 420)], "manifestedBy")
+    link([L("dec1"), Rt("d2")], "createdIn")
+    link([Rt("n1", 277), (650, 277), B("q1", 650)], "concerns", seg=1, pos=0.4)
+    # the triggers the need arises from: below, and up the left edge
+    ay = 445
+    link([L("n1", 295), (350, 295), (350, ay), (-20, ay), (-20, N["ac1"].cy), L("ac1")],
+         "arisesFrom", seg=2)
+    for n in ("kg1", "sp1"):
+        line([(-20, N[n].cy), L(n)])
 
-    # ---- the explanation ----------------------------------------------------------
-    link([T("n1", 465), B("q1", 465)], "concerns")
-    link([B("n1", 450), T("e1", 450)], "terminatedBy")
-    xr, yb, xl = N["stat"].x1 + 20, N["mix"].y1 + 14, 345
-    link([L("e1", 210), (xl, 210), (xl, yb), (xr, yb), (xr, 90), Rt("q1", 90)], "answered",
-         seg=2, side="below", pos=0.45)
-    link([B("e1", 400), T("s2", 400)], "created")
-    link([Rt("s2"), L("k2")], "includesBelief")
-    link([T("j2"), B("k2")], "mediates")
-    link([L("j2"), Rt("tes")], "mediates")
-    link([Rt("j2"), L("mix")], "mediates")
-    k = N["k2"]
-    note(k.x0 - 6, k.cy + 10, ["what the extra", "cost achieves"], anchor="end")
-
-    # ---- the assistant's side ------------------------------------------------------
-    link([L("RR"), Rt("n1")], "addresses")
-    link([T("RR", 580), B("q1", 580)], "specifiesAnswerTo")
-    link([T("si1"), B("RR", N["si1"].cx)], "hasPropositionalContent")
+    # ---- the assistant's side and the explanation ------------------------------------
+    link([L("r", 295), Rt("n1", 295)], "addresses", side="below")
+    link([T("r", 712), B("q1", 712)], "specifiesAnswerTo")
+    link([T("si1"), B("r", N["si1"].cx)], "hasPropositionalContent", side="left")
     link([L("si1"), Rt("e1")], "manifestedBy")
-    link([B("as", 810), (810, 237), (470, 237), B("e1", 470)], "participatedIn", seg=1, pos=0.5)
     link([Rt("si1"), L("as")], "inheresIn")
-    link([T("ka"), B("as", N["ka"].cx)], "inheresIn")
-    link([L("ja"), Rt("ka")], "mediates")
-    link([T("ja", 1030), B("stat", 1030)], "mediates")
-    link([B("ja", 990), T("mix", 990)], "mediates", side="left")
-    k = N["ka"]
-    note(k.x0 - 6, k.cy - 2, ["sources and tariffs", "of both contracts"], anchor="end")
+    link([B("n1", 470), T("e1", 470)], "terminatedBy")
+    link([B("as"), (N["as"].cx, 455), (530, 455), B("e1", 530)], "participatedIn", seg=1)
+    link([B("e1", 420), T("s2", 420)], "created", side="left")
+    xr = N["rr1"].x1 + 24
+    link([B("e1", 500), (500, 535), (xr, 535), (xr, -44), (760, -44), (760, 85), Rt("q1", 85)],
+         "answered", seg=1, side="below")
+
+    # ---- the request ---------------------------------------------------------------
+    link([B("alex"), T("a1")], "participatedInAskForExplanation")
+    link([L("a1", 100), Rt("q1", 100)], "posed")
+    link([B("a1", 935), T("rr1", 935)], "broughtAbout")
+    link([T("si1", 830), (830, 330), (1000, 330), B("rr1", 1000)], "arisesFrom", seg=1)
+    link([L("e1"), (335, N["e1"].cy), (335, 230), (365, 230), B("d2", 365)], "supported",
+         seg=1, side="left", pos=0.3, diamond=True)
 
     # instance names are underlined
     for n in N.values():
@@ -164,5 +153,12 @@ def fig_application():
 
 
 if __name__ == "__main__":
-    W, H = fig_application().save(os.path.join(OUT, "fig8-application"), png_width_px=4200)
+    d = fig_application()
+    found = problems(d)
+    if found:
+        print(f"fig8-application: NOT WRITTEN, {len(found)} layout problem(s)")
+        for p in found:
+            print("    " + p)
+        sys.exit(1)
+    W, H = d.save(os.path.join(OUT, "fig8-application"), png_width_px=4200)
     print(f"fig8-application: {W:.0f} x {H:.0f} pt")

@@ -1,13 +1,23 @@
 # Worked example: choosing an energy contract.
 #
 # Alex must choose between two energy contracts, greenFlex and basicFix. Alex
-# values the environment and has a budget, and while deliberating comes to need
-# an explanation: why greenFlex rather than basicFix? An artificial assistant,
-# intending to support the decision under explanation requirement r1, gives a
-# pragmatic explanation that answers the question; Alex's need is satisfied and
-# a new epistemic state results.
+# values the environment and has a budget, which pull towards different
+# contracts; Alex also prefers fixed prices, likes to understand a choice before
+# making it, and worries about locking into the wrong contract. Alex knows that
+# greenFlex costs more, which contradicts the expectation that green contracts
+# all cost the same, and does not know what greenFlex's green certificate
+# guarantees. From that conflict, that surprise and that gap, while deliberating,
+# Alex comes to need an explanation: why greenFlex rather than basicFix? Unable
+# to settle the choice, Alex resolves to ask and asks the question. An artificial
+# assistant, which intends, once the request has reached it, to support the
+# decision under explanation requirements r1-r4, gives a pragmatic explanation
+# while Alex resumes the deliberation. It answers the question; Alex's need is
+# satisfied, the assistant's intention fulfilled, a new epistemic state results,
+# and Alex decides for greenFlex.
 #
-# This is the scenario drawn in figures/fig8-application. Load it together with
+# Every class and every relation of DExOnto is instantiated at least once.
+#
+# Figure figures/fig8-application draws its core thread. Load it together with
 # dexonto.ttl (and gUFO) to query it.
 
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
@@ -36,19 +46,99 @@ ex:environment a dexonto:PersonalValue ;
 
 ex:budget a dexonto:PersonalGoal ;
     rdfs:label "Alex keeps to a monthly budget" ;
+    dexonto:Disposition.inheresInAgent ex:alex ;
+    dexonto:PersonalGoal.hasPropositionalContent ex:withinBudget .
+
+ex:withinBudget a dexonto:Goal ;
+    rdfs:label "Alex's monthly energy spending stays within budget" .
+
+ex:fixedPrices a dexonto:PersonalPreference ;
+    rdfs:label "Alex prefers a fixed-price contract" ;
+    dexonto:Disposition.inheresInAgent ex:alex ;
+    dexonto:PersonalPreference.prefers ex:basicFix ;
+    dexonto:PersonalPreference.over ex:greenFlex .
+
+ex:wantsReasons a dexonto:ExplanationSeekingDisposition ;
+    rdfs:label "Alex likes to understand a choice before making it" ;
     dexonto:Disposition.inheresInAgent ex:alex .
+
+ex:fearOfRegret a dexonto:AffectiveTendency ;
+    rdfs:label "Alex worries about locking into the wrong contract" ;
+    dexonto:Disposition.inheresInAgent ex:alex .
+
+# What Alex knows when the choice arises, from the contracts' websites: the
+# epistemic state that is part of the decision context.
+ex:k1 a dexonto:Knowledge ;
+    rdfs:label "greenFlex costs more than basicFix" ;
+    dexonto:Disposition.inheresInAgent ex:alex .
+
+ex:website a dexonto:EpistemicGround ;
+    rdfs:label "the contracts' websites" .
+
+ex:j1 a dexonto:Justification ;
+    dexonto:Justification.mediatesKnowledge ex:k1 ;
+    dexonto:Justification.mediatesEpistemicGround ex:website .
+
+ex:expectsSamePrice a dexonto:Belief ;
+    rdfs:label "green contracts all cost about the same" ;
+    dexonto:Disposition.inheresInAgent ex:alex .
+
+ex:lacksCertificateKnowledge a dexonto:Belief ;
+    rdfs:label "I do not know what greenFlex's green certificate guarantees" ;
+    dexonto:Disposition.inheresInAgent ex:alex .
+
+ex:s1 a dexonto:EpistemicState ;
+    rdfs:label "Alex's epistemic state when choosing" ;
+    dexonto:EpistemicState.includesBelief ex:k1 , ex:expectsSamePrice , ex:lacksCertificateKnowledge ;
+    dexonto:EpistemicState.isProperPartOf ex:c1 .
+
+ex:ac1 a dexonto:AspectConflict ;
+    rdfs:label "Alex's value of the environment conflicts with the budget" ;
+    dexonto:ExplanationTrigger.isProperPartOf ex:c1 ;
+    dexonto:AspectConflict.involvesAspect ex:environment , ex:budget ;
+    dexonto:AspectConflict.involvesOption ex:greenFlex , ex:basicFix .
+
+ex:sp1 a dexonto:Surprise ;
+    rdfs:label "greenFlex costs more, against Alex's expectation" ;
+    dexonto:ExplanationTrigger.isProperPartOf ex:c1 ;
+    dexonto:Surprise.involvesBelief ex:expectsSamePrice , ex:k1 .
+
+ex:kg1 a dexonto:KnowledgeGap ;
+    rdfs:label "Alex does not know what the green certificate guarantees" ;
+    dexonto:ExplanationTrigger.isProperPartOf ex:c1 ;
+    dexonto:KnowledgeGap.involvesBelief ex:lacksCertificateKnowledge .
 
 ex:c1 a dexonto:DecisionContext ;
     rdfs:label "Alex choosing an energy contract" ;
     dexonto:DecisionContext.includesOption ex:greenFlex , ex:basicFix ;
-    dexonto:DecisionContext.includesPersonalAspect ex:environment , ex:budget ;
-    dexonto:DecisionContext.triggers ex:d1 .
+    dexonto:DecisionContext.includesPersonalAspect ex:environment , ex:budget , ex:fixedPrices ,
+        ex:wantsReasons , ex:fearOfRegret ;
+    dexonto:DecisionContext.triggers ex:d1 , ex:d2 .
 
 ex:d1 a dexonto:Deliberation ;
     rdfs:label "Alex's deliberation" ;
     dexonto:Deliberation.evaluated ex:greenFlex , ex:basicFix .
 
-ex:alex dexonto:Person.participatedInDeliberation ex:d1 .
+ex:alex dexonto:Person.participatedInDeliberation ex:d1 , ex:d2 .
+
+# What Alex brings to the deliberation is manifested in it.
+ex:environment dexonto:PersonalAspect.manifestedBy ex:d1 , ex:d2 .
+ex:budget dexonto:PersonalAspect.manifestedBy ex:d1 , ex:d2 .
+ex:fixedPrices dexonto:PersonalAspect.manifestedBy ex:d1 .
+ex:fearOfRegret dexonto:PersonalAspect.manifestedBy ex:d1 .
+ex:wantsReasons dexonto:ExplanationSeekingDisposition.manifestedBy ex:d1 .
+ex:k1 dexonto:Belief.manifestedBy ex:d1 .
+
+# Alex resumes the deliberation, still needing the explanation, which is given
+# while it is under way; in it Alex decides.
+ex:d2 a dexonto:Deliberation ;
+    rdfs:label "Alex's resumed deliberation" ;
+    dexonto:Deliberation.evaluated ex:greenFlex , ex:basicFix .
+
+ex:dec1 a dexonto:Decision ;
+    rdfs:label "Alex's decision to take greenFlex" ;
+    dexonto:Disposition.inheresInAgent ex:alex ;
+    dexonto:Decision.createdIn ex:d2 .
 
 # --- The explanation need and the question -----------------------------------------
 
@@ -61,33 +151,105 @@ ex:q1 a dexonto:ExplanationQuestion ;
 
 ex:n1 a dexonto:ExplanationNeed ;
     rdfs:label "Alex's need for an explanation" ;
+    dexonto:ExplanationNeed.arisesFrom ex:ac1 , ex:sp1 , ex:kg1 ;
+    dexonto:ExplanationNeed.manifestedBy ex:d2 ;
     dexonto:Desire.inheresInPerson ex:alex ;
+    dexonto:Disposition.inheresInAgent ex:alex ;
     dexonto:ExplanationNeed.createdIn ex:d1 ;
     dexonto:ExplanationNeed.concerns ex:q1 ;
     dexonto:ExplanationNeed.terminatedBy ex:e1 .
+
+# --- Asking for the explanation ------------------------------------------------------
+
+ex:esi1 a dexonto:ExplanationSeekingIntention ;
+    rdfs:label "Alex's intention to ask for an explanation" ;
+    dexonto:Disposition.inheresInAgent ex:alex ;
+    dexonto:ExplanationSeekingIntention.createdIn ex:d1 ;
+    dexonto:ExplanationSeekingIntention.manifestedBy ex:a1 .
+
+ex:a1 a dexonto:AskForExplanation ;
+    rdfs:label "Alex asks the assistant why greenFlex rather than basicFix" ;
+    dexonto:AskForExplanation.posed ex:q1 ;
+    dexonto:AskForExplanation.broughtAbout ex:rr1 .
+
+ex:alex dexonto:Person.participatedInAskForExplanation ex:a1 .
+
+ex:rr1 a dexonto:ExplanationRequestReceived ;
+    rdfs:label "Alex's request has reached the assistant" .
 
 # --- The assistant's side -------------------------------------------------------
 
 ex:r1 a dexonto:ExplanatoryOutcomeRequirement ;
     rdfs:label "Alex understands what the extra cost of greenFlex achieves" ;
     dexonto:ExplanationRequirement.addresses ex:n1 ;
-    dexonto:ExplanationRequirement.specifiesAnswerTo ex:q1 .
+    dexonto:ExplanationRequirement.specifiesAnswerTo ex:q1 ;
+    dexonto:ExplanationRequirement.derivedFromAspect ex:environment , ex:budget ;
+    dexonto:ExplanationRequirement.derivedFromBelief ex:k1 .
+
+ex:r2 a dexonto:ExplanatoryCapabilityRequirement ;
+    rdfs:label "The assistant can compare the tariffs and energy sources of both contracts" ;
+    dexonto:ExplanationRequirement.addresses ex:n1 ;
+    dexonto:ExplanationRequirement.specifiesAnswerTo ex:q1 ;
+    dexonto:ExplanationRequirement.derivedFromBelief ex:k1 , ex:expectsSamePrice .
+
+ex:r3 a dexonto:ExplanatoryBehaviourRequirement ;
+    rdfs:label "The assistant answers in terms of Alex's values and budget" ;
+    dexonto:ExplanationRequirement.addresses ex:n1 ;
+    dexonto:ExplanationRequirement.specifiesAnswerTo ex:q1 ;
+    dexonto:ExplanationRequirement.derivedFromAspect ex:environment , ex:budget .
+
+ex:r4 a dexonto:ExplanatoryQualityRequirement ;
+    rdfs:label "The explanation says what the green certificate guarantees, without jargon" ;
+    dexonto:ExplanationRequirement.addresses ex:n1 ;
+    dexonto:ExplanationRequirement.specifiesAnswerTo ex:q1 ;
+    dexonto:ExplanationRequirement.derivedFromBelief ex:lacksCertificateKnowledge .
 
 ex:si1 a dexonto:SupportIntention ;
     rdfs:label "the assistant's intention to support Alex's decision" ;
     dexonto:Disposition.inheresInAgent ex:assistant ;
-    dexonto:SupportIntention.hasPropositionalContent ex:r1 ;
-    dexonto:SupportIntention.manifestedBy ex:e1 .
+    dexonto:SupportIntention.arisesFrom ex:rr1 ;
+    dexonto:SupportIntention.hasPropositionalContent ex:r1 , ex:r2 , ex:r3 , ex:r4 ;
+    dexonto:SupportIntention.manifestedBy ex:e1 ;
+    dexonto:SupportIntention.terminatedBy ex:e1 .
+
+# What the assistant knows about the contracts, and on what grounds.
+ex:ka a dexonto:Knowledge ;
+    rdfs:label "the sources and tariffs of both contracts" ;
+    dexonto:Disposition.inheresInAgent ex:assistant .
+
+ex:statistics a dexonto:EpistemicGround ;
+    rdfs:label "tariff statistics" .
+
+ex:energyMix a dexonto:EpistemicGround ;
+    rdfs:label "the suppliers' energy-mix disclosures" .
+
+ex:ja a dexonto:Justification ;
+    dexonto:Justification.mediatesKnowledge ex:ka ;
+    dexonto:Justification.mediatesEpistemicGround ex:statistics , ex:energyMix .
 
 # --- The explanation -----------------------------------------------------------------
 
 ex:e1 a dexonto:PragmaticExplanation ;
     rdfs:label "the assistant's explanation of greenFlex over basicFix" ;
     dexonto:PragmaticExplanation.answered ex:q1 ;
-    dexonto:PragmaticExplanation.supported ex:d1 ;
+    dexonto:PragmaticExplanation.supported ex:d2 ;
     dexonto:DecisionSupportExplanation.created ex:s2 .
 
 ex:assistant dexonto:ArtificialAgent.participatedIn ex:e1 .
 
 ex:s2 a dexonto:EpistemicState ;
-    rdfs:label "Alex's epistemic state after the explanation" .
+    rdfs:label "Alex's epistemic state after the explanation" ;
+    dexonto:EpistemicState.includesBelief ex:k2 .
+
+# What Alex knows after the explanation, on the assistant's word and the
+# energy-mix disclosures.
+ex:k2 a dexonto:Knowledge ;
+    rdfs:label "greenFlex's extra cost pays for certified renewable supply" ;
+    dexonto:Disposition.inheresInAgent ex:alex .
+
+ex:testimony a dexonto:EpistemicGround ;
+    rdfs:label "Alex's reliance on the assistant's word" .
+
+ex:j2 a dexonto:Justification ;
+    dexonto:Justification.mediatesKnowledge ex:k2 ;
+    dexonto:Justification.mediatesEpistemicGround ex:testimony , ex:energyMix .

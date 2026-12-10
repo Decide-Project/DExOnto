@@ -1,0 +1,54 @@
+# DExOnto rules module: relations inferred from other relations.
+#
+# Each rule is an OWL 2 property chain: where the relations in the chain hold one
+# after the other, a reasoner infers the relation that the chain defines. The
+# inferred relations need not, and normally should not, be asserted.
+#
+# This module is kept apart from dexonto.ttl because that file is generated from
+# dexonto.tonto. The conditions that data must meet are not rules; they are SHACL
+# shapes, in dexonto-shapes.ttl.
+
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dexonto: <https://w3id.org/dexonto#> .
+
+<https://w3id.org/dexonto/rules> a owl:Ontology ;
+    rdfs:label "DExOnto rules"@en ;
+    dcterms:title "DExOnto rules"@en ;
+    dcterms:description "Property chains from which a reasoner infers which requirements an explanation followed and which personal aspects it took into account."@en ;
+    owl:versionInfo "1.0.0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator "Francesca Urgese", "Renata Guizzardi", "Giancarlo Guizzardi" ;
+    owl:imports <https://w3id.org/dexonto> .
+
+dcterms:title       a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:license     a owl:AnnotationProperty .
+dcterms:creator     a owl:AnnotationProperty .
+
+# If an explanation manifests a support intention, and an explanation requirement
+# is in the content of that intention, then the explanation followed the requirement.
+dexonto:DecisionSupportExplanation.followed a owl:ObjectProperty ;
+    rdfs:label "DecisionSupportExplanation.followed" ;
+    rdfs:comment "An explanation requirement that the explanation followed: the requirement is in the content of the support intention that the explanation manifests. That the explanation was given in order to meet the requirement does not entail that it met it. Inferred."@en ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto/rules> ;
+    rdfs:domain dexonto:DecisionSupportExplanation ;
+    rdfs:range dexonto:ExplanationRequirement ;
+    owl:propertyChainAxiom (
+        [ owl:inverseOf dexonto:SupportIntention.manifestedBy ]
+        dexonto:SupportIntention.hasPropositionalContent
+    ) .
+
+# If a pragmatic explanation answered a question, and a personal aspect is relevant
+# to that question, then the explanation took the aspect into account.
+dexonto:PragmaticExplanation.tookIntoAccount a owl:ObjectProperty ;
+    rdfs:label "PragmaticExplanation.tookIntoAccount" ;
+    rdfs:comment "A personal aspect of the decision maker that the explanation took into account: the aspect determines which reasons count as relevant in an answer to the question that the explanation answered. Inferred."@en ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto/rules> ;
+    rdfs:domain dexonto:PragmaticExplanation ;
+    rdfs:range dexonto:PersonalAspect ;
+    owl:propertyChainAxiom (
+        dexonto:PragmaticExplanation.answered
+        dexonto:ExplanationQuestion.relevantAspect
+    ) .

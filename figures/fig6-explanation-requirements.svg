@@ -1,87 +1,107 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1159.1 354.0" width="1159.1pt" height="354.0pt">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1208.7 491.0" width="1208.7pt" height="491.0pt">
 <title>Explanation requirements</title>
 <style>text{font-family:Arial,Helvetica,"Liberation Sans",sans-serif;fill:#111111}</style>
-<rect x="0" y="0" width="1159.1" height="354.0" fill="#ffffff"/>
-<polyline points="333.64,37.00 277.88,37.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polygon points="264.88,37.00 277.88,43.50 277.88,30.50" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<polyline points="387.36,139.00 387.36,73.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polygon points="387.36,60.00 380.86,73.00 393.86,73.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<polyline points="387.36,198.00 387.36,272.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="133.43,272.00 908.69,272.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="133.43,272.00 133.43,294.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="392.47,272.00 392.47,294.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="655.08,272.00 655.08,294.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="908.69,272.00 908.69,294.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polygon points="387.36,185.00 380.86,198.00 393.86,198.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<polyline points="146.72,162.00 296.82,162.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="477.90,144.00 534.36,144.00 534.36,60.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="477.90,162.00 764.36,162.00 764.36,60.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="641.04,37.00 741.36,37.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="874.36,60.00 874.36,139.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="477.90,178.00 811.28,178.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<polyline points="452.90,185.00 452.90,217.00 1094.36,217.00 1094.36,185.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
-<rect x="187.84" y="14.00" width="77.03" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="226.36" y="33.00" font-size="10.5" text-anchor="middle">«abstract»</text>
-<text x="226.36" y="50.00" font-size="13" text-anchor="middle" font-weight="bold">Goal</text>
-<rect x="333.64" y="14.00" width="107.43" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="387.36" y="33.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="387.36" y="50.00" font-size="13" text-anchor="middle" font-weight="bold">Requirement</text>
-<rect x="507.68" y="14.00" width="133.37" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="574.36" y="33.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="574.36" y="50.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanationNeed</text>
-<rect x="741.36" y="14.00" width="158.00" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="820.36" y="33.00" font-size="10.5" text-anchor="middle">«abstract»</text>
-<text x="820.36" y="50.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanationQuestion</text>
-<rect x="14.00" y="139.00" width="132.72" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="80.36" y="158.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="80.36" y="175.00" font-size="13" text-anchor="middle" font-weight="bold">SupportIntention</text>
-<rect x="296.82" y="139.00" width="181.07" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="387.36" y="158.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="387.36" y="175.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanationRequirement</text>
-<rect x="811.28" y="139.00" width="126.15" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="874.36" y="158.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
-<text x="874.36" y="175.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalAspect</text>
-<rect x="1043.63" y="139.00" width="101.45" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="1094.36" y="158.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
-<text x="1094.36" y="175.00" font-size="13" text-anchor="middle" font-weight="bold">Belief</text>
-<rect x="14.36" y="294.00" width="238.15" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="133.43" y="313.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="133.43" y="330.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanatoryOutcomeRequirement</text>
-<rect x="270.50" y="294.00" width="243.93" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="392.47" y="313.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="392.47" y="330.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanatoryCapabilityRequirement</text>
-<rect x="532.43" y="294.00" width="245.29" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="655.08" y="313.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="655.08" y="330.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanatoryBehaviourRequirement</text>
-<rect x="795.73" y="294.00" width="225.93" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="908.69" y="313.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="908.69" y="330.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanatoryQualityRequirement</text>
-<text x="153.72" y="175.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="289.82" y="175.50" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1..*</text>
-<text x="221.77" y="156.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">hasPropositionalContent</text>
-<polygon points="294.81,152.04 288.09,148.68 288.09,155.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="484.90" y="139.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="539.36" y="78.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
-<text x="541.36" y="97.60" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">addresses</text>
-<polygon points="601.07,89.44 597.71,96.16 604.43,96.16" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="484.90" y="157.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="769.36" y="78.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
-<text x="757.36" y="120.10" font-size="11" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">specifiesAnswerTo</text>
-<polygon points="656.20,111.94 652.84,118.66 659.56,118.66" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="648.04" y="50.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="734.36" y="50.50" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
-<text x="691.20" y="31.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">concerns</text>
-<polygon points="726.70,27.04 719.98,23.68 719.98,30.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="879.36" y="78.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="879.36" y="131.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1..*</text>
-<text x="881.36" y="103.50" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">relevantAspect</text>
-<polygon points="963.07,103.74 959.71,97.02 966.43,97.02" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="484.90" y="191.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="804.28" y="191.50" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="684.60" y="193.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">derivedFromAspect</text>
-<polygon points="745.45,189.04 738.73,185.68 738.73,192.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="457.90" y="203.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="1099.36" y="203.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
-<text x="901.92" y="211.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">derivedFromBelief</text>
-<polygon points="959.70,207.04 952.98,203.68 952.98,210.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<rect x="0" y="0" width="1208.7" height="491.0" fill="#ffffff"/>
+<polyline points="417.11,372.00 417.11,418.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="417.11,431.00 423.61,418.00 410.61,418.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="158.07,372.00 158.07,391.00 417.11,391.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="679.72,372.00 679.72,391.00 417.11,391.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="933.33,372.00 933.33,418.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="933.33,431.00 939.83,418.00 926.83,418.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="330.54,454.00 14.00,454.00 14.00,14.00 387.00,14.00 387.00,33.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="387.00,46.00 393.50,33.00 380.50,33.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="1032.51,454.00 1194.72,454.00 1194.72,14.00 437.00,14.00 437.00,33.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="437.00,46.00 443.50,33.00 430.50,33.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="358.28,69.00 302.52,69.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="289.52,69.00 302.52,75.50 302.52,62.50" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="412.00,171.00 412.00,105.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="412.00,92.00 405.50,105.00 418.50,105.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="412.00,230.00 412.00,304.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="158.07,304.00 933.33,304.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="158.07,304.00 158.07,326.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="417.11,304.00 417.11,326.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="679.72,304.00 679.72,326.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="933.33,304.00 933.33,326.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="412.00,217.00 405.50,230.00 418.50,230.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="171.36,194.00 321.46,194.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="502.54,176.00 559.00,176.00 559.00,92.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="502.54,194.00 789.00,194.00 789.00,92.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="665.68,69.00 766.00,69.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="899.00,92.00 899.00,171.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="502.54,210.00 835.92,210.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="477.54,217.00 477.54,249.00 1119.00,249.00 1119.00,217.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<rect x="212.48" y="46.00" width="77.03" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="251.00" y="59.00" font-size="10.5" text-anchor="middle">«abstract»</text>
+<text x="251.00" y="74.00" font-size="13" text-anchor="middle" font-weight="bold">Goal</text>
+<text x="251.00" y="86.50" font-size="9.5" text-anchor="middle">from UFO</text>
+<rect x="358.28" y="46.00" width="107.43" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="412.00" y="65.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="412.00" y="82.00" font-size="13" text-anchor="middle" font-weight="bold">Requirement</text>
+<rect x="532.32" y="46.00" width="133.37" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="599.00" y="65.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="599.00" y="82.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanationNeed</text>
+<rect x="766.00" y="46.00" width="158.00" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="845.00" y="65.00" font-size="10.5" text-anchor="middle">«abstract»</text>
+<text x="845.00" y="82.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanationQuestion</text>
+<rect x="38.64" y="171.00" width="132.72" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="105.00" y="190.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="105.00" y="207.00" font-size="13" text-anchor="middle" font-weight="bold">SupportIntention</text>
+<rect x="321.46" y="171.00" width="181.07" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="412.00" y="190.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="412.00" y="207.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanationRequirement</text>
+<rect x="835.92" y="171.00" width="126.15" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="899.00" y="190.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
+<text x="899.00" y="207.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalAspect</text>
+<rect x="1068.28" y="171.00" width="101.45" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1119.00" y="184.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
+<text x="1119.00" y="199.00" font-size="13" text-anchor="middle" font-weight="bold">Belief</text>
+<text x="1119.00" y="211.50" font-size="9.5" text-anchor="middle">from UFO</text>
+<rect x="39.00" y="326.00" width="238.15" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="158.07" y="345.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="158.07" y="362.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanatoryOutcomeRequirement</text>
+<rect x="295.14" y="326.00" width="243.93" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="417.11" y="345.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="417.11" y="362.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanatoryCapabilityRequirement</text>
+<rect x="557.08" y="326.00" width="245.29" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="679.72" y="345.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="679.72" y="362.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanatoryBehaviourRequirement</text>
+<rect x="820.37" y="326.00" width="225.93" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="933.33" y="345.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="933.33" y="362.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanatoryQualityRequirement</text>
+<rect x="330.54" y="431.00" width="173.15" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="417.11" y="444.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="417.11" y="459.00" font-size="13" text-anchor="middle" font-weight="bold">FunctionalRequirement</text>
+<text x="417.11" y="471.50" font-size="9.5" text-anchor="middle">from NFRO</text>
+<rect x="834.15" y="431.00" width="198.37" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="933.33" y="444.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="933.33" y="459.00" font-size="13" text-anchor="middle" font-weight="bold">NonFunctionalRequirement</text>
+<text x="933.33" y="471.50" font-size="9.5" text-anchor="middle">from NFRO</text>
+<text x="178.36" y="207.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="314.46" y="207.50" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1..*</text>
+<text x="246.41" y="188.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">hasPropositionalContent</text>
+<polygon points="319.45,184.04 312.73,180.68 312.73,187.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="509.54" y="171.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="564.00" y="110.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="566.00" y="129.60" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">addresses</text>
+<polygon points="625.71,121.44 622.35,128.16 629.07,128.16" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="509.54" y="189.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="794.00" y="110.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="782.00" y="152.10" font-size="11" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">specifiesAnswerTo</text>
+<polygon points="680.84,143.94 677.48,150.66 684.20,150.66" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="672.68" y="82.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="759.00" y="82.50" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="715.84" y="63.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">concerns</text>
+<polygon points="751.34,59.04 744.62,55.68 744.62,62.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="904.00" y="110.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="904.00" y="163.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1..*</text>
+<text x="906.00" y="135.50" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">relevantAspect</text>
+<polygon points="987.71,135.74 984.35,129.02 991.07,129.02" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="509.54" y="223.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="828.92" y="223.50" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="709.24" y="225.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">derivedFromAspect</text>
+<polygon points="770.10,221.04 763.38,217.68 763.38,224.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="482.54" y="235.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="1124.00" y="235.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="926.56" y="243.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">derivedFromBelief</text>
+<polygon points="984.34,239.04 977.62,235.68 977.62,242.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
 </svg>

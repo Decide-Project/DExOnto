@@ -140,6 +140,9 @@ dexonto:ExplanationNeed.createdIn             rdfs:subPropertyOf prov:wasGenerat
 dexonto:Decision.createdIn                    rdfs:subPropertyOf prov:wasGeneratedBy .
 dexonto:ExplanationSeekingIntention.createdIn rdfs:subPropertyOf prov:wasGeneratedBy .
 
+# So is a value ascription, which is a mode of the person but not a mental moment.
+dexonto:ValueAscription.createdIn             rdfs:subPropertyOf prov:wasGeneratedBy .
+
 # The decision context is the trigger that starts the deliberation.
 dexonto:DecisionContext.triggers
     rdfs:subPropertyOf [ owl:inverseOf prov:wasStartedBy ] .

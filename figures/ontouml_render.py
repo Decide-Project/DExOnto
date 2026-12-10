@@ -18,6 +18,7 @@ pdfmetrics.registerFont(TTFont("Arial-Bold", FONTS[True]))
 # Sizes, in points.
 NAME_SIZE = 13
 STEREO_SIZE = 10.5
+SOURCE_SIZE = 9.5
 LABEL_SIZE = 11
 MULT_SIZE = 10.5
 BOX_H = 46
@@ -37,6 +38,10 @@ COLOURS = {
     "mixed": "#E9E9E9",       # non-sortals over several natures
 }
 
+# The ontologies a class is reused from, by class name; a box names them under the
+# class. A figure script fills this in; a class that is not listed has no such line.
+SOURCES = {}
+
 _measure_cache = {}
 
 
@@ -52,7 +57,9 @@ class Node:
     def __init__(self, nid, name, stereo, cx, cy, nature, minw=0):
         self.id, self.name, self.stereo = nid, name, stereo
         self.cx, self.cy, self.nature = cx, cy, nature
-        w = max(text_width(name, NAME_SIZE, True), text_width(f"«{stereo}»", STEREO_SIZE))
+        self.source = f"from {SOURCES[name]}" if name in SOURCES else ""
+        w = max(text_width(name, NAME_SIZE, True), text_width(f"«{stereo}»", STEREO_SIZE),
+                text_width(self.source, SOURCE_SIZE))
         self.w = max(w + 2 * PAD_X, minw)
         self.h = BOX_H
 
@@ -374,6 +381,9 @@ def _box_texts(n):
     if not n.name and not n.stereo:
         return []
     st = f"«{n.stereo}»"
+    if n.source:
+        return [(n.cx, n.cy - 10, st, STEREO_SIZE, False), (n.cx, n.cy + 5, n.name, NAME_SIZE, True),
+                (n.cx, n.cy + 17.5, n.source, SOURCE_SIZE, False)]
     return [(n.cx, n.cy - 4, st, STEREO_SIZE, False), (n.cx, n.cy + 13, n.name, NAME_SIZE, True)]
 
 

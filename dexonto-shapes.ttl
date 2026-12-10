@@ -1,0 +1,214 @@
+# DExOnto shapes: the conditions that DExOnto data must meet.
+#
+# The definitions in dexonto.ttl state conditions that span several relations, such
+# as that a requirement may be derived only from aspects relevant to the question it
+# specifies an answer to. OWL does not check them; these SHACL shapes do. Each shape
+# reports the value that breaks the condition.
+#
+# The shapes check only what is recorded: they do not ask for data that is missing,
+# except that every explanation requirement must be derived from something.
+#
+# Validate the data together with dexonto.ttl, which gives the class hierarchy, using
+# a processor that supports SHACL-SPARQL, such as pySHACL (see the README).
+
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dexonto: <https://w3id.org/dexonto#> .
+@prefix dexsh:   <https://w3id.org/dexonto/shapes#> .
+
+<https://w3id.org/dexonto/shapes> a owl:Ontology ;
+    rdfs:label "DExOnto shapes"@en ;
+    dcterms:title "DExOnto shapes"@en ;
+    dcterms:description "SHACL shapes for the conditions stated in the definitions of DExOnto that OWL does not check."@en ;
+    owl:versionInfo "1.0.0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator "Francesca Urgese", "Renata Guizzardi", "Giancarlo Guizzardi" ;
+    sh:declare [ sh:prefix "dexonto" ; sh:namespace "https://w3id.org/dexonto#"^^xsd:anyURI ] .
+
+# --- Explanation triggers and needs ---------------------------------------------
+
+dexsh:ConflictAspectInContext a sh:NodeShape ;
+    sh:targetClass dexonto:AspectConflict ;
+    sh:sparql [
+        sh:message "The aspects in conflict must be included in every decision context of which the conflict is part."@en ;
+        sh:prefixes <https://w3id.org/dexonto/shapes> ;
+        sh:select """
+            SELECT $this (dexonto:AspectConflict.involvesAspect AS ?path) ?value WHERE {
+                $this dexonto:AspectConflict.involvesAspect ?value ;
+                      dexonto:ExplanationTrigger.isProperPartOf ?context .
+                FILTER NOT EXISTS { ?context dexonto:DecisionContext.includesPersonalAspect ?value }
+            }""" ] .
+
+dexsh:ConflictOptionInContext a sh:NodeShape ;
+    sh:targetClass dexonto:AspectConflict ;
+    sh:sparql [
+        sh:message "The options over which the aspects conflict must be among the options of every decision context of which the conflict is part."@en ;
+        sh:prefixes <https://w3id.org/dexonto/shapes> ;
+        sh:select """
+            SELECT $this (dexonto:AspectConflict.involvesOption AS ?path) ?value WHERE {
+                $this dexonto:AspectConflict.involvesOption ?value ;
+                      dexonto:ExplanationTrigger.isProperPartOf ?context .
+                FILTER NOT EXISTS { ?context dexonto:DecisionContext.includesOption ?value }
+            }""" ] .
+
+dexsh:KnowledgeGapBeliefInState a sh:NodeShape ;
+    sh:targetClass dexonto:KnowledgeGap ;
+    sh:sparql [
+        sh:message "The beliefs involved in a knowledge gap must be included in the epistemic state of every decision context of which it is part."@en ;
+        sh:prefixes <https://w3id.org/dexonto/shapes> ;
+        sh:select """
+            SELECT $this (dexonto:KnowledgeGap.involvesBelief AS ?path) ?value WHERE {
+                $this dexonto:KnowledgeGap.involvesBelief ?value ;
+                      dexonto:ExplanationTrigger.isProperPartOf ?context .
+                FILTER NOT EXISTS {
+                    ?state dexonto:EpistemicState.isProperPartOf ?context ;
+                           dexonto:EpistemicState.includesBelief ?value .
+                }
+            }""" ] .
+
+dexsh:SurpriseBeliefInState a sh:NodeShape ;
+    sh:targetClass dexonto:Surprise ;
+    sh:sparql [
+        sh:message "The beliefs involved in a surprise must be included in the epistemic state of every decision context of which it is part."@en ;
+        sh:prefixes <https://w3id.org/dexonto/shapes> ;
+        sh:select """
+            SELECT $this (dexonto:Surprise.involvesBelief AS ?path) ?value WHERE {
+                $this dexonto:Surprise.involvesBelief ?value ;
+                      dexonto:ExplanationTrigger.isProperPartOf ?context .
+                FILTER NOT EXISTS {
+                    ?state dexonto:EpistemicState.isProperPartOf ?context ;
+                           dexonto:EpistemicState.includesBelief ?value .
+                }
+            }""" ] .
+
+dexsh:NeedTriggerInContext a sh:NodeShape ;
+    sh:targetClass dexonto:ExplanationNeed ;
+    sh:sparql [
+        sh:message "The triggers of an explanation need must be part of the decision context that triggered the deliberation in which the need was created."@en ;
+        sh:prefixes <https://w3id.org/dexonto/shapes> ;
+        sh:select """
+            SELECT $this (dexonto:ExplanationNeed.arisesFrom AS ?path) ?value WHERE {
+                $this dexonto:ExplanationNeed.arisesFrom ?value ;
+                      dexonto:ExplanationNeed.createdIn ?deliberation .
+                FILTER NOT EXISTS {
+                    ?context dexonto:DecisionContext.triggers ?deliberation .
+                    ?value dexonto:ExplanationTrigger.isProperPartOf ?context .
+                }
+            }""" ] .
+
+# --- Value and risk of the options ----------------------------------------------
+
+dexsh:AscriptionOptionEvaluated a sh:NodeShape ;
+    sh:targetClass dexonto:ValueAscription ;
+    sh:sparql [
+        sh:message "The option to which value is ascribed must be among those evaluated in the deliberation in which the value ascription was created."@en ;
+        sh:prefixes <https://w3id.org/dexonto/shapes> ;
+        sh:select """
+            SELECT $this (dexonto:ValueAscription.ascribesValueTo AS ?path) ?value WHERE {
+                $this dexonto:ValueAscription.ascribesValueTo ?value ;
+                      dexonto:ValueAscription.createdIn ?deliberation .
+                FILTER NOT EXISTS { ?deliberation dexonto:Deliberation.evaluated ?value }
+            }""" ] .
+
+dexsh:AscriptionPersonTookPart a sh:NodeShape ;
+    sh:targetClass dexonto:ValueAscription ;
+    sh:sparql [
+        sh:message "The person who ascribes value must have taken part in the deliberation in which the value ascription was created."@en ;
+        sh:prefixes <https://w3id.org/dexonto/shapes> ;
+        sh:select """
+            SELECT $this (dexonto:ValueAscription.inheresInPerson AS ?path) ?value WHERE {
+                $this dexonto:ValueAscription.inheresInPerson ?value ;
+                      dexonto:ValueAscription.createdIn ?deliberation .
+                FILTER NOT EXISTS { ?value dexonto:Person.participatedInDeliberation ?deliberation }
+            }""" ] .
+
+dexsh:ComponentSameOption a sh:NodeShape ;
+    sh:targetClass dexonto:ValueAscription ;
+    sh:sparql [
+        sh:message "A component must judge the option to which its value ascription ascribes value."@en ;
+        sh:prefixes <https://w3id.org/dexonto/shapes> ;
+        sh:select """
+            SELECT $this (dexonto:ValueAscription.hasComponent AS ?path) ?value WHERE {
+                $this dexonto:ValueAscription.hasComponent|dexonto:RiskAssessment.hasLossComponent ?value ;
+                      dexonto:ValueAscription.ascribesValueTo ?mine .
+                ?value dexonto:ValueAscriptionComponent.judges ?other .
+                FILTER (?mine != ?other)
+            }""" ] .
+
+dexsh:ComponentSamePerson a sh:NodeShape ;
+    sh:targetClass dexonto:ValueAscription ;
+    sh:sparql [
+        sh:message "A component must inhere in the same person as its value ascription."@en ;
+        sh:prefixes <https://w3id.org/dexonto/shapes> ;
+        sh:select """
+            SELECT $this (dexonto:ValueAscription.hasComponent AS ?path) ?value WHERE {
+                $this dexonto:ValueAscription.hasComponent|dexonto:RiskAssessment.hasLossComponent ?value ;
+                      dexonto:ValueAscription.inheresInPerson ?mine .
+                ?value dexonto:ValueAscriptionComponent.inheresInPerson ?other .
+                FILTER (?mine != ?other)
+            }""" ] .
+
+dexsh:PreferenceComparesItsOptions a sh:NodeShape ;
+    sh:targetClass dexonto:PersonalPreference ;
+    sh:sparql [
+        sh:message "A preference must compare value ascriptions of the preferred option and of those it is preferred over."@en ;
+        sh:prefixes <https://w3id.org/dexonto/shapes> ;
+        sh:select """
+            SELECT $this (dexonto:PersonalPreference.comparesAscription AS ?path) ?value WHERE {
+                $this dexonto:PersonalPreference.comparesAscription ?value .
+                ?value dexonto:ValueAscription.ascribesValueTo ?option .
+                FILTER NOT EXISTS { $this dexonto:PersonalPreference.prefers|dexonto:PersonalPreference.over ?option }
+            }""" ] .
+
+# --- Requirements and explanations ----------------------------------------------
+
+dexsh:RequirementIsDerived a sh:NodeShape ;
+    sh:targetClass dexonto:ExplanationRequirement ;
+    sh:message "An explanation requirement must be derived from at least one personal aspect or belief."@en ;
+    sh:or (
+        [ sh:path dexonto:ExplanationRequirement.derivedFromAspect ; sh:minCount 1 ]
+        [ sh:path dexonto:ExplanationRequirement.derivedFromBelief ; sh:minCount 1 ]
+    ) .
+
+dexsh:RequirementAspectRelevant a sh:NodeShape ;
+    sh:targetClass dexonto:ExplanationRequirement ;
+    sh:sparql [
+        sh:message "A personal aspect from which a requirement is derived must be relevant to the question whose answer the requirement specifies."@en ;
+        sh:prefixes <https://w3id.org/dexonto/shapes> ;
+        sh:select """
+            SELECT $this (dexonto:ExplanationRequirement.derivedFromAspect AS ?path) ?value WHERE {
+                $this dexonto:ExplanationRequirement.derivedFromAspect ?value ;
+                      dexonto:ExplanationRequirement.specifiesAnswerTo ?question .
+                FILTER NOT EXISTS { ?question dexonto:ExplanationQuestion.relevantAspect ?value }
+            }""" ] .
+
+dexsh:RequirementBeliefInState a sh:NodeShape ;
+    sh:targetClass dexonto:ExplanationRequirement ;
+    sh:sparql [
+        sh:message "A belief from which a requirement is derived must be included in the epistemic state of the decision context in which the question is asked."@en ;
+        sh:prefixes <https://w3id.org/dexonto/shapes> ;
+        sh:select """
+            SELECT $this (dexonto:ExplanationRequirement.derivedFromBelief AS ?path) ?value WHERE {
+                $this dexonto:ExplanationRequirement.derivedFromBelief ?value ;
+                      dexonto:ExplanationRequirement.specifiesAnswerTo/dexonto:ExplanationQuestion.askedIn ?context .
+                FILTER NOT EXISTS {
+                    ?state dexonto:EpistemicState.isProperPartOf ?context ;
+                           dexonto:EpistemicState.includesBelief ?value .
+                }
+            }""" ] .
+
+dexsh:ExplanationAnswersSpecifiedQuestion a sh:NodeShape ;
+    sh:targetClass dexonto:PragmaticExplanation ;
+    sh:sparql [
+        sh:message "An explanation must answer the question whose answer is specified by the requirements in the content of the support intention it manifests."@en ;
+        sh:prefixes <https://w3id.org/dexonto/shapes> ;
+        sh:select """
+            SELECT $this (dexonto:PragmaticExplanation.answered AS ?path) ?value WHERE {
+                $this dexonto:PragmaticExplanation.answered ?value .
+                ?intention dexonto:SupportIntention.manifestedBy $this ;
+                           dexonto:SupportIntention.hasPropositionalContent/dexonto:ExplanationRequirement.specifiesAnswerTo ?question .
+                FILTER (?question != ?value)
+            }""" ] .

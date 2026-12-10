@@ -5,4 +5,6 @@
     <uri name="https://w3id.org/dexonto" uri="dexonto.ttl"/>
     <uri name="https://w3id.org/dexonto/alignments" uri="dexonto-alignments.ttl"/>
     <uri name="https://w3id.org/dexonto/eo-alignments" uri="dexonto-eo-alignments.ttl"/>
+    <uri name="https://w3id.org/dexonto/rules" uri="dexonto-rules.ttl"/>
+    <uri name="https://w3id.org/dexonto/shapes" uri="dexonto-shapes.ttl"/>
 </catalog>

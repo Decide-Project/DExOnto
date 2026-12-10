@@ -8,7 +8,11 @@
 /// requirement is traceable to the need it addresses and to the personal aspects
 /// and beliefs from which it is derived. Explanation needs arise from explanation
 /// triggers of the decision context: conflicts between personal aspects (forward),
-/// and gaps or surprises in what the person knows (backward).
+/// and gaps or surprises in what the person knows (backward). The evaluation of
+/// the options reuses the analyses of value ascription, preference and risk in the
+/// Core Ontology on Decision Making (DMOnto) and the Common Ontology of Value and
+/// Risk (COVER); requirements, as goals, follow the Non-Functional Requirements
+/// Ontology (NFRO).
 /// @label DExOnto
 /// @namespace https://w3id.org/dexonto#
 /// @version 1.0.0
@@ -254,14 +258,28 @@ event DecisionSupportExplanation
 abstractum Goal
 /// A goal that a system, or its behaviour, must satisfy.
 subkind Requirement specializes Goal
+/// A requirement that refers to a function: it requires something to have a
+/// capability that can be manifested in events. Following NFRO, a requirement may
+/// be both functional and non-functional.
+subkind FunctionalRequirement specializes Requirement
+/// A requirement that refers to a quality: it requires a quality of something to
+/// be of a certain degree or kind. It is also called a quality goal.
+subkind NonFunctionalRequirement specializes Requirement
 /// A requirement on the explanations an artificial agent gives: what an explanation
 /// must achieve, or what the agent or its explanations must be like, for it to
 /// address a person's explanation need.
 subkind ExplanationRequirement specializes Requirement
 
+/// A goal that is the content of the intention: the state of affairs that the agent
+/// is committed to bringing about.
+relation Intention (const) [0..*] -- hasPropositionalContent -- [1..*] Goal
 /// The explanation requirements that are the content of the support intention: the
 /// agent intends to give an explanation that meets them.
-relation SupportIntention (const) [0..*] -- hasPropositionalContent -- [1..*] ExplanationRequirement
+relation SupportIntention (const) [0..*] -- hasPropositionalContent -- [1..*] ExplanationRequirement specializes Intention.hasPropositionalContent
+/// A goal that the epistemic state makes true. The epistemic state that results
+/// from an explanation may satisfy an explanatory outcome requirement, such as the
+/// person understanding why one option suits their goals better than another.
+relation EpistemicState (const) [0..*] -- satisfies -- [0..*] (const) Goal
 
 // ---------------------------------------------------------------------------
 // Personal aspects of the decision maker
@@ -271,6 +289,8 @@ relation SupportIntention (const) [0..*] -- hasPropositionalContent -- [1..*] Ex
 /// context; its propositional content is that goal.
 subkind PersonalGoal specializes PersonalAspect
 /// What the decision maker values, such as sustainability or financial security.
+/// It is a value the person holds, unlike the value that an option has for them,
+/// which they ascribe to it when they evaluate it.
 subkind PersonalValue specializes PersonalAspect
 /// A preference of the decision maker for one option over others.
 subkind PersonalPreference specializes PersonalAspect
@@ -317,6 +337,72 @@ relation Deliberation (const) [0..*] -- evaluated -- [2..*] (const) Option
 /// A deliberation in which the person's disposition to seek explanations is
 /// manifested.
 @manifestation relation ExplanationSeekingDisposition (const) [0..*] -- manifestedBy -- [0..*] Deliberation
+
+// ---------------------------------------------------------------------------
+// Value and risk of the options (reusing DMOnto and COVER)
+// ---------------------------------------------------------------------------
+
+/// A person's judgement of what an option is worth to them, formed as they
+/// evaluate it in a deliberation. Following DMOnto, it is a mode of the person that
+/// depends on the option, and not a relator as in COVER: an option does not change
+/// by being valued.
+extrinsicMode ValueAscription {
+    /// The person who ascribes value to the option.
+    @characterization [0..*] -- [1] (const) Person
+    /// The option to which value is ascribed. It must be among the options
+    /// evaluated in the deliberation in which the value ascription was created.
+    @externalDependence [0..*] -- ascribesValueTo -- [1] (const) Option
+    /// The deliberation in which the value ascription was formed. The person who
+    /// ascribes the value must have taken part in it.
+    @creation (const) [0..*] -- createdIn -- [1] (const) Deliberation
+}
+
+/// A partial judgement of an option in the light of one or more personal aspects.
+/// Its person and its option must be those of the value ascription it is part of.
+extrinsicMode ValueAscriptionComponent {
+    /// The person who makes the partial judgement.
+    @characterization [0..*] -- [1] (const) Person
+    /// The option that is judged.
+    @externalDependence [0..*] -- judges -- [1] (const) Option
+}
+/// A judgement that the option favours the personal aspects considered, e.g. that
+/// the greener contract serves what the person values.
+subkind GainAscription specializes ValueAscriptionComponent
+/// A judgement that the option hurts the personal aspects considered, e.g. that the
+/// more expensive contract strains the person's budget.
+subkind LossAscription specializes ValueAscriptionComponent
+/// Whether the option is judged to favour or to hurt the aspects considered.
+disjoint complete genset ValueAscriptionComponentKinds where GainAscription, LossAscription specializes ValueAscriptionComponent
+
+/// A partial judgement of which the value ascription is made up.
+relation ValueAscription [1] <>-- hasComponent -- [1..*] ValueAscriptionComponent
+/// A personal aspect in the light of which the option is judged.
+relation ValueAscriptionComponent [0..*] -- considers -- [1..*] (const) PersonalAspect
+
+/// The value that an option has for a person, as they judge it in a value
+/// ascription: how well the option serves their goals and other personal aspects.
+quality Value {
+    /// The value ascription in which the value inheres.
+    @characterization [1] -- [1] (const) ValueAscription
+}
+
+/// A value ascription that concerns what may go wrong for the person if they pursue
+/// the option. In COVER, risk is ascribed to an envisioned experience or to an
+/// object at risk; here it is ascribed directly to the option whose pursuit may
+/// lead to the loss.
+subkind RiskAssessment specializes ValueAscription
+/// The risk that an option has for a person, as they judge it in a risk assessment.
+subkind Risk specializes Value {
+    /// The risk assessment in which the risk inheres.
+    @characterization [1] -- [1] (const) RiskAssessment
+}
+/// A judgement of a possible loss on which the risk assessment is based.
+relation RiskAssessment [0..1] <>-- hasLossComponent -- [1..*] LossAscription specializes ValueAscription.hasComponent
+
+/// A value ascription that the preference compares with others: the preferred
+/// option is ascribed more value than those it is preferred over. A preference the
+/// person already had before evaluating the options compares none.
+relation PersonalPreference [0..*] -- comparesAscription -- [0..*] ValueAscription
 
 // ---------------------------------------------------------------------------
 // Pragmatic explanation
@@ -381,12 +467,18 @@ relation ExplanationRequirement [0..*] -- derivedFromAspect -- [0..*] (const) Pe
 relation ExplanationRequirement [0..*] -- derivedFromBelief -- [0..*] (const) Belief
 
 /// Specifies a desired explanatory outcome, such as the person understanding
-/// why one option suits their goals better than another.
-subkind ExplanatoryOutcomeRequirement specializes ExplanationRequirement
+/// why one option suits their goals better than another. It is functional: it
+/// refers to the agent's function of explaining through the effect that the
+/// function must bring about. One that also sets how well the person must
+/// understand is non-functional too.
+subkind ExplanatoryOutcomeRequirement specializes ExplanationRequirement, FunctionalRequirement
 /// Specifies an explanatory capability the agent must have.
-subkind ExplanatoryCapabilityRequirement specializes ExplanationRequirement
-/// Specifies how the agent must behave when it explains.
-subkind ExplanatoryBehaviourRequirement specializes ExplanationRequirement
+subkind ExplanatoryCapabilityRequirement specializes ExplanationRequirement, FunctionalRequirement
+/// Specifies how the agent must behave when it explains. It is functional: it refers
+/// to the agent's function of explaining through the behaviour in which the function
+/// must be manifested. One that also sets a quality of that behaviour, such as its
+/// speed, is non-functional too.
+subkind ExplanatoryBehaviourRequirement specializes ExplanationRequirement, FunctionalRequirement
 /// Specifies a quality the explanation must have, such as being understandable
 /// to the person.
-subkind ExplanatoryQualityRequirement specializes ExplanationRequirement
+subkind ExplanatoryQualityRequirement specializes ExplanationRequirement, NonFunctionalRequirement

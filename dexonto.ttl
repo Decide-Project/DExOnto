@@ -21,7 +21,11 @@ why-question and meets the applicable explanation requirements. Each
 requirement is traceable to the need it addresses and to the personal aspects
 and beliefs from which it is derived. Explanation needs arise from explanation
 triggers of the decision context: conflicts between personal aspects (forward),
-and gaps or surprises in what the person knows (backward).""" ;
+and gaps or surprises in what the person knows (backward). The evaluation of
+the options reuses the analyses of value ascription, preference and risk in the
+Core Ontology on Decision Making (DMOnto) and the Common Ontology of Value and
+Risk (COVER); requirements, as goals, follow the Non-Functional Requirements
+Ontology (NFRO).""" ;
     owl:imports <http://purl.org/nemo/gufo#> ;
     dcterms:description """DExOnto is an ontology of explanation seeking and decision-support explanation
 between people and artificial agents, grounded in the Unified Foundational
@@ -33,7 +37,11 @@ why-question and meets the applicable explanation requirements. Each
 requirement is traceable to the need it addresses and to the personal aspects
 and beliefs from which it is derived. Explanation needs arise from explanation
 triggers of the decision context: conflicts between personal aspects (forward),
-and gaps or surprises in what the person knows (backward).""" ;
+and gaps or surprises in what the person knows (backward). The evaluation of
+the options reuses the analyses of value ascription, preference and risk in the
+Core Ontology on Decision Making (DMOnto) and the Common Ontology of Value and
+Risk (COVER); requirements, as goals, follow the Non-Functional Requirements
+Ontology (NFRO).""" ;
     dcterms:title "DExOnto" ;
     owl:versionInfo "1.0.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -105,7 +113,11 @@ dexonto:Intention a owl:Class, gufo:Kind ;
     rdfs:comment """A mental moment by which an agent is committed to bringing about a state of
 affairs through its own action.""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
-    rdfs:subClassOf dexonto:MentalMoment .
+    rdfs:subClassOf
+        dexonto:MentalMoment,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:Intention.hasPropositionalContent ;
+          owl:someValuesFrom dexonto:Goal ] .
 
 dexonto:PersonalAspect a owl:Class, gufo:Kind ;
     rdfs:label "PersonalAspect" ;
@@ -416,6 +428,21 @@ dexonto:Requirement a owl:Class, gufo:AbstractIndividualType ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
     rdfs:subClassOf dexonto:Goal .
 
+dexonto:FunctionalRequirement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "FunctionalRequirement" ;
+    rdfs:comment """A requirement that refers to a function: it requires something to have a
+capability that can be manifested in events. Following NFRO, a requirement may
+be both functional and non-functional.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:Requirement .
+
+dexonto:NonFunctionalRequirement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "NonFunctionalRequirement" ;
+    rdfs:comment """A requirement that refers to a quality: it requires a quality of something to
+be of a certain degree or kind. It is also called a quality goal.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:Requirement .
+
 dexonto:ExplanationRequirement a owl:Class, gufo:AbstractIndividualType ;
     rdfs:label "ExplanationRequirement" ;
     rdfs:comment """A requirement on the explanations an artificial agent gives: what an explanation
@@ -447,7 +474,9 @@ context; its propositional content is that goal.""" ;
 
 dexonto:PersonalValue a owl:Class, gufo:SubKind ;
     rdfs:label "PersonalValue" ;
-    rdfs:comment "What the decision maker values, such as sustainability or financial security." ;
+    rdfs:comment """What the decision maker values, such as sustainability or financial security.
+It is a value the person holds, unlike the value that an option has for them,
+which they ascribe to it when they evaluate it.""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
     rdfs:subClassOf dexonto:PersonalAspect .
 
@@ -491,6 +520,111 @@ medical treatment, a mortgage or an energy contract.""" ;
                           gufo:FunctionalComplex
                           gufo:Quantity
                       ) ] .
+
+dexonto:ValueAscription a owl:Class, gufo:Kind ;
+    rdfs:label "ValueAscription" ;
+    rdfs:comment """A person's judgement of what an option is worth to them, formed as they
+evaluate it in a deliberation. Following DMOnto, it is a mode of the person that
+depends on the option, and not a relator as in COVER: an option does not change
+by being valued.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        gufo:ExtrinsicMode,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ValueAscription.inheresInPerson ;
+          owl:onClass dexonto:Person ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ValueAscription.ascribesValueTo ;
+          owl:onClass dexonto:Option ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ValueAscription.createdIn ;
+          owl:onClass dexonto:Deliberation ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ValueAscription.hasComponent ;
+          owl:someValuesFrom dexonto:ValueAscriptionComponent ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:Value.inheresInValueAscription ] ;
+          owl:someValuesFrom dexonto:Value ] .
+
+dexonto:ValueAscriptionComponent a owl:Class, gufo:Kind ;
+    rdfs:label "ValueAscriptionComponent" ;
+    rdfs:comment """A partial judgement of an option in the light of one or more personal aspects.
+Its person and its option must be those of the value ascription it is part of.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        gufo:ExtrinsicMode,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ValueAscriptionComponent.inheresInPerson ;
+          owl:onClass dexonto:Person ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ValueAscriptionComponent.judges ;
+          owl:onClass dexonto:Option ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:ValueAscription.hasComponent ] ;
+          owl:someValuesFrom dexonto:ValueAscription ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:ValueAscriptionComponent.considers ;
+          owl:someValuesFrom dexonto:PersonalAspect ] ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:unionOf ( dexonto:GainAscription dexonto:LossAscription ) ] .
+
+dexonto:GainAscription a owl:Class, gufo:SubKind ;
+    rdfs:label "GainAscription" ;
+    rdfs:comment """A judgement that the option favours the personal aspects considered, e.g. that
+the greener contract serves what the person values.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:ValueAscriptionComponent .
+
+dexonto:LossAscription a owl:Class, gufo:SubKind ;
+    rdfs:label "LossAscription" ;
+    rdfs:comment """A judgement that the option hurts the personal aspects considered, e.g. that the
+more expensive contract strains the person's budget.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf dexonto:ValueAscriptionComponent .
+
+dexonto:Value a owl:Class, gufo:Kind ;
+    rdfs:label "Value" ;
+    rdfs:comment """The value that an option has for a person, as they judge it in a value
+ascription: how well the option serves their goals and other personal aspects.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        gufo:Quality,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:Value.inheresInValueAscription ;
+          owl:onClass dexonto:ValueAscription ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+dexonto:RiskAssessment a owl:Class, gufo:SubKind ;
+    rdfs:label "RiskAssessment" ;
+    rdfs:comment """A value ascription that concerns what may go wrong for the person if they pursue
+the option. In COVER, risk is ascribed to an envisioned experience or to an
+object at risk; here it is ascribed directly to the option whose pursuit may
+lead to the loss.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        dexonto:ValueAscription,
+        [ a owl:Restriction ;
+          owl:onProperty [ owl:inverseOf dexonto:Risk.inheresInRiskAssessment ] ;
+          owl:someValuesFrom dexonto:Risk ],
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:RiskAssessment.hasLossComponent ;
+          owl:someValuesFrom dexonto:LossAscription ] .
+
+dexonto:Risk a owl:Class, gufo:SubKind ;
+    rdfs:label "Risk" ;
+    rdfs:comment "The risk that an option has for a person, as they judge it in a risk assessment." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:subClassOf
+        dexonto:Value,
+        [ a owl:Restriction ;
+          owl:onProperty dexonto:Risk.inheresInRiskAssessment ;
+          owl:onClass dexonto:RiskAssessment ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
 
 dexonto:ExplanationQuestion a owl:Class, gufo:AbstractIndividualType ;
     rdfs:label "ExplanationQuestion" ;
@@ -537,31 +671,40 @@ answer to that same question: the explanation follows those requirements.""" ;
 dexonto:ExplanatoryOutcomeRequirement a owl:Class, gufo:AbstractIndividualType ;
     rdfs:label "ExplanatoryOutcomeRequirement" ;
     rdfs:comment """Specifies a desired explanatory outcome, such as the person understanding
-why one option suits their goals better than another.""" ;
+why one option suits their goals better than another. It is functional: it
+refers to the agent's function of explaining through the effect that the
+function must bring about. One that also sets how well the person must
+understand is non-functional too.""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
-    rdfs:subClassOf dexonto:ExplanationRequirement .
+    rdfs:subClassOf dexonto:ExplanationRequirement, dexonto:FunctionalRequirement .
 
 dexonto:ExplanatoryCapabilityRequirement a owl:Class, gufo:AbstractIndividualType ;
     rdfs:label "ExplanatoryCapabilityRequirement" ;
     rdfs:comment "Specifies an explanatory capability the agent must have." ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
-    rdfs:subClassOf dexonto:ExplanationRequirement .
+    rdfs:subClassOf dexonto:ExplanationRequirement, dexonto:FunctionalRequirement .
 
 dexonto:ExplanatoryBehaviourRequirement a owl:Class, gufo:AbstractIndividualType ;
     rdfs:label "ExplanatoryBehaviourRequirement" ;
-    rdfs:comment "Specifies how the agent must behave when it explains." ;
+    rdfs:comment """Specifies how the agent must behave when it explains. It is functional: it refers
+to the agent's function of explaining through the behaviour in which the function
+must be manifested. One that also sets a quality of that behaviour, such as its
+speed, is non-functional too.""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
-    rdfs:subClassOf dexonto:ExplanationRequirement .
+    rdfs:subClassOf dexonto:ExplanationRequirement, dexonto:FunctionalRequirement .
 
 dexonto:ExplanatoryQualityRequirement a owl:Class, gufo:AbstractIndividualType ;
     rdfs:label "ExplanatoryQualityRequirement" ;
     rdfs:comment """Specifies a quality the explanation must have, such as being understandable
 to the person.""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
-    rdfs:subClassOf dexonto:ExplanationRequirement .
+    rdfs:subClassOf dexonto:ExplanationRequirement, dexonto:NonFunctionalRequirement .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( dexonto:AspectConflict dexonto:KnowledgeGap dexonto:Surprise ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( dexonto:GainAscription dexonto:LossAscription ) .
 
 dexonto:Disposition.inheresInAgent a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "Disposition.inheresInAgent" ;
@@ -814,13 +957,31 @@ dexonto:ArtificialAgent.participatedIn a owl:ObjectProperty ;
     rdfs:range dexonto:DecisionSupportExplanation ;
     rdfs:subPropertyOf gufo:participatedIn .
 
+dexonto:Intention.hasPropositionalContent a owl:ObjectProperty ;
+    rdfs:label "hasPropositionalContent" ;
+    rdfs:comment """A goal that is the content of the intention: the state of affairs that the agent
+is committed to bringing about.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:Intention ;
+    rdfs:range dexonto:Goal .
+
 dexonto:SupportIntention.hasPropositionalContent a owl:ObjectProperty ;
     rdfs:label "hasPropositionalContent" ;
     rdfs:comment """The explanation requirements that are the content of the support intention: the
 agent intends to give an explanation that meets them.""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
     rdfs:domain dexonto:SupportIntention ;
-    rdfs:range dexonto:ExplanationRequirement .
+    rdfs:range dexonto:ExplanationRequirement ;
+    rdfs:subPropertyOf dexonto:Intention.hasPropositionalContent .
+
+dexonto:EpistemicState.satisfies a owl:ObjectProperty ;
+    rdfs:label "satisfies" ;
+    rdfs:comment """A goal that the epistemic state makes true. The epistemic state that results
+from an explanation may satisfy an explanatory outcome requirement, such as the
+person understanding why one option suits their goals better than another.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:EpistemicState ;
+    rdfs:range dexonto:Goal .
 
 dexonto:PersonalGoal.hasPropositionalContent a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "hasPropositionalContent" ;
@@ -885,6 +1046,96 @@ manifested.""" ;
     rdfs:domain dexonto:ExplanationSeekingDisposition ;
     rdfs:range dexonto:Deliberation ;
     rdfs:subPropertyOf gufo:manifestedIn .
+
+dexonto:ValueAscription.inheresInPerson a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "ValueAscription.inheresInPerson" ;
+    rdfs:comment "The person who ascribes value to the option." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ValueAscription ;
+    rdfs:range dexonto:Person ;
+    rdfs:subPropertyOf gufo:inheresIn .
+
+dexonto:ValueAscription.ascribesValueTo a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "ascribesValueTo" ;
+    rdfs:comment """The option to which value is ascribed. It must be among the options
+evaluated in the deliberation in which the value ascription was created.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ValueAscription ;
+    rdfs:range dexonto:Option .
+
+dexonto:ValueAscription.createdIn a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "createdIn" ;
+    rdfs:comment """The deliberation in which the value ascription was formed. The person who
+ascribes the value must have taken part in it.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ValueAscription ;
+    rdfs:range dexonto:Deliberation ;
+    rdfs:subPropertyOf gufo:wasCreatedIn .
+
+dexonto:ValueAscriptionComponent.inheresInPerson a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "ValueAscriptionComponent.inheresInPerson" ;
+    rdfs:comment "The person who makes the partial judgement." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ValueAscriptionComponent ;
+    rdfs:range dexonto:Person ;
+    rdfs:subPropertyOf gufo:inheresIn .
+
+dexonto:ValueAscriptionComponent.judges a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "judges" ;
+    rdfs:comment "The option that is judged." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ValueAscriptionComponent ;
+    rdfs:range dexonto:Option .
+
+dexonto:ValueAscription.hasComponent a owl:ObjectProperty ;
+    rdfs:label "hasComponent" ;
+    rdfs:comment "A partial judgement of which the value ascription is made up." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ValueAscription ;
+    rdfs:range dexonto:ValueAscriptionComponent ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isAspectProperPartOf ] .
+
+dexonto:ValueAscriptionComponent.considers a owl:ObjectProperty ;
+    rdfs:label "considers" ;
+    rdfs:comment "A personal aspect in the light of which the option is judged." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:ValueAscriptionComponent ;
+    rdfs:range dexonto:PersonalAspect .
+
+dexonto:Value.inheresInValueAscription a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "Value.inheresInValueAscription" ;
+    rdfs:comment "The value ascription in which the value inheres." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:Value ;
+    rdfs:range dexonto:ValueAscription ;
+    rdfs:subPropertyOf gufo:inheresIn .
+
+dexonto:Risk.inheresInRiskAssessment a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "Risk.inheresInRiskAssessment" ;
+    rdfs:comment "The risk assessment in which the risk inheres." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:Risk ;
+    rdfs:range dexonto:RiskAssessment ;
+    rdfs:subPropertyOf gufo:inheresIn .
+
+dexonto:RiskAssessment.hasLossComponent a owl:ObjectProperty ;
+    rdfs:label "hasLossComponent" ;
+    rdfs:comment "A judgement of a possible loss on which the risk assessment is based." ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:RiskAssessment ;
+    rdfs:range dexonto:LossAscription ;
+    rdfs:subPropertyOf
+        [ owl:inverseOf gufo:isAspectProperPartOf ],
+        dexonto:ValueAscription.hasComponent .
+
+dexonto:PersonalPreference.comparesAscription a owl:ObjectProperty ;
+    rdfs:label "comparesAscription" ;
+    rdfs:comment """A value ascription that the preference compares with others: the preferred
+option is ascribed more value than those it is preferred over. A preference the
+person already had before evaluating the options compares none.""" ;
+    rdfs:isDefinedBy <https://w3id.org/dexonto> ;
+    rdfs:domain dexonto:PersonalPreference ;
+    rdfs:range dexonto:ValueAscription .
 
 dexonto:ExplanationQuestion.hasTopic a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "hasTopic" ;
@@ -1003,6 +1254,9 @@ that it can be traced back to its origin.""" ;
         dexonto:Justification
         dexonto:Person
         dexonto:PersonalAspect
+        dexonto:Value
+        dexonto:ValueAscription
+        dexonto:ValueAscriptionComponent
     ) .
 
 dcterms:creator a owl:AnnotationProperty .

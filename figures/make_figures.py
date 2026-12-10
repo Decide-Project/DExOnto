@@ -7,11 +7,42 @@ Layouts are by hand; the model they draw is dexonto.tonto.
 """
 import os
 import sys
-from ontouml_render import Diagram, COLOURS, text_width, NAME_SIZE, STEREO_SIZE
+from ontouml_render import Diagram, COLOURS, SOURCES, text_width, NAME_SIZE, STEREO_SIZE
 from ontouml_router import Router
 from figure_lint import problems
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
+
+
+# What is reused, and from where; every other class is introduced in DExOnto.
+SOURCES.update({
+    **dict.fromkeys(["Agent", "Disposition", "MentalMoment", "Belief", "Desire", "Intention", "Goal"], "UFO"),
+    **dict.fromkeys(["Deliberation", "Decision", "PersonalPreference"], "DMOnto"),
+    **dict.fromkeys(["ValueAscription", "ValueAscriptionComponent", "Value"], "COVER, DMOnto"),
+    **dict.fromkeys(["GainAscription", "LossAscription", "RiskAssessment", "Risk"], "COVER"),
+    **dict.fromkeys(["FunctionalRequirement", "NonFunctionalRequirement"], "NFRO"),
+})
+
+NATURES = [("object", "Object"), ("aspect", "Mode or quality"), ("relator", "Relator"),
+           ("event", "Event"), ("situation", "Situation"), ("abstract", "Abstract individual"),
+           ("mixed", "Several natures")]
+
+
+def legend_column(d, x, y, size=12, step=28):
+    """The colours and the source line explained, in a column whose left side is `x`."""
+    d.caption_text(x, y, "Colour: ontological nature", size=size)
+    for i, (nature, label) in enumerate(NATURES):
+        yi = y + step * (i + 1) - 4
+        n = d.node("legend-" + nature, "", 0, 0, nature)
+        n.name, n.stereo, n.w, n.h = "", "", 24, 15
+        n.cx, n.cy = x + 12, yi
+        d.caption_text(x + 34, yi + size * 0.35, label, size=size)
+    return y + step * (len(NATURES) + 1)
+
+
+def legend_sources(d, x, y, size=12, step=20):
+    for i, line in enumerate(["Source of the class", "“from X”: reused from X", "no source: new in DExOnto"]):
+        d.caption_text(x, y + step * i + (6 if i else 0), line, size=size)
 
 
 def pack(nodes, x, gap):
@@ -134,6 +165,8 @@ def fig_decision_context_and_deliberation():
             mdst_side="below")
     d.assoc(("Person", "r"), ("Deliberation", "l"), name="participatedInDeliberation",
             stereo="participation", msrc="1..*", mdst="0..*", msrc_side="below", mdst_side="below")
+    below = legend_column(d, 1790, Y0 + 60)
+    legend_sources(d, 1790, below + 24)
     return d
 
 
@@ -183,7 +216,7 @@ def fig_explanation_process():
     d.assoc(("ArtificialAgent", "r"), ("DecisionSupportExplanation", "b", 290), name="participatedIn",
             stereo="participation", msrc="1..*", mdst="0..*", via=[(290, Y2)], seg=0)
     d.assoc(("SupportIntention", "b"), ("ExplanationRequirement", "t"), name="hasPropositionalContent",
-            msrc="0..*", mdst="1")
+            msrc="0..*", mdst="1..*")
     return d
 
 
@@ -263,7 +296,7 @@ def fig_pragmatic_explanation():
 # ---------------------------------------------------------------------------
 def fig_explanation_requirements():
     d = Diagram("Explanation requirements")
-    Y0, Y1, Y2 = 40, 165, 320
+    Y0, Y1, Y2, Y3 = 40, 165, 320, 425
     YL = Y1 + 55                # lane under the middle row
     d.node("Goal", "abstract", 212, Y0, "abstract")
     d.node("Requirement", "subkind", 373, Y0, "abstract")
@@ -276,6 +309,19 @@ def fig_explanation_requirements():
     kids = ["ExplanatoryOutcomeRequirement", "ExplanatoryCapabilityRequirement",
             "ExplanatoryBehaviourRequirement", "ExplanatoryQualityRequirement"]
     pack([d.node(n, "subkind", 0, Y2, "abstract") for n in kids], 0, 18)
+    req = d.nodes["Requirement"]
+    fr = d.node("FunctionalRequirement", "subkind", d.nodes[kids[1]].cx, Y3, "abstract")
+    nfr = d.node("NonFunctionalRequirement", "subkind", d.nodes[kids[3]].cx, Y3, "abstract")
+    d.gen(kids[1], fr.id, src_side="b", dst_side="t")
+    for k in (kids[0], kids[2]):                           # join the line above FunctionalRequirement
+        n = d.nodes[k]
+        d._line([(n.cx, n.y1), (n.cx, Y2 + 42), (fr.cx, Y2 + 42)])
+    d.gen(kids[3], nfr.id, src_side="b", dst_side="t")
+    lane_l, lane_r, lane_t = -25, bel.x1 + 25, Y0 - 55     # round the outside, to Requirement
+    d.gen(fr.id, "Requirement", src_side="l", dst_side="t", dst_at=req.cx - 25,
+          via=[(lane_l, Y3), (lane_l, lane_t), (req.cx - 25, lane_t)])
+    d.gen(nfr.id, "Requirement", src_side="r", dst_side="t", dst_at=req.cx + 25,
+          via=[(lane_r, Y3), (lane_r, lane_t), (req.cx + 25, lane_t)])
     d.gen("Requirement", "Goal", src_side="l", dst_side="r")
     d.gen("ExplanationRequirement", "Requirement")
     d.gen_bus("ExplanationRequirement", kids, Y2 - 45)
@@ -322,9 +368,74 @@ def fig_knowledge_and_justification():
 
 
 # ---------------------------------------------------------------------------
-# The whole conceptual model, in two panels:
+# Figure 9. Value and risk of the options (figure 8 is drawn by make_fig8.py)
+# ---------------------------------------------------------------------------
+def value_and_risk(d, X0=0, Y0=0, p=""):
+    """Draw how options are evaluated, at (X0, Y0), with node ids prefixed by `p`."""
+    R0, R1, R2, R3 = Y0 + 40, Y0 + 190, Y0 + 340, Y0 + 480
+    def N(n, x, y, minw=0):
+        st, nat = STEREO[n]
+        return d.node(p + n, st, X0 + x, y, nat, name=n, minw=minw)
+    def A(src, dst, **kw):
+        d.assoc((p + src[0],) + src[1:], (p + dst[0],) + dst[1:], **kw)
+    N("Deliberation", 420, R0)
+    per = N("Person", 660, R0, minw=110)
+    opt = N("Option", 1080, R0, minw=110)
+    N("PersonalPreference", 60, R1)
+    va = N("ValueAscription", 420, R1, minw=190)
+    vc = N("ValueAscriptionComponent", 900, R1, minw=230)
+    N("PersonalAspect", 1260, R1)
+    N("Value", 60, R2)
+    ra = N("RiskAssessment", 420, R2)
+    ga = N("GainAscription", 1010, R2)
+    la = N("LossAscription", 790, R2)
+    N("Risk", 60, R3)
+
+    A(("ValueAscription", "t"), ("Deliberation", "b"), name="createdIn", stereo="creation",
+      msrc="0..*", mdst="1", side="left")
+    xa, xc = per.cx - 30, per.cx + 30
+    A(("ValueAscription", "t", va.cx + 70), ("Person", "b", xa), stereo="characterization",
+      msrc="0..*", mdst="1", via=[(va.cx + 70, R1 - 60), (xa, R1 - 60)], seg=1, side="below",
+      mdst_side="left")
+    A(("ValueAscriptionComponent", "t", vc.cx - 70), ("Person", "b", xc), stereo="characterization",
+      msrc="0..*", mdst="1", via=[(vc.cx - 70, R1 - 60), (xc, R1 - 60)], seg=1)
+    A(("ValueAscriptionComponent", "t", vc.cx + 90), ("Option", "b"), name="judges",
+      stereo="externalDependence", msrc="0..*", mdst="1",
+      via=[(vc.cx + 90, R1 - 60), (opt.cx, R1 - 60)], seg=2, pos=0.3)
+    top = R0 - 60
+    A(("ValueAscription", "l", R1 - 12), ("Option", "t"), name="ascribesValueTo",
+      stereo="externalDependence", msrc="0..*", mdst="1",
+      via=[(X0 + 250, R1 - 12), (X0 + 250, top), (opt.cx, top)], seg=2)
+    A(("PersonalPreference", "r", R1 + 10), ("ValueAscription", "l", R1 + 10),
+      name="comparesAscription", msrc="0..*", mdst="0..*", side="below", msrc_side="below",
+      mdst_side="below")
+    A(("ValueAscription", "r"), ("ValueAscriptionComponent", "l"), name="hasComponent", msrc="1",
+      mdst="1..*", diamond="src")
+    A(("ValueAscriptionComponent", "r"), ("PersonalAspect", "l"), name="considers", msrc="0..*",
+      mdst="1..*")
+    A(("Value", "r"), ("ValueAscription", "b", va.cx - 70), stereo="characterization", msrc="1",
+      mdst="1", via=[(va.cx - 70, R2)], seg=0)
+    A(("Risk", "r"), ("RiskAssessment", "b"), stereo="characterization", msrc="1", mdst="1",
+      via=[(ra.cx, R3)], seg=0)
+    A(("RiskAssessment", "r"), ("LossAscription", "l"), name="hasLossComponent", msrc="0..1",
+      mdst="1..*", diamond="src")
+    d.gen(p + "RiskAssessment", p + "ValueAscription")
+    d.gen(p + "Risk", p + "Value")
+    d.gen_bus(p + "ValueAscriptionComponent", [p + "LossAscription", p + "GainAscription"], R2 - 60)
+
+
+def fig_value_and_risk():
+    d = Diagram("Value and risk of the options")
+    value_and_risk(d)
+    return d
+
+
+# ---------------------------------------------------------------------------
+# The whole conceptual model, in three panels:
 #   (a) the taxonomy: every class and every specialization;
-#   (b) the relations: every association, among the classes that take part in one.
+#   (b) the relations: every association not in (c), among the classes that take
+#       part in one;
+#   (c) the associations of the parts reused from DMOnto, COVER and NFRO.
 # Panel (b) positions (REL_POS) were chosen to keep line crossings few; its
 # lines are routed automatically by ontouml_router.
 # ---------------------------------------------------------------------------
@@ -345,7 +456,11 @@ STEREO = {"Agent":("category","object"),"Person":("kind","object"),"ArtificialAg
  "ExplanationQuestion":("abstract","abstract"),"Goal":("abstract","abstract"),"Requirement":("subkind","abstract"),
  "ExplanationRequirement":("subkind","abstract"),"ExplanatoryOutcomeRequirement":("subkind","abstract"),
  "ExplanatoryCapabilityRequirement":("subkind","abstract"),"ExplanatoryBehaviourRequirement":("subkind","abstract"),
- "ExplanatoryQualityRequirement":("subkind","abstract")}
+ "ExplanatoryQualityRequirement":("subkind","abstract"),
+ "FunctionalRequirement":("subkind","abstract"),"NonFunctionalRequirement":("subkind","abstract"),
+ "ValueAscription":("extrinsicMode","aspect"),"ValueAscriptionComponent":("extrinsicMode","aspect"),
+ "GainAscription":("subkind","aspect"),"LossAscription":("subkind","aspect"),
+ "RiskAssessment":("subkind","aspect"),"Value":("quality","aspect"),"Risk":("subkind","aspect")}
 COLW, ROWH = 345, 180
 REL_MINW = {"DecisionContext": 200, "Deliberation": 200, "ExplanationQuestion": 200,
             "DecisionSupportExplanation": 220, "ExplanationNeed": 160, "PersonalAspect": 160, "Option": 130}
@@ -421,7 +536,21 @@ def full_model_taxonomy(d, X0=0, Y0=0):
                                       T("ExplanationSeekingDisposition"), T("AffectiveTendency")], X0 + 760)
     d.gen(T("PragmaticExplanation"), T("DecisionSupportExplanation"))
     d.gen_bus(T("ExplanationTrigger"), [T("AspectConflict"), T("KnowledgeGap"), T("Surprise")], Y0 + 110)
-    d.gen(T("Requirement"), T("Goal")); d.gen(T("ExplanationRequirement"), T("Requirement"))
+    d.gen(T("Requirement"), T("Goal"))
+    N("FunctionalRequirement", 1610, 300); N("NonFunctionalRequirement", 1815, 300)
+    d.gen_bus(T("Requirement"), [T("ExplanationRequirement"), T("FunctionalRequirement"),
+                                 T("NonFunctionalRequirement")], Y0 + 240)
+    d.gen(T(kids[2]), T("FunctionalRequirement"), src_side="r", dst_at=X0 + 1660,
+          via=[(X0 + 1660, Y0 + 506)])
+    for k in kids[:2]:                                     # join that line
+        n = d.nodes[T(k)]
+        d._line([(n.x1, n.cy), (X0 + 1660, n.cy)])
+    d.gen(T(kids[3]), T("NonFunctionalRequirement"), src_side="r", via=[(X0 + 1815, Y0 + 564)])
+    N("ValueAscription", 2010, 300); N("RiskAssessment", 2010, 420)
+    N("ValueAscriptionComponent", 2230, 300); N("GainAscription", 2160, 420); N("LossAscription", 2300, 420)
+    N("Value", 2420, 300); N("Risk", 2420, 420)
+    d.gen(T("RiskAssessment"), T("ValueAscription")); d.gen(T("Risk"), T("Value"))
+    d.gen_bus(T("ValueAscriptionComponent"), [T("GainAscription"), T("LossAscription")], Y0 + 370)
     d.gen_trunk(T("ExplanationRequirement"), [T(k) for k in kids], X0 + 1320)
     # the characterizations belong to the taxonomy of mental moments too, but are drawn in (b)
 
@@ -489,26 +618,30 @@ def fig_full_model(pos=None, legend=True):
         st, nat = STEREO[n]
         d.node(n, st, X0 + x * COLW, Y0 + y * ROWH, nat, minw=REL_MINW.get(n, 0))
     d.caption_text(20, 20, "(a) Taxonomy: every class and every specialization", size=15)
-    d.caption_text(20, Y0 - 70, "(b) Relations: every association (classes as in (a))", size=15)
+    d.caption_text(20, Y0 - 70, "(b) Relations: every association not in (c) (classes as in (a))", size=15)
     # separator
     d.ops.append(("line", [(10, Y0 - 95), (X0 + 7 * COLW, Y0 - 95)], None))
     if legend:
-        items = [("object", "Object"), ("aspect", "Intrinsic mode"), ("relator", "Relator"), ("event", "Event"),
-                 ("situation", "Situation"), ("abstract", "Abstract individual"), ("mixed", "Several natures")]
-        lx = 1960
-        for i, (nature, label) in enumerate(items):
-            n = d.node("legend-" + nature, "", 0, 0, nature)
-            n.name, n.stereo, n.w, n.h = "", "", 22, 14
-            n.cx, n.cy = lx, 60 + 26 * i
-            d.caption_text(lx + 20, 64 + 26 * i, label, size=11)
+        # the router's grid starts at the topmost box, the first swatch: moving it reroutes (b)
+        legend_column(d, 2000, 36.5)
+        legend_sources(d, 2230, 36.5)
     r = Router(d)
     r.mark_existing_lines()
     # keep the relation lines out of the taxonomy panel
-    for i in range(r._gx(0), r._gx(2100) + 1):
+    for i in range(r._gx(0), r._gx(2600) + 1):
         for j in range(r._gy(-200), r._gy(Y0 - 100) + 1):
             r.blocked.add((i, j))
     full_model_assocs(r)
     r.route_all()
+    # panel (c), under everything that (b) draws
+    Y1 = Y0 + 7 * ROWH + 40
+    d.ops.append(("line", [(10, Y1), (X0 + 7 * COLW, Y1)], None))
+    d.caption_text(20, Y1 + 25, "(c) Relations of the parts reused from DMOnto, COVER and NFRO", size=15)
+    value_and_risk(d, 120, Y1 + 110, "C:")
+    for n, x, y in (("Intention", 1800, 150), ("Goal", 2150, 150), ("EpistemicState", 2150, 300)):
+        d.node("C:" + n, *[STEREO[n][0], x, Y1 + y, STEREO[n][1]], name=n)
+    d.assoc(("C:Intention", "r"), ("C:Goal", "l"), name="hasPropositionalContent", msrc="0..*", mdst="1..*")
+    d.assoc(("C:EpistemicState", "t"), ("C:Goal", "b"), name="satisfies", msrc="0..*", mdst="0..*")
     return d
 
 
@@ -517,7 +650,7 @@ def fig_full_model(pos=None, legend=True):
 # ---------------------------------------------------------------------------
 def fig_legend():
     d = Diagram("Colour legend")
-    items = [("object", "Object (kind, role, category)"), ("aspect", "Intrinsic mode"),
+    items = [("object", "Object (kind, role, category)"), ("aspect", "Mode or quality"),
              ("relator", "Relator"), ("event", "Event"), ("situation", "Situation"),
              ("abstract", "Abstract individual"), ("mixed", "Several natures")]
     x = 0
@@ -539,6 +672,7 @@ FIGURES = [
     ("fig5-pragmatic-explanation", fig_pragmatic_explanation),
     ("fig6-explanation-requirements", fig_explanation_requirements),
     ("fig7-knowledge-and-justification", fig_knowledge_and_justification),
+    ("fig9-value-and-risk-of-options", fig_value_and_risk),
     ("legend", fig_legend),
     ("full-model", fig_full_model),
 ]

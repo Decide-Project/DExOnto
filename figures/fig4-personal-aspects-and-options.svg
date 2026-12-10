@@ -16,8 +16,9 @@
 <polyline points="1156.03,309.00 1326.03,309.00 1326.03,180.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="291.03,297.00 91.03,297.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <rect x="14.00" y="274.00" width="77.03" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="52.52" y="293.00" font-size="10.5" text-anchor="middle">«abstract»</text>
-<text x="52.52" y="310.00" font-size="13" text-anchor="middle" font-weight="bold">Goal</text>
+<text x="52.52" y="287.00" font-size="10.5" text-anchor="middle">«abstract»</text>
+<text x="52.52" y="302.00" font-size="13" text-anchor="middle" font-weight="bold">Goal</text>
+<text x="52.52" y="314.50" font-size="9.5" text-anchor="middle">from UFO</text>
 <rect x="291.03" y="274.00" width="111.78" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="346.93" y="293.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="346.93" y="310.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalGoal</text>
@@ -31,8 +32,9 @@
 <text x="904.28" y="293.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="904.28" y="310.00" font-size="13" text-anchor="middle" font-weight="bold">AffectiveTendency</text>
 <rect x="1006.02" y="274.00" width="150.00" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="1081.03" y="293.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="1081.03" y="310.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalPreference</text>
+<text x="1081.03" y="287.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="1081.03" y="302.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalPreference</text>
+<text x="1081.03" y="314.50" font-size="9.5" text-anchor="middle">from DMOnto</text>
 <rect x="428.49" y="134.00" width="126.15" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="491.57" y="153.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
 <text x="491.57" y="170.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalAspect</text>

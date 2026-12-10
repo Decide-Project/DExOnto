@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2572.0 1912.0" width="2572.0pt" height="1912.0pt">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2572.0 2683.0" width="2572.0pt" height="2683.0pt">
 <title>DExOnto: the whole conceptual model</title>
 <style>text{font-family:Arial,Helvetica,"Liberation Sans",sans-serif;fill:#111111}</style>
-<rect x="0" y="0" width="2572.0" height="1912.0" fill="#ffffff"/>
+<rect x="0" y="0" width="2572.0" height="2683.0" fill="#ffffff"/>
 <polyline points="183.00,125.00 183.00,159.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="123.00,159.00 263.00,159.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="123.00,159.00 123.00,196.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
@@ -44,8 +44,27 @@
 <polygon points="1743.00,112.00 1736.50,125.00 1749.50,125.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
 <polyline points="1453.00,196.00 1453.00,125.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polygon points="1453.00,112.00 1446.50,125.00 1459.50,125.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<polyline points="1453.00,326.00 1453.00,255.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1453.00,255.00 1453.00,289.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1453.00,289.00 1878.00,289.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1453.00,289.00 1453.00,326.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1673.00,289.00 1673.00,326.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1878.00,289.00 1878.00,326.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polygon points="1453.00,242.00 1446.50,255.00 1459.50,255.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="1654.30,555.00 1723.00,555.00 1723.00,385.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="1723.00,372.00 1716.50,385.00 1729.50,385.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="1647.15,439.00 1723.00,439.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1652.93,497.00 1723.00,497.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1634.93,613.00 1878.00,613.00 1878.00,385.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="1878.00,372.00 1871.50,385.00 1884.50,385.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="2073.00,446.00 2073.00,385.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="2073.00,372.00 2066.50,385.00 2079.50,385.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="2483.00,446.00 2483.00,385.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="2483.00,372.00 2476.50,385.00 2489.50,385.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="2293.00,385.00 2293.00,419.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="2223.00,419.00 2363.00,419.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="2223.00,419.00 2223.00,446.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="2363.00,419.00 2363.00,446.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="2293.00,372.00 2286.50,385.00 2299.50,385.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
 <polyline points="1383.00,385.00 1383.00,613.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="1383.00,439.00 1409.00,439.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="1383.00,497.00 1409.00,497.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
@@ -105,9 +124,35 @@
 <polyline points="488.00,1139.00 488.00,1220.00 392.00,1220.00 391.54,1217.70 390.24,1215.76 388.30,1214.46 386.00,1214.00 383.70,1214.46 381.76,1215.76 380.46,1217.70 380.00,1220.00 26.00,1220.00 26.00,1592.00 812.00,1592.00 812.46,1589.70 813.76,1587.76 815.70,1586.46 818.00,1586.00 820.30,1586.46 822.24,1587.76 823.54,1589.70 824.00,1592.00 842.00,1592.00 842.46,1589.70 843.76,1587.76 845.70,1586.46 848.00,1586.00 850.30,1586.46 852.24,1587.76 853.54,1589.70 854.00,1592.00 1148.00,1592.00 1148.00,1633.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="1508.00,959.00 1508.00,1052.00 1400.00,1052.00 1400.00,1256.00 1328.00,1256.00 1328.00,1580.00 1184.00,1580.00 1183.54,1577.70 1182.24,1575.76 1180.30,1574.46 1178.00,1574.00 1175.70,1574.46 1173.76,1575.76 1172.46,1577.70 1172.00,1580.00 848.00,1580.00 848.00,1633.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <polyline points="1449.82,1478.00 1340.00,1478.00 1340.00,1898.00 14.00,1898.00 14.00,998.00 434.00,998.00 434.46,995.70 435.76,993.76 437.70,992.46 440.00,992.00 442.30,992.46 444.24,993.76 445.54,995.70 446.00,998.00 464.00,998.00 464.46,995.70 465.76,993.76 467.70,992.46 470.00,992.00 472.30,992.46 474.24,993.76 475.54,995.70 476.00,998.00 500.00,998.00 500.46,995.70 501.76,993.76 503.70,992.46 506.00,992.00 508.30,992.46 510.24,993.76 511.54,995.70 512.00,998.00 536.00,998.00 536.00,959.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="33.00,2056.00 2558.00,2056.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="563.00,2333.00 563.00,2229.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="633.00,2333.00 633.00,2296.00 773.00,2296.00 773.00,2229.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="973.00,2333.00 973.00,2296.00 833.00,2296.00 833.00,2229.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1133.00,2333.00 1133.00,2296.00 1223.00,2296.00 1223.00,2229.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="468.00,2344.00 393.00,2344.00 393.00,2146.00 1223.00,2146.00 1223.00,2183.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="278.00,2366.00 468.00,2366.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="658.00,2356.00 928.00,2356.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="658.00,2356.00 666.50,2361.00 675.00,2356.00 666.50,2351.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="1158.00,2356.00 1339.93,2356.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="265.07,2506.00 493.00,2506.00 493.00,2379.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="244.72,2646.00 563.00,2646.00 563.00,2529.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="628.97,2506.00 871.71,2506.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="628.97,2506.00 637.47,2511.00 645.97,2506.00 637.47,2501.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="563.00,2483.00 563.00,2392.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="563.00,2379.00 556.50,2392.00 569.50,2392.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="203.00,2623.00 203.00,2542.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="203.00,2529.00 196.50,2542.00 209.50,2542.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="1043.00,2392.00 1043.00,2446.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="933.00,2446.00 1153.00,2446.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="933.00,2446.00 933.00,2483.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="1153.00,2446.00 1153.00,2483.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polygon points="1043.00,2379.00 1036.50,2392.00 1049.50,2392.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<polyline points="1873.73,2206.00 2134.49,2206.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
+<polyline points="2173.00,2333.00 2173.00,2229.00" fill="none" stroke="#2b2b2b" stroke-width="1.0" stroke-linejoin="miter"/>
 <rect x="143.04" y="66.00" width="79.92" height="46.00" fill="#F9D3D6" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="183.00" y="85.00" font-size="10.5" text-anchor="middle">«category»</text>
-<text x="183.00" y="102.00" font-size="13" text-anchor="middle" font-weight="bold">Agent</text>
+<text x="183.00" y="79.00" font-size="10.5" text-anchor="middle">«category»</text>
+<text x="183.00" y="94.00" font-size="13" text-anchor="middle" font-weight="bold">Agent</text>
+<text x="183.00" y="106.50" font-size="9.5" text-anchor="middle">from UFO</text>
 <rect x="87.00" y="196.00" width="72.00" height="46.00" fill="#F9D3D6" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="123.00" y="215.00" font-size="10.5" text-anchor="middle">«kind»</text>
 <text x="123.00" y="232.00" font-size="13" text-anchor="middle" font-weight="bold">Person</text>
@@ -115,23 +160,28 @@
 <text x="263.00" y="215.00" font-size="10.5" text-anchor="middle">«kind»</text>
 <text x="263.00" y="232.00" font-size="13" text-anchor="middle" font-weight="bold">ArtificialAgent</text>
 <rect x="573.61" y="66.00" width="98.78" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="623.00" y="85.00" font-size="10.5" text-anchor="middle">«category»</text>
-<text x="623.00" y="102.00" font-size="13" text-anchor="middle" font-weight="bold">Disposition</text>
+<text x="623.00" y="79.00" font-size="10.5" text-anchor="middle">«category»</text>
+<text x="623.00" y="94.00" font-size="13" text-anchor="middle" font-weight="bold">Disposition</text>
+<text x="623.00" y="106.50" font-size="9.5" text-anchor="middle">from UFO</text>
 <rect x="423.47" y="196.00" width="119.06" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="483.00" y="215.00" font-size="10.5" text-anchor="middle">«category»</text>
-<text x="483.00" y="232.00" font-size="13" text-anchor="middle" font-weight="bold">MentalMoment</text>
+<text x="483.00" y="209.00" font-size="10.5" text-anchor="middle">«category»</text>
+<text x="483.00" y="224.00" font-size="13" text-anchor="middle" font-weight="bold">MentalMoment</text>
+<text x="483.00" y="236.50" font-size="9.5" text-anchor="middle">from UFO</text>
 <rect x="759.93" y="196.00" width="126.15" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="823.00" y="215.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
 <text x="823.00" y="232.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalAspect</text>
 <rect x="312.28" y="326.00" width="101.45" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="363.00" y="345.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
-<text x="363.00" y="362.00" font-size="13" text-anchor="middle" font-weight="bold">Desire</text>
+<text x="363.00" y="339.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
+<text x="363.00" y="354.00" font-size="13" text-anchor="middle" font-weight="bold">Desire</text>
+<text x="363.00" y="366.50" font-size="9.5" text-anchor="middle">from UFO</text>
 <rect x="432.28" y="326.00" width="101.45" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="483.00" y="345.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
-<text x="483.00" y="362.00" font-size="13" text-anchor="middle" font-weight="bold">Belief</text>
+<text x="483.00" y="339.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
+<text x="483.00" y="354.00" font-size="13" text-anchor="middle" font-weight="bold">Belief</text>
+<text x="483.00" y="366.50" font-size="9.5" text-anchor="middle">from UFO</text>
 <rect x="557.28" y="326.00" width="101.45" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="608.00" y="345.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
-<text x="608.00" y="362.00" font-size="13" text-anchor="middle" font-weight="bold">Intention</text>
+<text x="608.00" y="339.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
+<text x="608.00" y="354.00" font-size="13" text-anchor="middle" font-weight="bold">Intention</text>
+<text x="608.00" y="366.50" font-size="9.5" text-anchor="middle">from UFO</text>
 <rect x="296.32" y="446.00" width="133.37" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="363.00" y="465.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="363.00" y="482.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanationNeed</text>
@@ -142,8 +192,9 @@
 <text x="700.36" y="465.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="700.36" y="482.00" font-size="13" text-anchor="middle" font-weight="bold">SupportIntention</text>
 <rect x="634.00" y="508.00" width="102.55" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="685.28" y="527.00" font-size="10.5" text-anchor="middle">«historicalRole»</text>
-<text x="685.28" y="544.00" font-size="13" text-anchor="middle" font-weight="bold">Decision</text>
+<text x="685.28" y="521.00" font-size="10.5" text-anchor="middle">«historicalRole»</text>
+<text x="685.28" y="536.00" font-size="13" text-anchor="middle" font-weight="bold">Decision</text>
+<text x="685.28" y="548.50" font-size="9.5" text-anchor="middle">from DMOnto</text>
 <rect x="634.00" y="570.00" width="206.36" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="737.18" y="589.00" font-size="10.5" text-anchor="middle">«historicalRole»</text>
 <text x="737.18" y="606.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanationSeekingIntention</text>
@@ -154,8 +205,9 @@
 <text x="907.75" y="357.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="907.75" y="374.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalValue</text>
 <rect x="849.00" y="400.00" width="150.00" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="924.01" y="419.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="924.01" y="436.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalPreference</text>
+<text x="924.01" y="413.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="924.01" y="428.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalPreference</text>
+<text x="924.01" y="440.50" font-size="9.5" text-anchor="middle">from DMOnto</text>
 <rect x="849.00" y="462.00" width="222.22" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="960.11" y="481.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="960.11" y="498.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanationSeekingDisposition</text>
@@ -181,8 +233,9 @@
 <text x="1873.00" y="215.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="1873.00" y="232.00" font-size="13" text-anchor="middle" font-weight="bold">Surprise</text>
 <rect x="1414.49" y="66.00" width="77.03" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="1453.00" y="85.00" font-size="10.5" text-anchor="middle">«abstract»</text>
-<text x="1453.00" y="102.00" font-size="13" text-anchor="middle" font-weight="bold">Goal</text>
+<text x="1453.00" y="79.00" font-size="10.5" text-anchor="middle">«abstract»</text>
+<text x="1453.00" y="94.00" font-size="13" text-anchor="middle" font-weight="bold">Goal</text>
+<text x="1453.00" y="106.50" font-size="9.5" text-anchor="middle">from UFO</text>
 <rect x="1399.29" y="196.00" width="107.43" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="1453.00" y="215.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="1453.00" y="232.00" font-size="13" text-anchor="middle" font-weight="bold">Requirement</text>
@@ -201,6 +254,42 @@
 <rect x="1409.00" y="590.00" width="225.93" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="1521.97" y="609.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="1521.97" y="626.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanatoryQualityRequirement</text>
+<rect x="1586.43" y="326.00" width="173.15" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1673.00" y="339.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="1673.00" y="354.00" font-size="13" text-anchor="middle" font-weight="bold">FunctionalRequirement</text>
+<text x="1673.00" y="366.50" font-size="9.5" text-anchor="middle">from NFRO</text>
+<rect x="1778.82" y="326.00" width="198.37" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1878.00" y="339.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="1878.00" y="354.00" font-size="13" text-anchor="middle" font-weight="bold">NonFunctionalRequirement</text>
+<text x="1878.00" y="366.50" font-size="9.5" text-anchor="middle">from NFRO</text>
+<rect x="2009.54" y="326.00" width="126.92" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="2073.00" y="339.00" font-size="10.5" text-anchor="middle">«extrinsicMode»</text>
+<text x="2073.00" y="354.00" font-size="13" text-anchor="middle" font-weight="bold">ValueAscription</text>
+<text x="2073.00" y="366.50" font-size="9.5" text-anchor="middle">from COVER, DMOnto</text>
+<rect x="2007.04" y="446.00" width="131.94" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="2073.00" y="459.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="2073.00" y="474.00" font-size="13" text-anchor="middle" font-weight="bold">RiskAssessment</text>
+<text x="2073.00" y="486.50" font-size="9.5" text-anchor="middle">from COVER</text>
+<rect x="2193.47" y="326.00" width="199.07" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="2293.00" y="339.00" font-size="10.5" text-anchor="middle">«extrinsicMode»</text>
+<text x="2293.00" y="354.00" font-size="13" text-anchor="middle" font-weight="bold">ValueAscriptionComponent</text>
+<text x="2293.00" y="366.50" font-size="9.5" text-anchor="middle">from COVER, DMOnto</text>
+<rect x="2162.40" y="446.00" width="121.21" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="2223.00" y="459.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="2223.00" y="474.00" font-size="13" text-anchor="middle" font-weight="bold">GainAscription</text>
+<text x="2223.00" y="486.50" font-size="9.5" text-anchor="middle">from COVER</text>
+<rect x="2301.72" y="446.00" width="122.58" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="2363.00" y="459.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="2363.00" y="474.00" font-size="13" text-anchor="middle" font-weight="bold">LossAscription</text>
+<text x="2363.00" y="486.50" font-size="9.5" text-anchor="middle">from COVER</text>
+<rect x="2420.93" y="326.00" width="124.14" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="2483.00" y="339.00" font-size="10.5" text-anchor="middle">«quality»</text>
+<text x="2483.00" y="354.00" font-size="13" text-anchor="middle" font-weight="bold">Value</text>
+<text x="2483.00" y="366.50" font-size="9.5" text-anchor="middle">from COVER, DMOnto</text>
+<rect x="2441.29" y="446.00" width="83.43" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="2483.00" y="459.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="2483.00" y="474.00" font-size="13" text-anchor="middle" font-weight="bold">Risk</text>
+<text x="2483.00" y="486.50" font-size="9.5" text-anchor="middle">from COVER</text>
 <rect x="90.69" y="733.00" width="104.64" height="46.00" fill="#D5EDCC" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="143.00" y="752.00" font-size="10.5" text-anchor="middle">«relator»</text>
 <text x="143.00" y="769.00" font-size="13" text-anchor="middle" font-weight="bold">Justification</text>
@@ -211,11 +300,13 @@
 <text x="1178.00" y="752.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="1178.00" y="769.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanationRequirement</text>
 <rect x="1818.61" y="733.00" width="98.78" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="1868.00" y="752.00" font-size="10.5" text-anchor="middle">«category»</text>
-<text x="1868.00" y="769.00" font-size="13" text-anchor="middle" font-weight="bold">Disposition</text>
+<text x="1868.00" y="746.00" font-size="10.5" text-anchor="middle">«category»</text>
+<text x="1868.00" y="761.00" font-size="13" text-anchor="middle" font-weight="bold">Disposition</text>
+<text x="1868.00" y="773.50" font-size="9.5" text-anchor="middle">from UFO</text>
 <rect x="2173.04" y="733.00" width="79.92" height="46.00" fill="#F9D3D6" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="2213.00" y="752.00" font-size="10.5" text-anchor="middle">«category»</text>
-<text x="2213.00" y="769.00" font-size="13" text-anchor="middle" font-weight="bold">Agent</text>
+<text x="2213.00" y="746.00" font-size="10.5" text-anchor="middle">«category»</text>
+<text x="2213.00" y="761.00" font-size="13" text-anchor="middle" font-weight="bold">Agent</text>
+<text x="2213.00" y="773.50" font-size="9.5" text-anchor="middle">from UFO</text>
 <rect x="74.82" y="913.00" width="136.36" height="46.00" fill="#E9E9E9" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="143.00" y="932.00" font-size="10.5" text-anchor="middle">«roleMixin»</text>
 <text x="143.00" y="949.00" font-size="13" text-anchor="middle" font-weight="bold">EpistemicGround</text>
@@ -259,8 +350,9 @@
 <text x="2213.00" y="1112.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="2213.00" y="1129.00" font-size="13" text-anchor="middle" font-weight="bold">AffectiveTendency</text>
 <rect x="68.00" y="1273.00" width="150.00" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="143.00" y="1292.00" font-size="10.5" text-anchor="middle">«subkind»</text>
-<text x="143.00" y="1309.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalPreference</text>
+<text x="143.00" y="1286.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="143.00" y="1301.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalPreference</text>
+<text x="143.00" y="1313.50" font-size="9.5" text-anchor="middle">from DMOnto</text>
 <rect x="423.00" y="1273.00" width="130.00" height="46.00" fill="#F9D3D6" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="488.00" y="1292.00" font-size="10.5" text-anchor="middle">«roleMixin»</text>
 <text x="488.00" y="1309.00" font-size="13" text-anchor="middle" font-weight="bold">Option</text>
@@ -268,8 +360,9 @@
 <text x="833.00" y="1292.00" font-size="10.5" text-anchor="middle">«situation»</text>
 <text x="833.00" y="1309.00" font-size="13" text-anchor="middle" font-weight="bold">DecisionContext</text>
 <rect x="1078.00" y="1273.00" width="200.00" height="46.00" fill="#FAEFB5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="1178.00" y="1292.00" font-size="10.5" text-anchor="middle">«event»</text>
-<text x="1178.00" y="1309.00" font-size="13" text-anchor="middle" font-weight="bold">Deliberation</text>
+<text x="1178.00" y="1286.00" font-size="10.5" text-anchor="middle">«event»</text>
+<text x="1178.00" y="1301.00" font-size="13" text-anchor="middle" font-weight="bold">Deliberation</text>
+<text x="1178.00" y="1313.50" font-size="9.5" text-anchor="middle">from DMOnto</text>
 <rect x="1419.82" y="1273.00" width="206.36" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="1523.00" y="1292.00" font-size="10.5" text-anchor="middle">«historicalRole»</text>
 <text x="1523.00" y="1309.00" font-size="13" text-anchor="middle" font-weight="bold">ExplanationSeekingIntention</text>
@@ -277,11 +370,13 @@
 <text x="1868.00" y="1292.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="1868.00" y="1309.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalGoal</text>
 <rect x="2174.49" y="1273.00" width="77.03" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="2213.00" y="1292.00" font-size="10.5" text-anchor="middle">«abstract»</text>
-<text x="2213.00" y="1309.00" font-size="13" text-anchor="middle" font-weight="bold">Goal</text>
+<text x="2213.00" y="1286.00" font-size="10.5" text-anchor="middle">«abstract»</text>
+<text x="2213.00" y="1301.00" font-size="13" text-anchor="middle" font-weight="bold">Goal</text>
+<text x="2213.00" y="1313.50" font-size="9.5" text-anchor="middle">from UFO</text>
 <rect x="1126.73" y="1453.00" width="102.55" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="1178.00" y="1472.00" font-size="10.5" text-anchor="middle">«historicalRole»</text>
-<text x="1178.00" y="1489.00" font-size="13" text-anchor="middle" font-weight="bold">Decision</text>
+<text x="1178.00" y="1466.00" font-size="10.5" text-anchor="middle">«historicalRole»</text>
+<text x="1178.00" y="1481.00" font-size="13" text-anchor="middle" font-weight="bold">Decision</text>
+<text x="1178.00" y="1493.50" font-size="9.5" text-anchor="middle">from DMOnto</text>
 <rect x="1449.82" y="1453.00" width="146.37" height="46.00" fill="#FAEFB5" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="1523.00" y="1472.00" font-size="10.5" text-anchor="middle">«event»</text>
 <text x="1523.00" y="1489.00" font-size="13" text-anchor="middle" font-weight="bold">AskForExplanation</text>
@@ -289,33 +384,95 @@
 <text x="833.00" y="1652.00" font-size="10.5" text-anchor="middle">«situation»</text>
 <text x="833.00" y="1669.00" font-size="13" text-anchor="middle" font-weight="bold">EpistemicState</text>
 <rect x="1127.28" y="1633.00" width="101.45" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="1178.00" y="1652.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
-<text x="1178.00" y="1669.00" font-size="13" text-anchor="middle" font-weight="bold">Belief</text>
+<text x="1178.00" y="1646.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
+<text x="1178.00" y="1661.00" font-size="13" text-anchor="middle" font-weight="bold">Belief</text>
+<text x="1178.00" y="1673.50" font-size="9.5" text-anchor="middle">from UFO</text>
 <rect x="1487.00" y="1633.00" width="72.00" height="46.00" fill="#F9D3D6" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="1523.00" y="1652.00" font-size="10.5" text-anchor="middle">«kind»</text>
 <text x="1523.00" y="1669.00" font-size="13" text-anchor="middle" font-weight="bold">Person</text>
 <rect x="1817.28" y="1633.00" width="101.45" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<text x="1868.00" y="1652.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
-<text x="1868.00" y="1669.00" font-size="13" text-anchor="middle" font-weight="bold">Desire</text>
+<text x="1868.00" y="1646.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
+<text x="1868.00" y="1661.00" font-size="13" text-anchor="middle" font-weight="bold">Desire</text>
+<text x="1868.00" y="1673.50" font-size="9.5" text-anchor="middle">from UFO</text>
 <rect x="1137.64" y="1813.00" width="80.72" height="46.00" fill="#F6D9BC" stroke="#2b2b2b" stroke-width="1.0"/>
 <text x="1178.00" y="1832.00" font-size="10.5" text-anchor="middle">«subkind»</text>
 <text x="1178.00" y="1849.00" font-size="13" text-anchor="middle" font-weight="bold">Surprise</text>
-<rect x="1972.00" y="62.00" width="22.00" height="14.00" fill="#F9D3D6" stroke="#2b2b2b" stroke-width="1.0"/>
-<rect x="1972.00" y="88.00" width="22.00" height="14.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
-<rect x="1972.00" y="114.00" width="22.00" height="14.00" fill="#D5EDCC" stroke="#2b2b2b" stroke-width="1.0"/>
-<rect x="1972.00" y="140.00" width="22.00" height="14.00" fill="#FAEFB5" stroke="#2b2b2b" stroke-width="1.0"/>
-<rect x="1972.00" y="166.00" width="22.00" height="14.00" fill="#F6D9BC" stroke="#2b2b2b" stroke-width="1.0"/>
-<rect x="1972.00" y="192.00" width="22.00" height="14.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
-<rect x="1972.00" y="218.00" width="22.00" height="14.00" fill="#E9E9E9" stroke="#2b2b2b" stroke-width="1.0"/>
+<rect x="2023.00" y="62.00" width="24.00" height="15.00" fill="#F9D3D6" stroke="#2b2b2b" stroke-width="1.0"/>
+<rect x="2023.00" y="90.00" width="24.00" height="15.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<rect x="2023.00" y="118.00" width="24.00" height="15.00" fill="#D5EDCC" stroke="#2b2b2b" stroke-width="1.0"/>
+<rect x="2023.00" y="146.00" width="24.00" height="15.00" fill="#FAEFB5" stroke="#2b2b2b" stroke-width="1.0"/>
+<rect x="2023.00" y="174.00" width="24.00" height="15.00" fill="#F6D9BC" stroke="#2b2b2b" stroke-width="1.0"/>
+<rect x="2023.00" y="202.00" width="24.00" height="15.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<rect x="2023.00" y="230.00" width="24.00" height="15.00" fill="#E9E9E9" stroke="#2b2b2b" stroke-width="1.0"/>
+<rect x="511.43" y="2183.00" width="103.14" height="46.00" fill="#FAEFB5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="563.00" y="2196.00" font-size="10.5" text-anchor="middle">«event»</text>
+<text x="563.00" y="2211.00" font-size="13" text-anchor="middle" font-weight="bold">Deliberation</text>
+<text x="563.00" y="2223.50" font-size="9.5" text-anchor="middle">from DMOnto</text>
+<rect x="748.00" y="2183.00" width="110.00" height="46.00" fill="#F9D3D6" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="803.00" y="2202.00" font-size="10.5" text-anchor="middle">«kind»</text>
+<text x="803.00" y="2219.00" font-size="13" text-anchor="middle" font-weight="bold">Person</text>
+<rect x="1168.00" y="2183.00" width="110.00" height="46.00" fill="#F9D3D6" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1223.00" y="2202.00" font-size="10.5" text-anchor="middle">«roleMixin»</text>
+<text x="1223.00" y="2219.00" font-size="13" text-anchor="middle" font-weight="bold">Option</text>
+<rect x="128.00" y="2333.00" width="150.00" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="203.00" y="2346.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="203.00" y="2361.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalPreference</text>
+<text x="203.00" y="2373.50" font-size="9.5" text-anchor="middle">from DMOnto</text>
+<rect x="468.00" y="2333.00" width="190.00" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="563.00" y="2346.00" font-size="10.5" text-anchor="middle">«extrinsicMode»</text>
+<text x="563.00" y="2361.00" font-size="13" text-anchor="middle" font-weight="bold">ValueAscription</text>
+<text x="563.00" y="2373.50" font-size="9.5" text-anchor="middle">from COVER, DMOnto</text>
+<rect x="928.00" y="2333.00" width="230.00" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1043.00" y="2346.00" font-size="10.5" text-anchor="middle">«extrinsicMode»</text>
+<text x="1043.00" y="2361.00" font-size="13" text-anchor="middle" font-weight="bold">ValueAscriptionComponent</text>
+<text x="1043.00" y="2373.50" font-size="9.5" text-anchor="middle">from COVER, DMOnto</text>
+<rect x="1339.93" y="2333.00" width="126.15" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1403.00" y="2352.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
+<text x="1403.00" y="2369.00" font-size="13" text-anchor="middle" font-weight="bold">PersonalAspect</text>
+<rect x="140.93" y="2483.00" width="124.14" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="203.00" y="2496.00" font-size="10.5" text-anchor="middle">«quality»</text>
+<text x="203.00" y="2511.00" font-size="13" text-anchor="middle" font-weight="bold">Value</text>
+<text x="203.00" y="2523.50" font-size="9.5" text-anchor="middle">from COVER, DMOnto</text>
+<rect x="497.04" y="2483.00" width="131.94" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="563.00" y="2496.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="563.00" y="2511.00" font-size="13" text-anchor="middle" font-weight="bold">RiskAssessment</text>
+<text x="563.00" y="2523.50" font-size="9.5" text-anchor="middle">from COVER</text>
+<rect x="1092.40" y="2483.00" width="121.21" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1153.00" y="2496.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="1153.00" y="2511.00" font-size="13" text-anchor="middle" font-weight="bold">GainAscription</text>
+<text x="1153.00" y="2523.50" font-size="9.5" text-anchor="middle">from COVER</text>
+<rect x="871.71" y="2483.00" width="122.58" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="933.00" y="2496.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="933.00" y="2511.00" font-size="13" text-anchor="middle" font-weight="bold">LossAscription</text>
+<text x="933.00" y="2523.50" font-size="9.5" text-anchor="middle">from COVER</text>
+<rect x="161.29" y="2623.00" width="83.43" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="203.00" y="2636.00" font-size="10.5" text-anchor="middle">«subkind»</text>
+<text x="203.00" y="2651.00" font-size="13" text-anchor="middle" font-weight="bold">Risk</text>
+<text x="203.00" y="2663.50" font-size="9.5" text-anchor="middle">from COVER</text>
+<rect x="1772.28" y="2183.00" width="101.45" height="46.00" fill="#D3E2F5" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1823.00" y="2196.00" font-size="10.5" text-anchor="middle">«intrinsicMode»</text>
+<text x="1823.00" y="2211.00" font-size="13" text-anchor="middle" font-weight="bold">Intention</text>
+<text x="1823.00" y="2223.50" font-size="9.5" text-anchor="middle">from UFO</text>
+<rect x="2134.49" y="2183.00" width="77.03" height="46.00" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="2173.00" y="2196.00" font-size="10.5" text-anchor="middle">«abstract»</text>
+<text x="2173.00" y="2211.00" font-size="13" text-anchor="middle" font-weight="bold">Goal</text>
+<text x="2173.00" y="2223.50" font-size="9.5" text-anchor="middle">from UFO</text>
+<rect x="2112.40" y="2333.00" width="121.21" height="46.00" fill="#F6D9BC" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="2173.00" y="2352.00" font-size="10.5" text-anchor="middle">«situation»</text>
+<text x="2173.00" y="2369.00" font-size="13" text-anchor="middle" font-weight="bold">EpistemicState</text>
 <text x="43.00" y="29.00" font-size="15" text-anchor="start">(a) Taxonomy: every class and every specialization</text>
-<text x="43.00" y="686.00" font-size="15" text-anchor="start">(b) Relations: every association (classes as in (a))</text>
-<text x="2003.00" y="73.00" font-size="11" text-anchor="start">Object</text>
-<text x="2003.00" y="99.00" font-size="11" text-anchor="start">Intrinsic mode</text>
-<text x="2003.00" y="125.00" font-size="11" text-anchor="start">Relator</text>
-<text x="2003.00" y="151.00" font-size="11" text-anchor="start">Event</text>
-<text x="2003.00" y="177.00" font-size="11" text-anchor="start">Situation</text>
-<text x="2003.00" y="203.00" font-size="11" text-anchor="start">Abstract individual</text>
-<text x="2003.00" y="229.00" font-size="11" text-anchor="start">Several natures</text>
+<text x="43.00" y="686.00" font-size="15" text-anchor="start">(b) Relations: every association not in (c) (classes as in (a))</text>
+<text x="2023.00" y="45.50" font-size="12" text-anchor="start">Colour: ontological nature</text>
+<text x="2057.00" y="73.70" font-size="12" text-anchor="start">Object</text>
+<text x="2057.00" y="101.70" font-size="12" text-anchor="start">Mode or quality</text>
+<text x="2057.00" y="129.70" font-size="12" text-anchor="start">Relator</text>
+<text x="2057.00" y="157.70" font-size="12" text-anchor="start">Event</text>
+<text x="2057.00" y="185.70" font-size="12" text-anchor="start">Situation</text>
+<text x="2057.00" y="213.70" font-size="12" text-anchor="start">Abstract individual</text>
+<text x="2057.00" y="241.70" font-size="12" text-anchor="start">Several natures</text>
+<text x="2253.00" y="45.50" font-size="12" text-anchor="start">Source of the class</text>
+<text x="2253.00" y="71.50" font-size="12" text-anchor="start">“from X”: reused from X</text>
+<text x="2253.00" y="91.50" font-size="12" text-anchor="start">no source: new in DExOnto</text>
 <text x="151.00" y="797.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1..*</text>
 <text x="151.00" y="905.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1..*</text>
 <text x="153.00" y="849.75" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«mediation»</text>
@@ -535,4 +692,56 @@
 <text x="541.00" y="977.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
 <text x="677.00" y="1892.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">posed</text>
 <polygon points="648.84,1888.04 655.56,1884.68 655.56,1891.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="43.00" y="2081.00" font-size="15" text-anchor="start">(c) Relations of the parts reused from DMOnto, COVER and NFRO</text>
+<text x="568.00" y="2325.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="568.00" y="2247.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="556.00" y="2277.75" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«creation»</text>
+<text x="556.00" y="2291.25" font-size="11" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">createdIn</text>
+<polygon points="501.13,2283.09 497.77,2289.81 504.49,2289.81" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="638.00" y="2325.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="768.00" y="2247.50" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="703.00" y="2310.00" font-size="10.5" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«characterization»</text>
+<text x="978.00" y="2325.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="838.00" y="2247.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="903.00" y="2277.00" font-size="10.5" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«characterization»</text>
+<text x="1138.00" y="2325.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="1228.00" y="2247.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="1230.00" y="2272.65" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«externalDependence»</text>
+<text x="1230.00" y="2286.15" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">judges</text>
+<polygon points="1271.34,2277.99 1267.98,2284.71 1274.70,2284.71" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="461.00" y="2339.00" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="1228.00" y="2175.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="808.00" y="2127.00" font-size="10.5" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«externalDependence»</text>
+<text x="808.00" y="2140.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">ascribesValueTo</text>
+<polygon points="862.08,2136.04 855.36,2132.68 855.36,2139.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="285.00" y="2379.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="461.00" y="2379.50" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="373.00" y="2381.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">comparesAscription</text>
+<polygon points="434.47,2377.04 427.75,2373.68 427.75,2380.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="683.00" y="2351.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="921.00" y="2351.00" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1..*</text>
+<text x="793.00" y="2350.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">hasComponent</text>
+<polygon points="843.47,2346.04 836.75,2342.68 836.75,2349.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1165.00" y="2351.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="1332.93" y="2351.00" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1..*</text>
+<text x="1248.97" y="2350.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">considers</text>
+<polygon points="1285.68,2346.04 1278.96,2342.68 1278.96,2349.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="272.07" y="2501.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="498.00" y="2397.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="379.04" y="2487.00" font-size="10.5" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«characterization»</text>
+<text x="251.72" y="2641.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="568.00" y="2547.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="403.86" y="2627.00" font-size="10.5" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">«characterization»</text>
+<text x="653.97" y="2501.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..1</text>
+<text x="864.71" y="2501.00" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1..*</text>
+<text x="750.34" y="2500.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">hasLossComponent</text>
+<polygon points="812.41,2496.04 805.69,2492.68 805.69,2499.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="1880.73" y="2201.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="2127.49" y="2201.00" font-size="10.5" text-anchor="end" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">1..*</text>
+<text x="2004.11" y="2200.00" font-size="11" text-anchor="middle" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">hasPropositionalContent</text>
+<polygon points="2077.15,2196.04 2070.43,2192.68 2070.43,2199.40" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
+<text x="2178.00" y="2325.00" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="2178.00" y="2247.50" font-size="10.5" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="2180.00" y="2285.00" font-size="11" text-anchor="start" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">satisfies</text>
+<polygon points="2228.71,2276.84 2225.35,2283.56 2232.07,2283.56" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.0"/>
 </svg>

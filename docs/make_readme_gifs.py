@@ -142,7 +142,7 @@ STEPS = [
     ("event", "Deliberation", "It evaluates the options and creates an ExplanationNeed from its triggers."),
     ("subkind", "ExplanationNeed", "The need concerns a why-question with topic, contrast and relevant aspects."),
     ("event", "AskForExplanation", "The seeking intention is manifested; the ask poses the question and is received."),
-    ("subkind", "SupportIntention", "The received request gives rise to an intention with an ExplanationRequirement."),
+    ("subkind", "SupportIntention", "The received request gives rise to an intention to meet one or more ExplanationRequirements."),
     ("subkind", "PragmaticExplanation", "It answers the question, terminates the need and support intention, and creates a state."),
 ]
 

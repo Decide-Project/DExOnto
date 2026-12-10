@@ -6,14 +6,17 @@
 # making it, and worries about locking into the wrong contract. Alex knows that
 # greenFlex costs more, which contradicts the expectation that green contracts
 # all cost the same, and does not know what greenFlex's green certificate
-# guarantees. From that conflict, that surprise and that gap, while deliberating,
-# Alex comes to need an explanation: why greenFlex rather than basicFix? Unable
-# to settle the choice, Alex resolves to ask and asks the question. An artificial
+# guarantees. Evaluating greenFlex, Alex judges that it serves the environment but
+# strains the budget, and that it is risky. From that conflict, that surprise and
+# that gap, while deliberating, Alex comes to need an explanation: why greenFlex
+# rather than basicFix? Unable to settle the choice, Alex resolves to ask and
+# asks the question. An artificial
 # assistant, which intends, once the request has reached it, to support the
 # decision under explanation requirements r1-r4, gives a pragmatic explanation
 # while Alex resumes the deliberation. It answers the question; Alex's need is
 # satisfied, the assistant's intention fulfilled, a new epistemic state results,
-# and Alex decides for greenFlex.
+# and Alex, evaluating both contracts again, comes to prefer greenFlex and decides
+# for it.
 #
 # Every class and every relation of DExOnto is instantiated at least once.
 #
@@ -138,7 +141,106 @@ ex:d2 a dexonto:Deliberation ;
 ex:dec1 a dexonto:Decision ;
     rdfs:label "Alex's decision to take greenFlex" ;
     dexonto:Disposition.inheresInAgent ex:alex ;
+    dexonto:Intention.hasPropositionalContent ex:greenFlexTaken ;
     dexonto:Decision.createdIn ex:d2 .
+
+ex:greenFlexTaken a dexonto:Goal ;
+    rdfs:label "Alex has the greenFlex contract" .
+
+# --- How Alex evaluates the contracts ------------------------------------------------
+
+# Before the explanation: greenFlex serves the environment but strains the budget.
+ex:va1 a dexonto:ValueAscription ;
+    rdfs:label "Alex's first judgement of what greenFlex is worth" ;
+    dexonto:ValueAscription.inheresInPerson ex:alex ;
+    dexonto:ValueAscription.ascribesValueTo ex:greenFlex ;
+    dexonto:ValueAscription.createdIn ex:d1 ;
+    dexonto:ValueAscription.hasComponent ex:gain1 , ex:loss1 .
+
+ex:gain1 a dexonto:GainAscription ;
+    rdfs:label "greenFlex is better for the environment" ;
+    dexonto:ValueAscriptionComponent.inheresInPerson ex:alex ;
+    dexonto:ValueAscriptionComponent.judges ex:greenFlex ;
+    dexonto:ValueAscriptionComponent.considers ex:environment .
+
+ex:loss1 a dexonto:LossAscription ;
+    rdfs:label "greenFlex strains the budget" ;
+    dexonto:ValueAscriptionComponent.inheresInPerson ex:alex ;
+    dexonto:ValueAscriptionComponent.judges ex:greenFlex ;
+    dexonto:ValueAscriptionComponent.considers ex:budget .
+
+ex:v1 a dexonto:Value ;
+    rdfs:label "the value of greenFlex for Alex, before the explanation" ;
+    dexonto:Value.inheresInValueAscription ex:va1 .
+
+# Alex also judges that greenFlex is risky.
+ex:ra1 a dexonto:RiskAssessment ;
+    rdfs:label "Alex's judgement of the risk of greenFlex" ;
+    dexonto:ValueAscription.inheresInPerson ex:alex ;
+    dexonto:ValueAscription.ascribesValueTo ex:greenFlex ;
+    dexonto:ValueAscription.createdIn ex:d1 ;
+    dexonto:ValueAscription.hasComponent ex:loss2 ;
+    dexonto:RiskAssessment.hasLossComponent ex:loss2 .
+
+ex:loss2 a dexonto:LossAscription ;
+    rdfs:label "with greenFlex, Alex may be locked into a contract whose price rises" ;
+    dexonto:ValueAscriptionComponent.inheresInPerson ex:alex ;
+    dexonto:ValueAscriptionComponent.judges ex:greenFlex ;
+    dexonto:ValueAscriptionComponent.considers ex:budget , ex:fearOfRegret .
+
+ex:risk1 a dexonto:Risk ;
+    rdfs:label "the risk of greenFlex for Alex" ;
+    dexonto:Value.inheresInValueAscription ex:ra1 ;
+    dexonto:Risk.inheresInRiskAssessment ex:ra1 .
+
+# With the explanation, Alex evaluates both contracts again and comes to prefer
+# greenFlex.
+ex:va2 a dexonto:ValueAscription ;
+    rdfs:label "Alex's second judgement of what greenFlex is worth" ;
+    dexonto:ValueAscription.inheresInPerson ex:alex ;
+    dexonto:ValueAscription.ascribesValueTo ex:greenFlex ;
+    dexonto:ValueAscription.createdIn ex:d2 ;
+    dexonto:ValueAscription.hasComponent ex:gain2 .
+
+ex:gain2 a dexonto:GainAscription ;
+    rdfs:label "greenFlex's extra cost pays for certified renewable supply" ;
+    dexonto:ValueAscriptionComponent.inheresInPerson ex:alex ;
+    dexonto:ValueAscriptionComponent.judges ex:greenFlex ;
+    dexonto:ValueAscriptionComponent.considers ex:environment , ex:budget .
+
+ex:v2 a dexonto:Value ;
+    rdfs:label "the value of greenFlex for Alex, with the explanation" ;
+    dexonto:Value.inheresInValueAscription ex:va2 .
+
+ex:va3 a dexonto:ValueAscription ;
+    rdfs:label "Alex's judgement of what basicFix is worth" ;
+    dexonto:ValueAscription.inheresInPerson ex:alex ;
+    dexonto:ValueAscription.ascribesValueTo ex:basicFix ;
+    dexonto:ValueAscription.createdIn ex:d2 ;
+    dexonto:ValueAscription.hasComponent ex:gain3 , ex:loss3 .
+
+ex:gain3 a dexonto:GainAscription ;
+    rdfs:label "basicFix is easy on the budget" ;
+    dexonto:ValueAscriptionComponent.inheresInPerson ex:alex ;
+    dexonto:ValueAscriptionComponent.judges ex:basicFix ;
+    dexonto:ValueAscriptionComponent.considers ex:budget .
+
+ex:loss3 a dexonto:LossAscription ;
+    rdfs:label "basicFix does nothing for the environment" ;
+    dexonto:ValueAscriptionComponent.inheresInPerson ex:alex ;
+    dexonto:ValueAscriptionComponent.judges ex:basicFix ;
+    dexonto:ValueAscriptionComponent.considers ex:environment .
+
+ex:v3 a dexonto:Value ;
+    rdfs:label "the value of basicFix for Alex" ;
+    dexonto:Value.inheresInValueAscription ex:va3 .
+
+ex:prefersGreenFlex a dexonto:PersonalPreference ;
+    rdfs:label "Alex prefers greenFlex, all things considered" ;
+    dexonto:Disposition.inheresInAgent ex:alex ;
+    dexonto:PersonalPreference.prefers ex:greenFlex ;
+    dexonto:PersonalPreference.over ex:basicFix ;
+    dexonto:PersonalPreference.comparesAscription ex:va2 , ex:va3 .
 
 # --- The explanation need and the question -----------------------------------------
 
@@ -164,8 +266,12 @@ ex:n1 a dexonto:ExplanationNeed ;
 ex:esi1 a dexonto:ExplanationSeekingIntention ;
     rdfs:label "Alex's intention to ask for an explanation" ;
     dexonto:Disposition.inheresInAgent ex:alex ;
+    dexonto:Intention.hasPropositionalContent ex:explanationObtained ;
     dexonto:ExplanationSeekingIntention.createdIn ex:d1 ;
     dexonto:ExplanationSeekingIntention.manifestedBy ex:a1 .
+
+ex:explanationObtained a dexonto:Goal ;
+    rdfs:label "Alex has an explanation of why greenFlex rather than basicFix" .
 
 ex:a1 a dexonto:AskForExplanation ;
     rdfs:label "Alex asks the assistant why greenFlex rather than basicFix" ;
@@ -239,7 +345,8 @@ ex:assistant dexonto:ArtificialAgent.participatedIn ex:e1 .
 
 ex:s2 a dexonto:EpistemicState ;
     rdfs:label "Alex's epistemic state after the explanation" ;
-    dexonto:EpistemicState.includesBelief ex:k2 .
+    dexonto:EpistemicState.includesBelief ex:k2 ;
+    dexonto:EpistemicState.satisfies ex:r1 .
 
 # What Alex knows after the explanation, on the assistant's word and the
 # energy-mix disclosures.

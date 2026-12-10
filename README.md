@@ -52,8 +52,11 @@ want explanations and *what* makes an explanation serve them. You can use it to:
 - **Represent the user behind the question.** Record whose need an
   explanation addresses, which why-question it answers, and which goals, values
   and preferences make a reason relevant.
+- **Represent how options are evaluated.** Record the gains, losses and risks a
+  person sees in each option, and the preference that results.
 - **Check explanations against requirements.** Query which needs were
-  satisfied, by which explanation, and under which requirement.
+  satisfied, by which explanation, and under which requirement, and record
+  which requirements the resulting epistemic state satisfies.
 - **Annotate and analyse explanation dialogues.** Describe studies or logs in
   which people ask for and receive explanations, in a form that can be queried
   and compared.
@@ -84,11 +87,24 @@ want explanations and *what* makes an explanation serve them. You can use it to:
 | 🙋 `AskForExplanation` | event | The person, manifesting an intention to seek an explanation, poses the why-question to an agent. |
 |  `SupportIntention` | intrinsic mode (intention) | The agent's intention to support the decision, arising once the request is received; its content is one or more explanation requirements. |
 | 💡 `PragmaticExplanation` | event | The explanation that answers the why-question within the deliberation. |
-| 📋 `ExplanationRequirement` | abstract individual | What an explanation must achieve, or what the agent and its explanations must be like (outcome, capability, behaviour, quality); derived from personal aspects and beliefs. |
+| 📋 `ExplanationRequirement` | abstract individual | What an explanation must achieve, or what the agent and its explanations must be like (outcome, capability and behaviour requirements are functional, quality requirements non-functional); derived from personal aspects and beliefs. |
 | `PersonalAspect` | intrinsic mode | The person's goals, values, preferences, affective tendencies and disposition to seek explanations. |
+| `ValueAscription` · `Value` | extrinsic mode · quality | The person's judgement of what an option is worth to them, made up of gains and losses in the light of their personal aspects, and the value so judged. |
+| `RiskAssessment` · `Risk` | subkind of `ValueAscription` · of `Value` | The person's judgement of what may go wrong with an option, and the risk so judged. |
 | 📚 `Knowledge` · `Justification` · `EpistemicGround` | role · relator · role mixin | A justified belief, the relationship that justifies it, and what it is held on. |
 
 Every class and relation carries a definition (`rdfs:comment`) in the OWL file.
+
+### Reused ontologies
+
+DExOnto reuses concepts from three UFO-based ontologies. They are modelled in
+DExOnto itself, not imported, and adapted where noted.
+
+| Ontology | What DExOnto reuses | Adaptation |
+|---|---|---|
+| [DMOnto](https://ceur-ws.org/Vol-2728/paper1.pdf), the Core Ontology on Decision Making | Deliberation, decision as an intention created in it, preference, value ascription as a mode of the person | Options are judged in the light of personal aspects, and not of intentions alone. |
+| [COVER](https://github.com/unibz-core/value-and-risk-ontology), the Common Ontology of Value and Risk | Value ascription and its gain and loss components, value, risk assessment, risk | Value ascription is a mode, as in DMOnto, and not a relator; risk is ascribed directly to an option. |
+| [NFRO](https://github.com/OntoUML/ontouml-models/tree/master/models/guizzardi2014nfr), the Non-Functional Requirements Ontology | Goals as the content of intentions, functional and non-functional requirements as goals, situations that satisfy goals | `Requirement` is added to group the kinds of requirement; an intention may have several goals as its content; only epistemic states are said to satisfy goals. |
 
 <details>
 <summary>🖼️ <b>See the model diagrams</b></summary>
@@ -101,6 +117,10 @@ Every class and relation carries a definition (`rdfs:comment`) in the OWL file.
 **Explanation requirements**
 
 <img src="figures/fig6-explanation-requirements.png" alt="Explanation requirements" width="100%">
+
+**Value and risk of the options**
+
+<img src="figures/fig9-value-and-risk-of-options.png" alt="Value and risk of the options" width="100%">
 
 The [whole conceptual model](figures/full-model.svg) and all the other figures
 are in [`figures/`](figures/).
@@ -121,6 +141,8 @@ distinguishes three kinds, and Alex's need arises from one of each:
 - **AspectConflict** (forward): personal aspects favour different options. Valuing the environment favours greenFlex, while the budget favours basicFix.
 - **Surprise** (backward): an expectation is contradicted by another belief. Alex expected green contracts to cost about the same, and knows that greenFlex costs more.
 - **KnowledgeGap** (backward): the person believes that they lack knowledge needed to evaluate an option. Alex does not know what greenFlex's green certificate guarantees.
+
+Alex also evaluates the contracts. At first, greenFlex is a gain for the environment but a loss for the budget (`ValueAscription.hasComponent`), and Alex sees a risk in it: being locked into a contract whose price rises (`RiskAssessment`). With the explanation, Alex judges both contracts again and comes to prefer greenFlex (`PersonalPreference.comparesAscription`).
 
 End-to-end, a trigger gives rise to a need (`ExplanationNeed.arisesFrom`), the need concerns a question (`ExplanationNeed.concerns`), an explanation requirement addresses the need and specifies an answer (`addresses` and `specifiesAnswerTo`), and the requirement can be traced to relevant aspects or beliefs (`derivedFromAspect` and `derivedFromBelief`), typically those involved in the trigger. The requirements are the content of the agent's support intention (`SupportIntention.hasPropositionalContent`), which is manifested by the pragmatic explanation (`SupportIntention.manifestedBy`): the explanation thus follows the requirements, answers the same question (`PragmaticExplanation.answered`) and terminates the need (`ExplanationNeed.terminatedBy`).
 
@@ -197,6 +219,28 @@ Three ready-made queries are in [`examples/queries/`](examples/queries/):
 | [`q2-relevant-aspects.rq`](examples/queries/q2-relevant-aspects.rq) | What is each question's topic and contrast, and which personal aspects make reasons relevant? |
 | [`q3-satisfied-needs.rq`](examples/queries/q3-satisfied-needs.rq) | Which explanation needs were satisfied, by which explanation, under which requirement? |
 
+### Infer and validate
+
+[`dexonto-rules.ttl`](dexonto-rules.ttl) adds two relations that a reasoner
+infers. Open it in Protégé together with your data and start an OWL 2 DL
+reasoner. (gUFO uses the datatype `xsd:date`, which HermiT rejects unless told
+to ignore unsupported datatypes: `--ignoreUnsupportedDatatypes` on its command
+line.)
+
+| If | then |
+|---|---|
+| an explanation manifests a support intention whose content includes a requirement | the explanation *followed* that requirement (`DecisionSupportExplanation.followed`) |
+| a pragmatic explanation answered a question to which a personal aspect is relevant | the explanation *took into account* that aspect (`PragmaticExplanation.tookIntoAccount`) |
+
+[`dexonto-shapes.ttl`](dexonto-shapes.ttl) checks data against the conditions
+stated in the definitions, for example that a requirement is derived only from
+aspects relevant to its question. With [pySHACL](https://github.com/RDFLib/pySHACL):
+
+```sh
+pip install pyshacl
+pyshacl -s dexonto-shapes.ttl -e dexonto.ttl examples/energy-contract.ttl
+```
+
 ### Use it in your own ontology or data
 
 - **Describe data** with DExOnto terms, as in the example: type your
@@ -230,13 +274,15 @@ gUFO export to regenerate `dexonto.ttl`. The namespace comes from the
 | [`dexonto.ttl`](dexonto.ttl) | gUFO | The ontology itself. |
 | [`dexonto-alignments.ttl`](dexonto-alignments.ttl) | DExOnto, PROV-O, BDI | Correspondences with PROV-O (agents, activities, generation, association) and the BDI Ontology (beliefs, desires, intentions, justification, goals, actions, world states). |
 | [`dexonto-eo-alignments.ttl`](dexonto-eo-alignments.ttl) | DExOnto, EO (and SIO) | Correspondences with the Explanation Ontology of Chari et al. and with SIO. |
+| [`dexonto-rules.ttl`](dexonto-rules.ttl) | DExOnto | Two relations inferred by property chains. |
+| [`dexonto-shapes.ttl`](dexonto-shapes.ttl) | none | SHACL shapes that check data against the conditions in the definitions. |
 
-A logical axiom (`rdfs:subClassOf`, `rdfs:subPropertyOf`) is asserted only
-where every commitment of the imported term holds of every instance of the
-DExOnto term. Looser correspondences are SKOS mappings (`skos:closeMatch`,
-`skos:relatedMatch`, `skos:narrowMatch`), which carry no logical entailment.
-The core ontology commits to gUFO alone, so you can use it without any of the
-aligned ontologies.
+In the alignment modules, a logical axiom (`rdfs:subClassOf`,
+`rdfs:subPropertyOf`) is asserted only where every commitment of the imported
+term holds of every instance of the DExOnto term. Looser correspondences are
+SKOS mappings (`skos:closeMatch`, `skos:relatedMatch`, `skos:narrowMatch`),
+which carry no logical entailment. The core ontology commits to gUFO alone, so
+you can use it without any of the aligned ontologies.
 
 ---
 
@@ -247,6 +293,8 @@ dexonto.tonto                 the source model (OntoUML, in Tonto)
 dexonto.ttl                   the OWL 2 ontology, generated from the source
 dexonto-alignments.ttl        alignment module: PROV-O and BDI
 dexonto-eo-alignments.ttl     alignment module: EO and SIO
+dexonto-rules.ttl             rules module: relations inferred by property chains
+dexonto-shapes.ttl            SHACL shapes that check DExOnto data
 catalog-v001.xml              maps the ontology IRIs to the local files
 examples/
   energy-contract.ttl         the worked example, as instance data
@@ -266,7 +314,7 @@ collisions instead. The scripts need Python 3 with Pillow and ReportLab:
 ```sh
 pip install pillow reportlab
 cd figures
-python make_figures.py      # figures 1–7, the colour legend and the full model
+python make_figures.py      # figures 1–7 and 9, the colour legend and the full model
 python make_fig8.py         # figure 8, the instance diagram of the worked example
 cd ../docs
 python make_readme_gifs.py  # the animations in this README

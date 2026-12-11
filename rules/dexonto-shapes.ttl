@@ -1,12 +1,13 @@
 # DExOnto shapes: the conditions that DExOnto data must meet.
 #
 # The definitions in dexonto.ttl state conditions that span several relations, such
-# as that a requirement may be derived only from aspects relevant to the question it
-# specifies an answer to. OWL does not check them; these SHACL shapes do. Each shape
-# reports the value that breaks the condition.
+# as that a requirement may be derived only from aspects included in the decision
+# context in which its question is asked. OWL does not check them; these SHACL shapes
+# do. Each shape reports the value or the individual that breaks the condition.
 #
 # The shapes check only what is recorded: they do not ask for data that is missing,
-# except that every explanation requirement must be derived from something.
+# except that every explanation requirement must be derived from something, and that
+# a preferred option must be preferred over another.
 #
 # Validate the data together with dexonto.ttl, which gives the class hierarchy, using
 # a processor that supports SHACL-SPARQL, such as pySHACL (see the README).
@@ -151,6 +152,14 @@ dexsh:ComponentSamePerson a sh:NodeShape ;
                 FILTER (?mine != ?other)
             }""" ] .
 
+dexsh:PreferredOverAnOption a sh:NodeShape ;
+    sh:targetClass dexonto:PersonalPreference ;
+    sh:message "A preference that prefers an option must prefer it over at least one other option."@en ;
+    sh:or (
+        [ sh:path dexonto:PersonalPreference.prefers ; sh:maxCount 0 ]
+        [ sh:path dexonto:PersonalPreference.over ; sh:minCount 1 ]
+    ) .
+
 dexsh:PreferenceComparesItsOptions a sh:NodeShape ;
     sh:targetClass dexonto:PersonalPreference ;
     sh:sparql [
@@ -173,16 +182,16 @@ dexsh:RequirementIsDerived a sh:NodeShape ;
         [ sh:path dexonto:ExplanationRequirement.derivedFromBelief ; sh:minCount 1 ]
     ) .
 
-dexsh:RequirementAspectRelevant a sh:NodeShape ;
+dexsh:RequirementAspectInContext a sh:NodeShape ;
     sh:targetClass dexonto:ExplanationRequirement ;
     sh:sparql [
-        sh:message "A personal aspect from which a requirement is derived must be relevant to the question whose answer the requirement specifies."@en ;
+        sh:message "A personal aspect from which a requirement is derived must be included in the decision context in which the question is asked."@en ;
         sh:prefixes <https://w3id.org/dexonto/shapes> ;
         sh:select """
             SELECT $this (dexonto:ExplanationRequirement.derivedFromAspect AS ?path) ?value WHERE {
                 $this dexonto:ExplanationRequirement.derivedFromAspect ?value ;
-                      dexonto:ExplanationRequirement.specifiesAnswerTo ?question .
-                FILTER NOT EXISTS { ?question dexonto:ExplanationQuestion.relevantAspect ?value }
+                      dexonto:ExplanationRequirement.specifiesAnswerTo/dexonto:ExplanationQuestion.askedIn ?context .
+                FILTER NOT EXISTS { ?context dexonto:DecisionContext.includesPersonalAspect ?value }
             }""" ] .
 
 dexsh:RequirementBeliefInState a sh:NodeShape ;

@@ -292,7 +292,11 @@ subkind PersonalGoal specializes PersonalAspect
 /// It is a value the person holds, unlike the value that an option has for them,
 /// which they ascribe to it when they evaluate it.
 subkind PersonalValue specializes PersonalAspect
-/// A preference of the decision maker for one option over others.
+/// A preference of the decision maker that ranks alternatives: one
+/// option over others in the decision context, or a way of being
+/// explained over others (e.g., with figures rather than in words;
+/// independent sources over suppliers' own claims). If it prefers an
+/// option, it is preferred over at least one other option.
 subkind PersonalPreference specializes PersonalAspect
 /// A stable disposition of a person to seek explanations, triggered by decision
 /// contexts and manifested in deliberation.
@@ -316,9 +320,9 @@ roleMixin Option of objects, processes
 @presence relation DecisionContext [0..*] -- includesOption -- [2..*] (const) Option
 
 /// The preferred option.
-relation PersonalPreference [0..*] -- prefers -- [1] (const) Option
+relation PersonalPreference [0..*] -- prefers -- [0..1] (const) Option
 /// An option the preferred one is preferred over.
-relation PersonalPreference [0..*] -- over -- [1..*] (const) Option
+relation PersonalPreference [0..*] -- over -- [0..*] (const) Option
 
 // ---------------------------------------------------------------------------
 // Evaluation of the options in the deliberation
@@ -400,8 +404,10 @@ subkind Risk specializes Value {
 relation RiskAssessment [0..1] <>-- hasLossComponent -- [1..*] LossAscription specializes ValueAscription.hasComponent
 
 /// A value ascription that the preference compares with others: the preferred
-/// option is ascribed more value than those it is preferred over. A preference the
-/// person already had before evaluating the options compares none.
+/// option is ascribed more value than those it is preferred over. This applies only
+/// to preferences between options. A preference about how to be explained to
+/// compares none, and neither does one that the person already had before
+/// evaluating the options.
 relation PersonalPreference [0..*] -- comparesAscription -- [0..*] ValueAscription
 
 // ---------------------------------------------------------------------------
@@ -457,8 +463,10 @@ relation ExplanationRequirement [0..*] -- addresses -- [1] (const) ExplanationNe
 /// goals, values and preferences, and not only what their epistemic state
 /// lacks; the pragmatic explanation that meets it answers the same question.
 relation ExplanationRequirement (const) [0..*] -- specifiesAnswerTo -- [1] (const) ExplanationQuestion
-/// A personal aspect from which the requirement is derived. It must be one of the
-/// relevant aspects of the question whose answer the requirement specifies.
+/// A personal aspect from which the requirement is derived. It must be
+/// included in the decision context in which the question is asked; it
+/// need not be a relevant aspect of the question (e.g., a preference
+/// for figures shapes the answer, not which reasons count).
 relation ExplanationRequirement [0..*] -- derivedFromAspect -- [0..*] (const) PersonalAspect
 /// A belief from which the requirement is derived. It must be included in the
 /// epistemic state of the decision context in which that question is asked.

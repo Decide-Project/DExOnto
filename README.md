@@ -144,7 +144,7 @@ distinguishes three kinds, and Alex's need arises from one of each:
 
 Alex also evaluates the contracts. At first, greenFlex is a gain for the environment but a loss for the budget (`ValueAscription.hasComponent`), and Alex sees a risk in it: being locked into a contract whose price rises (`RiskAssessment`). With the explanation, Alex judges both contracts again and comes to prefer greenFlex (`PersonalPreference.comparesAscription`).
 
-End-to-end, a trigger gives rise to a need (`ExplanationNeed.arisesFrom`), the need concerns a question (`ExplanationNeed.concerns`), an explanation requirement addresses the need and specifies an answer (`addresses` and `specifiesAnswerTo`), and the requirement can be traced to relevant aspects or beliefs (`derivedFromAspect` and `derivedFromBelief`), typically those involved in the trigger. The requirements are the content of the agent's support intention (`SupportIntention.hasPropositionalContent`), which is manifested by the pragmatic explanation (`SupportIntention.manifestedBy`): the explanation thus follows the requirements, answers the same question (`PragmaticExplanation.answered`) and terminates the need (`ExplanationNeed.terminatedBy`).
+End-to-end, a trigger gives rise to a need (`ExplanationNeed.arisesFrom`), the need concerns a question (`ExplanationNeed.concerns`), an explanation requirement addresses the need and specifies an answer (`addresses` and `specifiesAnswerTo`), and the requirement can be traced to personal aspects or beliefs of the decision context (`derivedFromAspect` and `derivedFromBelief`), typically those involved in the trigger. The requirements are the content of the agent's support intention (`SupportIntention.hasPropositionalContent`), which is manifested by the pragmatic explanation (`SupportIntention.manifestedBy`): the explanation thus follows the requirements, answers the same question (`PragmaticExplanation.answered`) and terminates the need (`ExplanationNeed.terminatedBy`).
 
 <p align="center">
   <img src="docs/assets/chat.gif" alt="Alex asks the energy assistant why greenFlex rather than basicFix, and the assistant answers" width="80%">
@@ -234,7 +234,7 @@ line.)
 
 [`dexonto-shapes.ttl`](dexonto-shapes.ttl) checks data against the conditions
 stated in the definitions, for example that a requirement is derived only from
-aspects relevant to its question. With [pySHACL](https://github.com/RDFLib/pySHACL):
+aspects included in the decision context in which its question is asked. With [pySHACL](https://github.com/RDFLib/pySHACL):
 
 ```sh
 pip install pyshacl

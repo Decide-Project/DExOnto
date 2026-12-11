@@ -482,17 +482,18 @@ which they ascribe to it when they evaluate it.""" ;
 
 dexonto:PersonalPreference a owl:Class, gufo:SubKind ;
     rdfs:label "PersonalPreference" ;
-    rdfs:comment "A preference of the decision maker for one option over others." ;
+    rdfs:comment """A preference of the decision maker that ranks alternatives: one
+option over others in the decision context, or a way of being
+explained over others (e.g., with figures rather than in words;
+independent sources over suppliers' own claims). If it prefers an
+option, it is preferred over at least one other option.""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
     rdfs:subClassOf
         dexonto:PersonalAspect,
         [ a owl:Restriction ;
           owl:onProperty dexonto:PersonalPreference.prefers ;
           owl:onClass dexonto:Option ;
-          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
-        [ a owl:Restriction ;
-          owl:onProperty dexonto:PersonalPreference.over ;
-          owl:someValuesFrom dexonto:Option ] .
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
 
 dexonto:ExplanationSeekingDisposition a owl:Class, gufo:SubKind ;
     rdfs:label "ExplanationSeekingDisposition" ;
@@ -1131,8 +1132,10 @@ dexonto:RiskAssessment.hasLossComponent a owl:ObjectProperty ;
 dexonto:PersonalPreference.comparesAscription a owl:ObjectProperty ;
     rdfs:label "comparesAscription" ;
     rdfs:comment """A value ascription that the preference compares with others: the preferred
-option is ascribed more value than those it is preferred over. A preference the
-person already had before evaluating the options compares none.""" ;
+option is ascribed more value than those it is preferred over. This applies only
+to preferences between options. A preference about how to be explained to
+compares none, and neither does one that the person already had before
+evaluating the options.""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
     rdfs:domain dexonto:PersonalPreference ;
     rdfs:range dexonto:ValueAscription .
@@ -1220,8 +1223,10 @@ lacks; the pragmatic explanation that meets it answers the same question.""" ;
 
 dexonto:ExplanationRequirement.derivedFromAspect a owl:ObjectProperty ;
     rdfs:label "derivedFromAspect" ;
-    rdfs:comment """A personal aspect from which the requirement is derived. It must be one of the
-relevant aspects of the question whose answer the requirement specifies.""" ;
+    rdfs:comment """A personal aspect from which the requirement is derived. It must be
+included in the decision context in which the question is asked; it
+need not be a relevant aspect of the question (e.g., a preference
+for figures shapes the answer, not which reasons count).""" ;
     rdfs:isDefinedBy <https://w3id.org/dexonto> ;
     rdfs:domain dexonto:ExplanationRequirement ;
     rdfs:range dexonto:PersonalAspect .
